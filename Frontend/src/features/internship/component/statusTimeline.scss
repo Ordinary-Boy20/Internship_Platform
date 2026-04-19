@@ -1,0 +1,56 @@
+.timeline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.timeline-line {
+  flex: 1;
+  height: 1px;
+  background: #e5e7eb;
+}
+
+.timeline-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.timeline-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  border: 1.5px solid #cbd5f5;
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.timeline-label {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  font-weight: 600;
+}
+
+.timeline-step.is-active .timeline-dot {
+  border-color: #2563eb;
+  background: #2563eb;
+}
+
+.timeline-step.is-active .timeline-label {
+  color: #111827;
+}
+
+.timeline-step.is-complete .timeline-dot {
+  border-color: #2563eb;
+  background: #2563eb;
+}
+
+.timeline-step.is-rejected .timeline-dot {
+  border-color: #ef4444;
+  background: #ef4444;
+}

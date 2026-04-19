@@ -1,0 +1,238 @@
+.my-application-page {
+  min-height: 100vh;
+  padding: 32px 22px 50px;
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+.my-application-header {
+  max-width: 1040px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.my-application-title {
+  margin: 0 0 6px;
+  font-size: clamp(1.6rem, 2.2vw, 2.1rem);
+  letter-spacing: 0.01em;
+  font-weight: 700;
+}
+
+.my-application-subtitle {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+.my-application-stat {
+  min-width: 120px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  display: grid;
+  gap: 4px;
+  text-align: center;
+}
+
+.my-application-stat span {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9ca3af;
+  font-weight: 700;
+}
+
+.my-application-stat strong {
+  font-size: 1.4rem;
+  color: #111827;
+}
+
+.my-application-status {
+  margin: 16px auto 0;
+  max-width: 1040px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #475569;
+  font-weight: 600;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+}
+
+.application-list {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+}
+
+.application-card {
+  padding: 18px 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.application-card:hover {
+  border-color: #d1d5db;
+  transform: translateY(-2px);
+}
+
+.application-card-main {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  align-items: center;
+  gap: 14px;
+}
+
+.application-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #eef2ff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.application-logo[data-brand="G"] {
+  background: #fde7ea;
+  color: #b91c1c;
+}
+
+.application-logo[data-brand="M"] {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.application-logo[data-brand="T"] {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.application-info {
+  display: grid;
+  gap: 4px;
+}
+
+.application-company {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.application-internship-title {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.35;
+  color: #111827;
+  font-weight: 700;
+}
+
+.application-meta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  color: #6b7280;
+  font-size: 0.82rem;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.application-id {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.application-date {
+  margin-left: auto;
+}
+
+.status-badge {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  border: 1px solid transparent;
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.status-applied {
+  background: #eff6ff;
+  border-color: #bae6fd;
+  color: #2563eb;
+}
+
+.status-under_review {
+  background: #fef3c7;
+  border-color: #fde68a;
+  color: #b45309;
+}
+
+.status-shortlisted {
+  background: #dcfce7;
+  border-color: #86efac;
+  color: #15803d;
+}
+
+.status-rejected {
+  background: #fee2e2;
+  border-color: #fecaca;
+  color: #dc2626;
+}
+
+.application-card-footer {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 700px) {
+  .my-application-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .application-card-main {
+    grid-template-columns: 40px 1fr;
+  }
+
+  .status-badge {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .my-application-page {
+    padding: 22px 14px 30px;
+  }
+
+  .application-card {
+    padding: 14px;
+  }
+}

@@ -1,0 +1,117 @@
+.student-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid #dbe3ef;
+  box-shadow: none;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+.student-navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #10203f;
+}
+
+.student-navbar__brand-copy {
+  display: grid;
+  gap: 2px;
+}
+
+.student-navbar__brand-copy strong {
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  font-weight: 800;
+}
+
+.student-navbar__brand-copy span {
+  font-size: 0.95rem;
+  color: #475569;
+  font-weight: 500;
+}
+
+.nit-logo {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.student-navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.student-navbar__links a {
+  position: relative;
+  text-decoration: none;
+  color: #1f2937;
+  font-weight: 600;
+  padding: 10px 14px 16px;
+  transition: color 0.2s ease;
+}
+
+.student-navbar__links a:hover {
+  color: #1d4ed8;
+}
+
+.student-navbar__links a.active {
+  color: #10203f;
+}
+
+.student-navbar__links a.active::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb, #1d4ed8);
+}
+
+.student-navbar__links button {
+  border: 1px solid #d7deea;
+  background: #ffffff;
+  color: #10203f;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.student-navbar__links button:hover {
+  border-color: #94a3b8;
+  background: #f8fafc;
+}
+
+@media (max-width: 900px) {
+  .student-navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 18px;
+  }
+
+  .student-navbar__links {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .student-navbar__brand-copy strong {
+    font-size: 0.92rem;
+  }
+
+  .student-navbar__brand-copy span {
+    font-size: 0.84rem;
+  }
+}

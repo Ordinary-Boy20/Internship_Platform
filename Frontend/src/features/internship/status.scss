@@ -1,0 +1,78 @@
+.status-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #f6f7f9;
+  color: #0f172a;
+  font-family: "IBM Plex Sans", "Inter", system-ui, sans-serif;
+}
+
+.status-card {
+  width: min(520px, 100%);
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.status-card h1 {
+  margin: 0 0 10px;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.status-role {
+  margin: 0;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.status-company {
+  margin: 4px 0 14px;
+  color: #64748b;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.status-badge--pending {
+  background: #fff7ed;
+  color: #9a3412;
+}
+
+.status-badge--shortlisted {
+  background: #ecfeff;
+  color: #155e75;
+}
+
+.status-badge--selected {
+  background: #eef2ff;
+  color: #3730a3;
+}
+
+.status-badge--rejected {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.status-state {
+  text-align: center;
+  margin-top: 40px;
+  color: #334155;
+}
+
+.status-state--error {
+  color: #b91c1c;
+}

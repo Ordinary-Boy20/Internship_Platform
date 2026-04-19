@@ -1,0 +1,57 @@
+.admin-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: none;
+  font-family: "IBM Plex Sans", "Inter", system-ui, sans-serif;
+}
+
+.admin-navbar__brand {
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: 0.02em;
+}
+
+.admin-navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.admin-navbar__links a {
+  text-decoration: none;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.admin-navbar__links a:hover {
+  color: #1d4ed8;
+}
+
+.admin-navbar__links button {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-navbar__links button:hover {
+  border-color: #94a3b8;
+}
+
+@media (max-width: 640px) {
+  .admin-navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}

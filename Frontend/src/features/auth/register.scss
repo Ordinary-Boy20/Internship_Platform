@@ -1,0 +1,32 @@
+.login-panel {
+  align-content: start;
+}
+
+.login-panel .auth-form {
+  display: grid;
+  gap: 12px;
+}
+
+.login-panel .input-group {
+  display: grid;
+  gap: 6px;
+}
+
+.login-panel .input-group input,
+.login-panel .input-group select {
+  height: 44px;
+}
+
+@media (max-width: 860px) {
+  .login-panel {
+    max-height: none;
+  }
+}
+
+@media (min-width: 861px) {
+  .login-panel {
+    max-height: 560px;
+    overflow-y: auto;
+    padding-right: 20px;
+  }
+}
