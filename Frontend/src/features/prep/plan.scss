@@ -63,3 +63,7 @@
   .pl-row { grid-template-columns: 1fr; }
   .pw-dates li { grid-template-columns: 1fr; gap: 2px; }
 }
+
+.pw-prompts { display: grid; gap: 6px; label { display: grid; grid-template-columns: 20px 1fr; column-gap: 8px; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 9px; cursor: pointer;
+    span { grid-column: 2; } &.is-on { border-color: #2453a6; background: #f3f7fd; } } }
+.pw-prompt-text { font: 0.82rem/1.5 ui-monospace, Consolas, monospace; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; resize: vertical; width: 100%; box-sizing: border-box; }

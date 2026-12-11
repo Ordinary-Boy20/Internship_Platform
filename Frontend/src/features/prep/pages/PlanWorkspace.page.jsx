@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { getPlanAPI, updatePlanAPI, toggleTaskAPI, deletePlanAPI } from "../services/prep.api";
+import { getPlanAPI, updatePlanAPI, toggleTaskAPI, deletePlanAPI, getResumeAPI } from "../services/prep.api";
+import { PROMPTS } from "../promptBuilder";
 import { getErrorMessage } from "../../services/api";
 import { localDate } from "../localDate";
 import "../plan.scss";
@@ -29,10 +30,18 @@ const PlanWorkspace = () => {
     const [busy, setBusy] = useState(false);
     const [tab, setTab] = useState("plan");
     const [newDate, setNewDate] = useState({ label: "", date: "" });
+    const [resume, setResume] = useState(null);
+    const [promptKey, setPromptKey] = useState("mock");
+    const [copied, setCopied] = useState(false);
+    const resumeId = plan?.resumeId;
 
     useEffect(() => {
         getPlanAPI(id).then(setPlan).catch((e) => setError(getErrorMessage(e, "Could not open this plan")));
     }, [id]);
+
+    useEffect(() => {
+        if (resumeId) getResumeAPI(resumeId).then(setResume).catch(() => setResume(null));
+    }, [resumeId]);
 
     const run = async (fn) => {
         setBusy(true); setError("");
@@ -122,7 +131,7 @@ const PlanWorkspace = () => {
             </section>
 
             <div className="pw-tabs" role="tablist">
-                {[["plan", "Day-by-day plan"], ["checklist", "Job checklist"], ["dates", "Key dates"], ["questions", "Questions to expect"]].map(([key, label]) => (
+                {[["plan", "Day-by-day plan"], ["checklist", "Job checklist"], ["dates", "Key dates"], ["questions", "Questions to expect"], ["claude", "Ask Claude"]].map(([key, label]) => (
                     <button key={key} type="button" role="tab" aria-selected={tab === key} className={tab === key ? "is-on" : ""} onClick={() => setTab(key)}>{label}</button>
                 ))}
             </div>
@@ -209,6 +218,35 @@ const PlanWorkspace = () => {
                     </form>
                 </section>
             )}
+
+            {tab === "claude" && (() => {
+                const chosen = PROMPTS.find((p) => p.key === promptKey);
+                const text = chosen.build(plan, resume);
+                const copy = async () => {
+                    try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 2500); }
+                    catch { setError("Could not copy. Select the text and copy it yourself."); }
+                };
+                return (
+                    <section className="pl-card" aria-label="Ask Claude">
+                        <h2>Copy a prompt for Claude</h2>
+                        <p className="pl-hint">Pick what you want help with, copy the prompt, and paste it into Claude (or any chat AI). It already holds the job, your plan{resume ? " and your resume" : ""}. Nothing is sent from here. Your phone, email and links are left out.</p>
+                        <div className="pw-prompts" role="radiogroup" aria-label="Prompt type">
+                            {PROMPTS.map((p) => (
+                                <label key={p.key} className={promptKey === p.key ? "is-on" : ""}>
+                                    <input type="radio" name="pw-prompt" checked={promptKey === p.key} onChange={() => setPromptKey(p.key)} />
+                                    <strong>{p.label}</strong><span className="muted small">{p.hint}</span>
+                                </label>
+                            ))}
+                        </div>
+                        {!resume && ["mock", "resume", "projects", "intro"].includes(promptKey) && <p className="pw-warn">This plan has no resume, so this prompt only has the job. Make a plan with a resume for better help.</p>}
+                        <textarea className="pw-prompt-text" readOnly rows={12} value={text} aria-label="Prompt text" onFocus={(e) => e.target.select()} />
+                        <div className="pw-actions">
+                            <button type="button" className="pl-primary" onClick={copy}>{copied ? "Copied!" : "Copy prompt"}</button>
+                            <span className="pl-hint">{text.length} characters. Your resume goes only where you paste it.</span>
+                        </div>
+                    </section>
+                );
+            })()}
 
             {tab === "questions" && (
                 <section className="pl-card" aria-label="Questions to expect">

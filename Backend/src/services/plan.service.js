@@ -227,6 +227,7 @@ async function planView(user, plan) {
     return {
         ...base,
         resumeTitle: resumeDoc?.title || "",
+        jobText: plan.jobText,
         topicStats: topics.map((t) => ({ topic: t, questions: stats[t]?.questions || 0, average: stats[t]?.questions ? stats[t].average : null })),
         readiness: readiness(plan, stats, mock?.summary),
         keyDates: dates,
