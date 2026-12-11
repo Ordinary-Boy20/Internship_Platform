@@ -146,4 +146,4 @@ async function jobMatchService(user, { internshipId, jobText } = {}, file) {
     };
 }
 
-module.exports = { jobMatchService, jobKeywords, resolveJob };
+module.exports = { jobMatchService, jobKeywords, resolveJob, practiceByTopic, trackOf };

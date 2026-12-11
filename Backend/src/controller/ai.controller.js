@@ -1,9 +1,9 @@
-const { isAiEnabled, MODEL, draftAnswerService, applicantSummaryService } = require("../services/ai.service");
+const { isAiEnabled, modelName, draftAnswerService, applicantSummaryService } = require("../services/ai.service");
 
 async function getAiStatus(req, res) {
     return res.status(200).json({
         success: true,
-        data: { enabled: isAiEnabled(), model: isAiEnabled() ? MODEL : null },
+        data: { enabled: isAiEnabled(), model: isAiEnabled() ? modelName() : null },
     });
 }
 

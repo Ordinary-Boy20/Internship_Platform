@@ -8,6 +8,7 @@ const { renderLatex } = require("../utils/resumeLatex");
 const { MAX_RESUME_BYTES } = require("./resume.service");
 const { resolveJob, jobKeywords } = require("./jobMatch.service");
 const { tailorResume } = require("../utils/resumeTailor");
+const { suggestProjects } = require("../utils/projectSuggest");
 
 const MAX_RESUMES = 10;
 
@@ -115,10 +116,14 @@ async function tailorResumeService(user, body = {}) {
         profileSkills: user.skills || [],
         confirmed,
     });
-    return { job: { title: job.title, company: job.company, fromListing: Boolean(internship) }, ...result };
+    return {
+        job: { title: job.title, company: job.company, fromListing: Boolean(internship) },
+        projectIdeas: suggestProjects(resume, result.terms, confirmed),
+        ...result,
+    };
 }
 
 module.exports = {
     tailorResumeService, importResumeService, listResumesService, createResumeService, getResumeService,
-    updateResumeService, deleteResumeService, renderResumeService, MAX_RESUMES,
+    updateResumeService, deleteResumeService, renderResumeService, MAX_RESUMES, findOwn, toPublic,
 };

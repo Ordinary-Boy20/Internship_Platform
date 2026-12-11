@@ -5,6 +5,8 @@ const { jobMatchService } = require("../services/jobMatch.service");
 const aptitudeService = require("../services/aptitude.service");
 const experienceService = require("../services/experience.service");
 const resumeBuilder = require("../services/resumeBuilder.service");
+const resumeAi = require("../services/resumeAi.service");
+const planService = require("../services/plan.service");
 const { APTITUDE_SECTIONS } = require("../data/aptitudeQuestions");
 const { PREP_COMPANIES, PREP_TOPICS_BY_TRACK, STORY_TAGS } = require("../config/prepCatalog");
 const { STUDY_RESOURCES } = require("../config/studyResources");
@@ -212,6 +214,30 @@ async function deleteResume(req, res, next) {
     } catch (err) { next(err); }
 }
 
+async function aiResumeSummary(req, res, next) {
+    try {
+        return res.status(200).json({ success: true, data: await resumeAi.suggestSummaryService(req.user, req.body) });
+    } catch (err) { next(err); }
+}
+
+async function aiResumeBullets(req, res, next) {
+    try {
+        return res.status(200).json({ success: true, data: await resumeAi.suggestBulletsService(req.user, req.body) });
+    } catch (err) { next(err); }
+}
+
+const planHandler = (fn, status = 200) => async (req, res, next) => {
+    try {
+        return res.status(status).json({ success: true, data: await fn(req) });
+    } catch (err) { next(err); }
+};
+const createPlan = planHandler((req) => planService.createPlanService(req.user, req.body), 201);
+const listPlans = planHandler((req) => planService.listPlansService(req.user));
+const getPlan = planHandler((req) => planService.getPlanService(req.user, req.params.id));
+const updatePlan = planHandler((req) => planService.updatePlanService(req.user, req.params.id, req.body));
+const toggleTask = planHandler((req) => planService.toggleTaskService(req.user, req.params.id, req.params.taskId, req.body.done));
+const deletePlan = planHandler((req) => planService.deletePlanService(req.user, req.params.id));
+
 async function tailorResume(req, res, next) {
     try {
         return res.status(200).json({ success: true, data: await resumeBuilder.tailorResumeService(req.user, req.body) });
@@ -235,7 +261,7 @@ async function renderResume(req, res, next) {
 }
 
 module.exports = {
-    tailorResume, importResume, listResumes, createResume, getResume, updateResume, deleteResume, renderResume,
+    createPlan, listPlans, getPlan, updatePlan, toggleTask, deletePlan, aiResumeSummary, aiResumeBullets, tailorResume, importResume, listResumes, createResume, getResume, updateResume, deleteResume, renderResume,
     extractExperience, saveExperience, listExperiences, getExperience, deleteExperience,
     startAptitudeTest, submitAptitudeTest, getAptitudeTest, listAptitudeTests,
     jobMatch,

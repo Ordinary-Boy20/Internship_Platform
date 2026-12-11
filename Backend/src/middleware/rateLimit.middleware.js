@@ -18,4 +18,7 @@ const uploadLimiter = limiter(60, 30, "Too many uploads. Try again in an hour.")
 // Resume preview re-renders as the student types, so this allows plenty while stopping abuse
 const renderLimiter = limiter(60, 400, "Too many resume previews. Try again in an hour.");
 
-module.exports = { loginLimiter, registerLimiter, uploadLimiter, renderLimiter };
+// Each AI call spends the shared free quota, so keep it modest per network
+const aiLimiter = limiter(60, 60, "Too many AI requests. Try again in an hour.");
+
+module.exports = { loginLimiter, registerLimiter, uploadLimiter, renderLimiter, aiLimiter };
