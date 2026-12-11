@@ -11,6 +11,7 @@ import Aptitude from "./features/prep/pages/Aptitude.page"
 import Experiences from "./features/prep/pages/Experiences.page"
 import Resumes from "./features/prep/pages/Resumes.page"
 import TailorResume from "./features/prep/pages/TailorResume.page"
+import Company from "./features/prep/pages/Company.page"
 import Plans from "./features/prep/pages/Plans.page"
 import PlanWorkspace from "./features/prep/pages/PlanWorkspace.page"
 import ApplyPage from "./features/internship/pages/Apply.page"
@@ -96,6 +97,10 @@ export const router = createBrowserRouter([
             {
                 path: "/student/aptitude",
                 element: <ProtectedRoute role="student"><Aptitude /></ProtectedRoute>
+            },
+            {
+                path: "/student/company/:slug",
+                element: <ProtectedRoute role="student"><Company /></ProtectedRoute>
             },
             {
                 path: "/student/plans",

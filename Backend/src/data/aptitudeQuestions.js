@@ -11,7 +11,7 @@ const APTITUDE_SECTION_KEYS = APTITUDE_SECTIONS.map((s) => s.key);
 
 const q = (section, topic, difficulty, text, options, answer, explanation) => ({ section, topic, difficulty, text, options, answer, explanation });
 
-const APTITUDE_QUESTIONS = [
+const BASE_APTITUDE = [
     // ---------- Quantitative aptitude ----------
     q("quant", "Speed and distance", "easy", "A train 150 m long passes a pole in 10 seconds. What is its speed in km/h?",
         ["45", "54", "60", "72"], "54", "Speed = 150 / 10 = 15 m/s. Multiply by 18/5 to get km/h: 15 × 18/5 = 54 km/h."),
@@ -168,5 +168,9 @@ const APTITUDE_QUESTIONS = [
     q("cs", "Object-oriented programming", "easy", "Which OOP concept lets the same method name behave differently in different classes?",
         ["Encapsulation", "Abstraction", "Inheritance", "Polymorphism"], "Polymorphism", "Polymorphism, for example method overriding, gives one interface many forms."),
 ];
+
+// More questions live in newAptitude.js, which does not import this file
+const { NEW_APTITUDE } = require("./newAptitude");
+const APTITUDE_QUESTIONS = [...BASE_APTITUDE, ...NEW_APTITUDE];
 
 module.exports = { APTITUDE_SECTIONS, APTITUDE_SECTION_KEYS, APTITUDE_QUESTIONS };

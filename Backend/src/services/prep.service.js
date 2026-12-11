@@ -3,7 +3,7 @@ const Question = require("../models/question.model");
 const Attempt = require("../models/attempt.model");
 const MockSession = require("../models/mockSession.model");
 const { createError } = require("../utils/httpError");
-const { PREP_COMPANIES } = require("../config/prepCatalog");
+const { PREP_COMPANIES, PREP_TOPICS_BY_TRACK } = require("../config/prepCatalog");
 const aiService = require("./ai.service");
 
 const MAX_ANSWER_CHARS = 4000;
@@ -29,7 +29,16 @@ async function listQuestionsService(user, { track = "core", topic, company } = {
     if (topic) filter.topic = topic;
     if (company) filter.$or = [{ companies: company }, { companies: { $size: 0 } }];
     const questions = await Question.find(filter).sort({ topic: 1, difficulty: 1, text: 1 }).lean();
-    return questions.map(toPublicQuestion);
+    // The student's best score so far per question (null = never tried), so a practice set can start with new or weak ones
+    const rows = await Attempt.aggregate([
+        { $match: { userId: user._id, questionId: { $in: questions.map((q) => q._id) } } },
+        { $group: { _id: "$questionId", best: { $max: "$score" }, tries: { $sum: 1 } } },
+    ]);
+    const stats = new Map(rows.map((r) => [String(r._id), r]));
+    return questions.map((q) => {
+        const st = stats.get(String(q._id));
+        return { ...toPublicQuestion(q), tries: st?.tries || 0, best: st ? st.best : null };
+    });
 }
 
 // Checks which expected points the answer mentions. A keyword check, not a grader:
@@ -196,7 +205,36 @@ async function getProgressService(user) {
         }
         : null;
 
-    return { totalAttempts, topics, speaking: speakingSummary, companies: PREP_COMPANIES };
+    // One entry per catalogue topic, tried or not, for the topic cards
+    const [triedRows, totalRows, dayRows] = await Promise.all([
+        Attempt.aggregate([
+            { $match: { userId: user._id } },
+            { $group: { _id: { topic: "$topic", q: "$questionId" }, best: { $max: "$score" } } },
+            { $group: { _id: "$_id.topic", tried: { $sum: 1 }, average: { $avg: "$best" } } },
+        ]),
+        Question.aggregate([{ $match: visibleTo(user) }, { $group: { _id: { track: "$track", topic: "$topic" }, total: { $sum: 1 } } }]),
+        Attempt.aggregate([
+            { $match: { userId: user._id } },
+            { $group: { _id: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt", timezone: "Asia/Kolkata" } } } },
+        ]),
+    ]);
+    const triedBy = new Map(triedRows.map((r) => [r._id, r]));
+    const totalBy = new Map(totalRows.map((r) => [`${r._id.track}|${r._id.topic}`, r.total]));
+    const topicStats = Object.entries(PREP_TOPICS_BY_TRACK).flatMap(([track, list]) => list.map((topic) => {
+        const t = triedBy.get(topic);
+        return { track, topic, total: totalBy.get(`${track}|${topic}`) || 0, tried: t?.tried || 0, average: t && t.average !== null ? Math.round(t.average) : null };
+    }));
+    const triedQuestions = topicStats.reduce((n, t) => n + t.tried, 0);
+    const totalQuestions = topicStats.reduce((n, t) => n + t.total, 0);
+
+    // Streak: consecutive days with at least one answer, counted back from today (or yesterday, so today is not lost yet)
+    const days = new Set(dayRows.map((d) => d._id));
+    const istDay = (offset) => new Date(Date.now() + 5.5 * 36e5 - offset * 864e5).toISOString().slice(0, 10);
+    let streak = 0;
+    const from = days.has(istDay(0)) ? 0 : 1;
+    while (days.has(istDay(from + streak))) streak++;
+
+    return { totalAttempts, topics, topicStats, triedQuestions, totalQuestions, streak, speaking: speakingSummary, companies: PREP_COMPANIES };
 }
 
 module.exports = { visibleTo, listQuestionsService, submitAttemptService, listAttemptsService, getProgressService, scoreAnswer, cleanSpeech, toPublicQuestion };

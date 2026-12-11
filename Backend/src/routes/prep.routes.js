@@ -4,7 +4,7 @@ const { experienceUpload } = require("../middleware/experienceUpload.middleware"
 const { uploadLimiter, renderLimiter, aiLimiter } = require("../middleware/rateLimit.middleware");
 const { authMiddleware, roleMiddleware } = require("../middleware/auth.middleware");
 const {
-    listQuestions, submitAttempt, listAttempts, getProgress, getCatalog,
+    getCompany, listQuestions, submitAttempt, listAttempts, getProgress, getCatalog,
     createMockSession, listMockSessions, getMockSession, finishMockSession,
     listStories, createStory, updateStory, deleteStory, jobMatch,
     startAptitudeTest, submitAptitudeTest, getAptitudeTest, listAptitudeTests,
@@ -16,6 +16,7 @@ const router = express.Router();
 const student = [authMiddleware, roleMiddleware("student")];
 
 router.get("/catalog", ...student, getCatalog);
+router.get("/companies/:slug", ...student, getCompany);
 router.get("/questions", ...student, listQuestions);
 router.post("/questions/:id/attempts", ...student, submitAttempt);
 router.get("/attempts", ...student, listAttempts);

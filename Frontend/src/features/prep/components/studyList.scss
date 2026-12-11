@@ -16,3 +16,7 @@
   dt { color: #64748b; font-weight: 600; }
   dd { margin: 0; color: #1e293b; }
 }
+
+.revision { h4 { margin: 12px 0 4px; font-size: 0.85rem; color: #334155; }
+  .revision__points { list-style: disc; padding-left: 20px; display: grid; gap: 5px; li { display: list-item; font-size: 0.9rem; } }
+  .revision__formulas { gap: 5px; code { background: #f1f5f9; padding: 2px 7px; border-radius: 5px; font-size: 0.85rem; } } }

@@ -3,10 +3,14 @@ const { CORE_QUESTIONS } = require("./coreQuestions");
 const { TECH_QUESTIONS } = require("./techQuestions");
 const { HR_QUESTIONS } = require("./hrQuestions");
 const { MODEL_ANSWERS } = require("./modelAnswers");
+const { NEW_CORE_A } = require("./newCoreA");
+const { NEW_CORE_B } = require("./newCoreB");
+const { NEW_CORE_C } = require("./newCoreC");
+const { NEW_TECH } = require("./newTech");
 
 const ALL_QUESTIONS = [
-    ...CORE_QUESTIONS.map((q) => ({ ...q, track: "core" })),
-    ...TECH_QUESTIONS.map((q) => ({ ...q, track: "tech" })),
+    ...[...CORE_QUESTIONS, ...NEW_CORE_A, ...NEW_CORE_B, ...NEW_CORE_C].map((q) => ({ ...q, track: "core" })),
+    ...[...TECH_QUESTIONS, ...NEW_TECH].map((q) => ({ ...q, track: "tech" })),
     ...HR_QUESTIONS.map((q) => ({ ...q, track: "hr" })),
 ].map((q) => {
     const modelAnswer = q.modelAnswer || MODEL_ANSWERS[q.text];
