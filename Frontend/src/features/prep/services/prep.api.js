@@ -199,3 +199,5 @@ export const getPlanAPI = async (id) => (await api.get(`/prep/plans/${id}`)).dat
 export const updatePlanAPI = async (id, payload) => (await api.patch(`/prep/plans/${id}`, payload)).data.data;
 export const toggleTaskAPI = async (id, taskId, done) => (await api.patch(`/prep/plans/${id}/tasks/${taskId}`, { done })).data.data;
 export const deletePlanAPI = async (id) => (await api.delete(`/prep/plans/${id}`)).data.data;
+
+export const getCompanyAPI = async (slug) => (await api.get(`/prep/companies/${slug}`)).data.data;

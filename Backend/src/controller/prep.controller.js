@@ -10,6 +10,9 @@ const planService = require("../services/plan.service");
 const { APTITUDE_SECTIONS } = require("../data/aptitudeQuestions");
 const { PREP_COMPANIES, PREP_TOPICS_BY_TRACK, STORY_TAGS } = require("../config/prepCatalog");
 const { STUDY_RESOURCES } = require("../config/studyResources");
+const { REVISION_SHEETS } = require("../config/revisionSheets");
+const { COMPANY_GUIDES } = require("../config/companyGuides");
+const Question = require("../models/question.model");
 
 async function listQuestions(req, res, next) {
     try {
@@ -43,8 +46,23 @@ async function getProgress(req, res, next) {
     } catch (err) { next(err); }
 }
 
+async function getCompany(req, res, next) {
+    try {
+        const company = PREP_COMPANIES.find((c) => c.slug === req.params.slug);
+        const guide = COMPANY_GUIDES[req.params.slug];
+        if (!company || !guide) return res.status(404).json({ success: false, message: "Company not found" });
+        const rows = await Question.aggregate([
+            { $match: { ownerId: null, companies: company.slug } },
+            { $group: { _id: { track: "$track", topic: "$topic" }, questions: { $sum: 1 } } },
+        ]);
+        const tagged = Object.fromEntries(rows.map((r) => [`${r._id.track}|${r._id.topic}`, r.questions]));
+        const topics = guide.focusTopics.map((t) => ({ ...t, questions: tagged[`${t.track}|${t.topic}`] || 0 }));
+        return res.status(200).json({ success: true, data: { ...company, ...guide, focusTopics: topics } });
+    } catch (err) { next(err); }
+}
+
 function getCatalog(req, res) {
-    return res.status(200).json({ success: true, data: { companies: PREP_COMPANIES, topicsByTrack: PREP_TOPICS_BY_TRACK, studyByTopic: STUDY_RESOURCES, storyTags: STORY_TAGS, aptitudeSections: APTITUDE_SECTIONS } });
+    return res.status(200).json({ success: true, data: { companies: PREP_COMPANIES, topicsByTrack: PREP_TOPICS_BY_TRACK, studyByTopic: STUDY_RESOURCES, revisionByTopic: REVISION_SHEETS, storyTags: STORY_TAGS, aptitudeSections: APTITUDE_SECTIONS } });
 }
 
 async function createMockSession(req, res, next) {
@@ -260,7 +278,7 @@ async function renderResume(req, res, next) {
     } catch (err) { next(err); }
 }
 
-module.exports = {
+module.exports = { getCompany,
     createPlan, listPlans, getPlan, updatePlan, toggleTask, deletePlan, aiResumeSummary, aiResumeBullets, tailorResume, importResume, listResumes, createResume, getResume, updateResume, deleteResume, renderResume,
     extractExperience, saveExperience, listExperiences, getExperience, deleteExperience,
     startAptitudeTest, submitAptitudeTest, getAptitudeTest, listAptitudeTests,
