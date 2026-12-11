@@ -6,6 +6,8 @@ const { sanitizeResume } = require("../utils/resumeData");
 const { renderPdf, fitToOnePage } = require("../utils/resumePdf");
 const { renderLatex } = require("../utils/resumeLatex");
 const { MAX_RESUME_BYTES } = require("./resume.service");
+const { resolveJob, jobKeywords } = require("./jobMatch.service");
+const { tailorResume } = require("../utils/resumeTailor");
 
 const MAX_RESUMES = 10;
 
@@ -19,7 +21,7 @@ const LATEX_TIERS = [
 
 const toPublic = (doc) => ({
     _id: doc._id, title: doc.title, header: doc.header, sections: doc.sections,
-    importedFrom: doc.importedFrom, createdAt: doc.createdAt, updatedAt: doc.updatedAt,
+    importedFrom: doc.importedFrom, forJob: doc.forJob, createdAt: doc.createdAt, updatedAt: doc.updatedAt,
 });
 
 async function findOwn(user, id) {
@@ -45,15 +47,15 @@ async function importResumeService(file) {
 }
 
 async function listResumesService(user) {
-    const docs = await Resume.find({ userId: user._id }).sort({ updatedAt: -1 }).select("title header.name importedFrom updatedAt createdAt");
-    return docs.map((d) => ({ _id: d._id, title: d.title, name: d.header?.name || "", importedFrom: d.importedFrom, updatedAt: d.updatedAt }));
+    const docs = await Resume.find({ userId: user._id }).sort({ updatedAt: -1 }).select("title header.name importedFrom forJob updatedAt createdAt");
+    return docs.map((d) => ({ _id: d._id, title: d.title, name: d.header?.name || "", importedFrom: d.importedFrom, forJob: d.forJob, updatedAt: d.updatedAt }));
 }
 
 async function createResumeService(user, body) {
     const count = await Resume.countDocuments({ userId: user._id });
     if (count >= MAX_RESUMES) throw createError(400, `You can keep up to ${MAX_RESUMES} resumes. Delete one first.`);
     const data = sanitizeResume(body);
-    const doc = await Resume.create({ ...data, userId: user._id, importedFrom: String(body.importedFrom || "").slice(0, 120) });
+    const doc = await Resume.create({ ...data, userId: user._id, importedFrom: String(body.importedFrom || "").slice(0, 120), forJob: String(body.forJob || "").slice(0, 160) });
     return toPublic(doc);
 }
 
@@ -93,7 +95,30 @@ async function renderResumeService(body, format) {
     return { content: pdf.buffer, type: "application/pdf", fileName: `${base}_resume.pdf`, pages: pdf.pages, trimmed: pdf.trimmed };
 }
 
+// Compares a resume with a job and returns a tailored draft. Nothing is saved: the student reviews it first.
+async function tailorResumeService(user, body = {}) {
+    let resume;
+    if (body.resumeId) resume = toPublic(await findOwn(user, body.resumeId));
+    else if (body.resume && typeof body.resume === "object") resume = body.resume;
+    else throw createError(400, "Choose a resume to tailor");
+
+    const { job, internship } = await resolveJob({ internshipId: body.internshipId, jobText: body.jobText });
+    // Pasted descriptions have no title or company, so the student can name them
+    if (!internship) {
+        job.title = String(body.jobTitle || "").trim().slice(0, 80);
+        job.company = String(body.company || "").trim().slice(0, 80);
+    }
+    const confirmed = Array.isArray(body.confirmedSkills) ? body.confirmedSkills.filter((k) => typeof k === "string").slice(0, 40) : [];
+    const result = tailorResume(resume, job, {
+        keywords: jobKeywords(job.text),
+        listedSkills: job.listedSkills,
+        profileSkills: user.skills || [],
+        confirmed,
+    });
+    return { job: { title: job.title, company: job.company, fromListing: Boolean(internship) }, ...result };
+}
+
 module.exports = {
-    importResumeService, listResumesService, createResumeService, getResumeService,
+    tailorResumeService, importResumeService, listResumesService, createResumeService, getResumeService,
     updateResumeService, deleteResumeService, renderResumeService, MAX_RESUMES,
 };

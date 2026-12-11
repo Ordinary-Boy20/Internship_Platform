@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import {
     importResumeAPI, listResumesAPI, getResumeAPI, createResumeAPI, updateResumeAPI, deleteResumeAPI, renderResumeAPI,
 } from "../services/prep.api";
@@ -261,10 +261,21 @@ const Resumes = () => {
     const [dragging, setDragging] = useState(false);
     const [newType, setNewType] = useState("list");
     const fileRef = useRef(null);
+    const [params, setParams] = useSearchParams();
     const previewUrlRef = useRef("");
 
     const refreshList = useCallback(() => listResumesAPI().then(setList).catch((err) => setError(getErrorMessage(err, "Could not load your resumes"))), []);
     useEffect(() => { refreshList(); }, [refreshList]);
+
+    // Opened from the tailor page: ?open=<resume id>
+    useEffect(() => {
+        const id = params.get("open");
+        if (!id) return;
+        setParams({}, { replace: true });
+        getResumeAPI(id)
+            .then((data) => { setDoc(data); setDirty(false); setMessage(data.forJob ? `Tailored for ${data.forJob}. Check the summary and the points, then download.` : ""); })
+            .catch((err) => setError(getErrorMessage(err, "Could not open this resume")));
+    }, [params, setParams]);
 
     // Live preview: re-render the PDF a moment after the student stops typing
     useEffect(() => {
@@ -409,7 +420,10 @@ const Resumes = () => {
                     <h1>Resume builder</h1>
                     <p className="muted">Start from your existing resume, edit it in sections, and download a one-page PDF in the standard Overleaf (Jake&apos;s Resume) format, or open the LaTeX in Overleaf.</p>
                 </div>
-                <Link to="/student/prep" className="rb-link">Back to practice</Link>
+                <span className="rb-links">
+                    <Link to="/student/resumes/tailor" className="rb-link">Tailor for a job</Link>
+                    <Link to="/student/prep" className="rb-link">Back to practice</Link>
+                </span>
             </header>
 
             {error && <p className="alert alert-error" role="alert">{error}</p>}
@@ -440,6 +454,7 @@ const Resumes = () => {
                                 <li key={r._id}>
                                     <button type="button" onClick={() => open(r._id)}>
                                         <strong>{r.title}</strong>
+                                        {r.forJob && <span className="rb-for">For {r.forJob}</span>}
                                         <span className="muted small">Edited {new Date(r.updatedAt).toLocaleDateString()}</span>
                                     </button>
                                 </li>

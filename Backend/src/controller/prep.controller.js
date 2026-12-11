@@ -212,6 +212,12 @@ async function deleteResume(req, res, next) {
     } catch (err) { next(err); }
 }
 
+async function tailorResume(req, res, next) {
+    try {
+        return res.status(200).json({ success: true, data: await resumeBuilder.tailorResumeService(req.user, req.body) });
+    } catch (err) { next(err); }
+}
+
 async function renderResume(req, res, next) {
     try {
         const format = req.query.format === "tex" ? "tex" : "pdf";
@@ -229,7 +235,7 @@ async function renderResume(req, res, next) {
 }
 
 module.exports = {
-    importResume, listResumes, createResume, getResume, updateResume, deleteResume, renderResume,
+    tailorResume, importResume, listResumes, createResume, getResume, updateResume, deleteResume, renderResume,
     extractExperience, saveExperience, listExperiences, getExperience, deleteExperience,
     startAptitudeTest, submitAptitudeTest, getAptitudeTest, listAptitudeTests,
     jobMatch,

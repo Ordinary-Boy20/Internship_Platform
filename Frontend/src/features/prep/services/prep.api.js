@@ -173,3 +173,9 @@ export async function renderResumeAPI(resume, format = "pdf") {
     try { trimmed = JSON.parse(decodeURIComponent(response.headers["x-resume-trimmed"] || "[]")); } catch { trimmed = []; }
     return { blob: response.data, fileName, pages: Number(response.headers["x-resume-pages"]) || null, trimmed };
 }
+
+// Compares a saved resume with a job and returns a tailored draft (nothing is saved)
+export async function tailorResumeAPI(payload) {
+    const response = await api.post("/prep/resumes/tailor", payload);
+    return response.data.data;
+}

@@ -8,6 +8,8 @@ const resumeSchema = new mongoose.Schema({
     header: { type: mongoose.Schema.Types.Mixed, default: {} },
     sections: { type: [mongoose.Schema.Types.Mixed], default: [] },
     importedFrom: { type: String, trim: true, maxlength: 120, default: "" },
+    // Set when the resume was tailored for a job, e.g. "Graduate Engineer Trainee at Tata Power"
+    forJob: { type: String, trim: true, maxlength: 160, default: "" },
 }, { timestamps: true });
 
 module.exports = mongoose.model("Resume", resumeSchema);

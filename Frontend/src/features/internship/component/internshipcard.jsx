@@ -82,6 +82,9 @@ const InternshipCard = ({ internship, isApplied }) => {
                 <button type="button" className="prepare-button" onClick={() => navigate(`/student/job-prep?internship=${internship._id}`)}>
                     Prepare
                 </button>
+                <button type="button" className="prepare-button" onClick={() => navigate(`/student/resumes/tailor?listing=${internship._id}`)}>
+                    Tailor resume
+                </button>
             </div>
         </div>
     );

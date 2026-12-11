@@ -9,7 +9,7 @@ const {
     listStories, createStory, updateStory, deleteStory, jobMatch,
     startAptitudeTest, submitAptitudeTest, getAptitudeTest, listAptitudeTests,
     extractExperience, saveExperience, listExperiences, getExperience, deleteExperience,
-    importResume, listResumes, createResume, getResume, updateResume, deleteResume, renderResume,
+    tailorResume, importResume, listResumes, createResume, getResume, updateResume, deleteResume, renderResume,
 } = require("../controller/prep.controller");
 
 const router = express.Router();
@@ -46,6 +46,7 @@ router.post("/aptitude/:id/submit", ...student, submitAptitudeTest);
 // Resume builder (resume files are read in memory and never stored; the structured resume is saved)
 router.post("/resumes/import", ...student, uploadLimiter, resumeUpload, importResume);
 router.post("/resumes/render", ...student, renderLimiter, renderResume);
+router.post("/resumes/tailor", ...student, renderLimiter, tailorResume);
 router.get("/resumes", ...student, listResumes);
 router.post("/resumes", ...student, createResume);
 router.get("/resumes/:id", ...student, getResume);
