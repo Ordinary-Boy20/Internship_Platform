@@ -33,3 +33,9 @@
 .tl-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .tl-summary { background: #f8fafc; border-radius: 8px; padding: 10px 12px; font-size: 0.9rem; }
 @media (max-width: 900px) { .tl-columns, .tl-compare, .tl-row, .tl-score { grid-template-columns: 1fr; } }
+.tl-ideas { .tl-idea { border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; background: #f8fafc; summary { cursor: pointer; display: grid; gap: 2px; list-style: none; &::-webkit-details-marker { display: none; } }
+    ol, ul { margin: 4px 0 8px 20px; padding: 0; li { margin-bottom: 4px; font-size: 0.9rem; } } } }
+.tl-idea__meta { font-size: 0.8rem; color: #64748b; }
+.tl-idea__closes { font-size: 0.82rem; color: #166534; font-weight: 600; }
+.tl-refs { list-style: none !important; margin-left: 0 !important; li { display: grid; gap: 2px; } a { color: #2453a6; font-weight: 600; word-break: break-all; } }
+.tl-refs__why { font-size: 0.86rem; color: #334155; }

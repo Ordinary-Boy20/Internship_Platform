@@ -220,6 +220,44 @@ const TailorResume = () => {
                         </section>
                     </div>
 
+                    {result.projectIdeas?.length > 0 && (
+                        <section className="tl-card tl-ideas" aria-label="Projects to build">
+                            <h2>Projects that would close your gaps</h2>
+                            <p className="muted">Your resume does not show some things this job asks for. Building one of these gives you real, honest points to add. Open-source references are there to learn from: understand them and write your own, do not copy.</p>
+                            {result.projectIdeas.map((p) => (
+                                <details key={p.id} className="tl-idea">
+                                    <summary>
+                                        <strong>{p.title}</strong>
+                                        <span className="tl-idea__meta">{p.level} · about {p.time}</span>
+                                        <span className="tl-idea__closes">Closes: {p.closes.map((c) => c.label).join(", ")}</span>
+                                    </summary>
+                                    <p>{p.summary}</p>
+                                    <h3>How to build it</h3>
+                                    <ol>{p.steps.map((st, i) => <li key={i}>{st}</li>)}</ol>
+                                    <h3>What to have at the end</h3>
+                                    <ul>{p.deliver.map((d, i) => <li key={i}>{d}</li>)}</ul>
+                                    <h3>Resume points to write afterwards</h3>
+                                    <p className="tl-hint">Fill the [brackets] with your real numbers. Only add them once you have actually built and measured it.</p>
+                                    <ul>{p.bullets.map((b, i) => <li key={i}>{b}</li>)}</ul>
+                                    <h3>Questions an interviewer may ask</h3>
+                                    <ul>{p.questions.map((q, i) => <li key={i}>{q}</li>)}</ul>
+                                    <h3>References on GitHub</h3>
+                                    {p.references.length > 0 ? (
+                                        <ul className="tl-refs">
+                                            {p.references.map((r) => (
+                                                <li key={r.name}>
+                                                    <a href={r.url} target="_blank" rel="noopener noreferrer">{r.name}</a>
+                                                    <span className="tl-hint"> ★{r.stars} · licence {r.license} · checked {r.checked}</span>
+                                                    <span className="tl-refs__why">{r.why}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    ) : <p className="tl-hint">{p.refNote || "No reference recommended."}</p>}
+                                </details>
+                            ))}
+                        </section>
+                    )}
+
                     <section className="tl-card tl-result">
                         <h2>The tailored resume</h2>
                         <p className="muted">It stays on one page. If the job needs it, the least relevant points are left out of the download, and your original is never changed.</p>

@@ -1,0 +1,359 @@
+{
+  "MATPOWER/matpower": {
+    "url": "https://github.com/MATPOWER/matpower",
+    "stars": 612,
+    "license": "NOASSERTION",
+    "pushed": "2026-11-16",
+    "checked": "2026-12-11"
+  },
+  "e2nIEE/pandapower": {
+    "url": "https://github.com/e2nIEE/pandapower",
+    "stars": 1345,
+    "license": "NOASSERTION",
+    "pushed": "2026-12-07",
+    "checked": "2026-12-11"
+  },
+  "manuvarkey/GElectrical": {
+    "url": "https://github.com/manuvarkey/GElectrical",
+    "stars": 207,
+    "license": "GPL-3.0",
+    "pushed": "2026-12-11",
+    "checked": "2026-12-11"
+  },
+  "Ahmad-M-Salameh/Transformer-Differential-Relay-Protection": {
+    "url": "https://github.com/Ahmad-M-Salameh/Transformer-Differential-Relay-Protection",
+    "stars": 1,
+    "license": "none",
+    "pushed": "2026-05-27",
+    "checked": "2026-12-11"
+  },
+  "Autonomy-Logic/openplc-runtime": {
+    "url": "https://github.com/Autonomy-Logic/openplc-runtime",
+    "stars": 492,
+    "license": "GPL-3.0",
+    "pushed": "2026-12-10",
+    "checked": "2026-12-11"
+  },
+  "Autonomy-Logic/openplc-editor": {
+    "url": "https://github.com/Autonomy-Logic/openplc-editor",
+    "stars": 471,
+    "license": "GPL-3.0",
+    "pushed": "2026-12-11",
+    "checked": "2026-12-11"
+  },
+  "pyscada/PyScada": {
+    "url": "https://github.com/pyscada/PyScada",
+    "stars": 652,
+    "license": "AGPL-3.0",
+    "pushed": "2026-04-03",
+    "checked": "2026-12-11"
+  },
+  "agbfgakjl/induction-motor-vf-control-simulation": {
+    "url": "https://github.com/agbfgakjl/induction-motor-vf-control-simulation",
+    "stars": 3,
+    "license": "MIT",
+    "pushed": "2026-08-01",
+    "checked": "2026-12-11"
+  },
+  "marwa-abdelkareem/4kW_PV_MPPT_Boost_Converter_MATLAB_Simulink": {
+    "url": "https://github.com/marwa-abdelkareem/4kW_PV_MPPT_Boost_Converter_MATLAB_Simulink",
+    "stars": 3,
+    "license": "none",
+    "pushed": "2026-04-16",
+    "checked": "2026-12-11"
+  },
+  "AlterWL/Battery_SOC_Estimation": {
+    "url": "https://github.com/AlterWL/Battery_SOC_Estimation",
+    "stars": 440,
+    "license": "GPL-3.0",
+    "pushed": "2024-04-12",
+    "checked": "2026-12-11"
+  },
+  "openenergymonitor/EmonLib": {
+    "url": "https://github.com/openenergymonitor/EmonLib",
+    "stars": 628,
+    "license": "AGPL-3.0",
+    "pushed": "2023-05-08",
+    "checked": "2026-12-11"
+  },
+  "br3ttb/Arduino-PID-Library": {
+    "url": "https://github.com/br3ttb/Arduino-PID-Library",
+    "stars": 2212,
+    "license": "none",
+    "pushed": "2024-05-31",
+    "checked": "2026-12-11"
+  },
+  "ben-marshall/uart": {
+    "url": "https://github.com/ben-marshall/uart",
+    "stars": 199,
+    "license": "MIT",
+    "pushed": "2021-11-10",
+    "checked": "2026-12-11"
+  },
+  "WangXuan95/FPGA-UART": {
+    "url": "https://github.com/WangXuan95/FPGA-UART",
+    "stars": 354,
+    "license": "GPL-3.0",
+    "pushed": "2023-09-14",
+    "checked": "2026-12-11"
+  },
+  "dpretet/async_fifo": {
+    "url": "https://github.com/dpretet/async_fifo",
+    "stars": 508,
+    "license": "NOASSERTION",
+    "pushed": "2026-10-17",
+    "checked": "2026-12-11"
+  },
+  "kagandikmen/V-FRONT": {
+    "url": "https://github.com/kagandikmen/V-FRONT",
+    "stars": 3,
+    "license": "MIT",
+    "pushed": "2026-10-04",
+    "checked": "2026-12-11"
+  },
+  "FreeRTOS/FreeRTOS-Kernel": {
+    "url": "https://github.com/FreeRTOS/FreeRTOS-Kernel",
+    "stars": 4721,
+    "license": "MIT",
+    "pushed": "2026-12-01",
+    "checked": "2026-12-11"
+  },
+  "espressif/esp-idf": {
+    "url": "https://github.com/espressif/esp-idf",
+    "stars": 19732,
+    "license": "Apache-2.0",
+    "pushed": "2026-12-09",
+    "checked": "2026-12-11"
+  },
+  "realworld-apps/realworld": {
+    "url": "https://github.com/realworld-apps/realworld",
+    "stars": 84444,
+    "license": "NOASSERTION",
+    "pushed": "2026-11-20",
+    "checked": "2026-12-11"
+  },
+  "goldbergyoni/nodebestpractices": {
+    "url": "https://github.com/goldbergyoni/nodebestpractices",
+    "stars": 105809,
+    "license": "CC-BY-SA-4.0",
+    "pushed": "2026-06-15",
+    "checked": "2026-12-11"
+  },
+  "docker/awesome-compose": {
+    "url": "https://github.com/docker/awesome-compose",
+    "stars": 46829,
+    "license": "CC0-1.0",
+    "pushed": "2026-12-05",
+    "checked": "2026-12-11"
+  },
+  "codecrafters-io/build-your-own-x": {
+    "url": "https://github.com/codecrafters-io/build-your-own-x",
+    "stars": 568650,
+    "license": "none",
+    "pushed": "2026-11-19",
+    "checked": "2026-12-11"
+  },
+  "syedasakina7/Reactive-power-compensation-using-3-phase-STATCOM-on-MATLAB-Simulink": {
+    "url": "https://github.com/syedasakina7/Reactive-power-compensation-using-3-phase-STATCOM-on-MATLAB-Simulink",
+    "stars": 1,
+    "license": "none",
+    "pushed": "2026-07-10",
+    "checked": "2026-12-11"
+  },
+  "Critical-Infrastructure-Systems-Lab/PowNet": {
+    "url": "https://github.com/Critical-Infrastructure-Systems-Lab/PowNet",
+    "stars": 95,
+    "license": "MIT",
+    "pushed": "2026-02-16",
+    "checked": "2026-12-11"
+  },
+  "dafrie/lstm-load-forecasting": {
+    "url": "https://github.com/dafrie/lstm-load-forecasting",
+    "stars": 211,
+    "license": "MIT",
+    "pushed": "2017-06-26",
+    "checked": "2026-12-11"
+  },
+  "simplefoc/Arduino-SimpleFOCShield": {
+    "url": "https://github.com/simplefoc/Arduino-SimpleFOCShield",
+    "stars": 636,
+    "license": "MIT",
+    "pushed": "2026-11-17",
+    "checked": "2026-12-11"
+  },
+  "simplefoc/Arduino-FOC-balancer": {
+    "url": "https://github.com/simplefoc/Arduino-FOC-balancer",
+    "stars": 279,
+    "license": "MIT",
+    "pushed": "2024-07-31",
+    "checked": "2026-12-11"
+  },
+  "PyPSA/PyPSA": {
+    "url": "https://github.com/PyPSA/PyPSA",
+    "stars": 2280,
+    "license": "MIT",
+    "pushed": "2026-12-11",
+    "checked": "2026-12-11"
+  },
+  "oemof/oemof-solph": {
+    "url": "https://github.com/oemof/oemof-solph",
+    "stars": 436,
+    "license": "none",
+    "pushed": "2026-12-11",
+    "checked": "2026-12-11"
+  },
+  "pymodbus-dev/pymodbus": {
+    "url": "https://github.com/pymodbus-dev/pymodbus",
+    "stars": 2822,
+    "license": "NOASSERTION",
+    "pushed": "2026-12-11",
+    "checked": "2026-12-11"
+  },
+  "mz-automation/libiec61850": {
+    "url": "https://github.com/mz-automation/libiec61850",
+    "stars": 1266,
+    "license": "GPL-3.0",
+    "pushed": "2026-10-21",
+    "checked": "2026-12-11"
+  },
+  "CURENT/andes": {
+    "url": "https://github.com/CURENT/andes",
+    "stars": 399,
+    "license": "NOASSERTION",
+    "pushed": "2026-12-09",
+    "checked": "2026-12-11"
+  },
+  "pvlib/pvlib-python": {
+    "url": "https://github.com/pvlib/pvlib-python",
+    "stars": 1753,
+    "license": "BSD-3-Clause",
+    "pushed": "2026-12-10",
+    "checked": "2026-12-11"
+  },
+  "microsoft/powerbi-desktop-samples": {
+    "url": "https://github.com/microsoft/powerbi-desktop-samples",
+    "stars": 2287,
+    "license": "MIT",
+    "pushed": "2026-12-01",
+    "checked": "2026-12-11"
+  },
+  "guipsamora/pandas_exercises": {
+    "url": "https://github.com/guipsamora/pandas_exercises",
+    "stars": 13404,
+    "license": "BSD-3-Clause",
+    "pushed": "2025-10-17",
+    "checked": "2026-12-11"
+  },
+  "jakevdp/PythonDataScienceHandbook": {
+    "url": "https://github.com/jakevdp/PythonDataScienceHandbook",
+    "stars": 50573,
+    "license": "MIT",
+    "pushed": "2024-06-26",
+    "checked": "2026-12-11"
+  },
+  "scikit-learn/scikit-learn": {
+    "url": "https://github.com/scikit-learn/scikit-learn",
+    "stars": 68556,
+    "license": "BSD-3-Clause",
+    "pushed": "2026-12-11",
+    "checked": "2026-12-11"
+  },
+  "ageron/handson-ml3": {
+    "url": "https://github.com/ageron/handson-ml3",
+    "stars": 14662,
+    "license": "Apache-2.0",
+    "pushed": "2026-10-06",
+    "checked": "2026-12-11"
+  },
+  "AllenDowney/ThinkStats2": {
+    "url": "https://github.com/AllenDowney/ThinkStats2",
+    "stars": 4254,
+    "license": "GPL-3.0",
+    "pushed": "2026-10-10",
+    "checked": "2026-12-11"
+  },
+  "statsmodels/statsmodels": {
+    "url": "https://github.com/statsmodels/statsmodels",
+    "stars": 11801,
+    "license": "BSD-3-Clause",
+    "pushed": "2026-12-11",
+    "checked": "2026-12-11"
+  },
+  "scrapy/scrapy": {
+    "url": "https://github.com/scrapy/scrapy",
+    "stars": 65864,
+    "license": "BSD-3-Clause",
+    "pushed": "2026-12-03",
+    "checked": "2026-12-11"
+  },
+  "apache/airflow": {
+    "url": "https://github.com/apache/airflow",
+    "stars": 47890,
+    "license": "Apache-2.0",
+    "pushed": "2026-12-11",
+    "checked": "2026-12-11"
+  },
+  "DataTalksClub/data-engineering-zoomcamp": {
+    "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp",
+    "stars": 47384,
+    "license": "none",
+    "pushed": "2026-12-11",
+    "checked": "2026-12-11"
+  },
+  "rasbt/mlxtend": {
+    "url": "https://github.com/rasbt/mlxtend",
+    "stars": 5198,
+    "license": "NOASSERTION",
+    "pushed": "2026-11-13",
+    "checked": "2026-12-11"
+  },
+  "cjhutto/vaderSentiment": {
+    "url": "https://github.com/cjhutto/vaderSentiment",
+    "stars": 5108,
+    "license": "MIT",
+    "pushed": "2026-03-02",
+    "checked": "2026-12-11"
+  },
+  "nltk/nltk": {
+    "url": "https://github.com/nltk/nltk",
+    "stars": 14780,
+    "license": "Apache-2.0",
+    "pushed": "2026-12-07",
+    "checked": "2026-12-11"
+  },
+  "streamlit/streamlit": {
+    "url": "https://github.com/streamlit/streamlit",
+    "stars": 46725,
+    "license": "Apache-2.0",
+    "pushed": "2026-12-11",
+    "checked": "2026-12-11"
+  },
+  "dbt-labs/jaffle-shop": {
+    "url": "https://github.com/dbt-labs/jaffle-shop",
+    "stars": 407,
+    "license": "none",
+    "pushed": "2026-11-24",
+    "checked": "2026-12-11"
+  },
+  "Data-Centric-AI-Community/fg-data-profiling": {
+    "url": "https://github.com/Data-Centric-AI-Community/fg-data-profiling",
+    "stars": 13775,
+    "license": "MIT",
+    "pushed": "2026-11-16",
+    "checked": "2026-12-11"
+  },
+  "meta/prophet": {
+    "url": "https://github.com/meta/prophet",
+    "stars": 20546,
+    "license": "MIT",
+    "pushed": "2026-12-07",
+    "checked": "2026-12-11"
+  },
+  "fivetran/great_expectations": {
+    "url": "https://github.com/fivetran/great_expectations",
+    "stars": 11981,
+    "license": "Apache-2.0",
+    "pushed": "2026-12-09",
+    "checked": "2026-12-11"
+  }
+}
