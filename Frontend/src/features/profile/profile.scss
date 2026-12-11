@@ -16,7 +16,7 @@
 .profile-breadcrumb {
   font-size: 0.78rem;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
+  text-transform: none;
   color: #94a3b8;
 }
 
@@ -40,7 +40,7 @@
 
 .profile-primary {
   border: none;
-  background: #1e3a8a;
+  background: #1b3a63;
   color: #ffffff;
   padding: 10px 18px;
   border-radius: 10px;
@@ -50,7 +50,7 @@
 }
 
 .profile-primary:hover {
-  background: #1e40af;
+  background: #1c3f86;
 }
 
 .profile-cards {
@@ -69,7 +69,7 @@
 .info-label {
   font-size: 0.7rem;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
+  text-transform: none;
   color: #9ca3af;
   font-weight: 700;
 }
@@ -83,7 +83,7 @@
 }
 
 .info-value.is-complete {
-  color: #1d4ed8;
+  color: #2453a6;
 }
 
 .profile-card {
@@ -111,14 +111,14 @@
 
 .profile-progress__bar div {
   height: 100%;
-  background: #1d4ed8;
+  background: #2453a6;
   border-radius: inherit;
 }
 
 .profile-suggestions h2 {
   margin: 0 0 8px;
   font-size: 0.9rem;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.12em;
   color: #9ca3af;
 }
@@ -138,7 +138,7 @@
 .form-row label {
   font-size: 0.72rem;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
+  text-transform: none;
   font-weight: 700;
   color: #6b7280;
 }
@@ -181,4 +181,16 @@
   .profile-page {
     padding: 22px 14px 30px;
   }
+}
+
+/* Resume import */
+.resume-import { display: grid; gap: 14px; margin-bottom: 16px; }
+.resume-import h2 { font-size: 1.05rem; margin-bottom: 2px; }
+.resume-import__row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.resume-import__label { font-size: 0.9rem; color: #475569; margin-bottom: 8px; }
+.resume-import__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.skill-chip {
+    border: 1px solid #cbd5e1; background: #fff; color: #64748b; border-radius: 999px;
+    padding: 5px 12px; font: inherit; font-size: 0.85rem; cursor: pointer;
+    &.is-on { background: #eff6ff; border-color: #2453a6; color: #1b3a63; }
 }

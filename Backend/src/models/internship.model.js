@@ -1,97 +1,97 @@
 const mongoose = require('mongoose');
+const { BRANCHES, INTERNSHIP_TYPES, FORM_FIELD_TYPES, APPLY_MODES } = require('../config/constants');
 
 const internshipSchema = new mongoose.Schema({
-    title: { 
-        type: String, 
-        required: [true, "Internship title is required"],
-        trim: true 
-    },
-    companyName: { 
-        type: String, 
-        required: [true, "Company name is required"],
-        trim: true 
-    },
-    description: { 
+    title: {
         type: String,
+        required: [true, "Internship title is required"],
         trim: true
     },
+    companyName: {
+        type: String,
+        required: [true, "Company name is required"],
+        trim: true
+    },
+    description: {
+        type: String,
+        trim: true,
+        default: ""
+    },
     eligibility: {
-        minCgpa: { 
-            type: Number, 
+        minCgpa: {
+            type: Number,
             default: 0,
             min: 0,
             max: 10,
             index: true
         },
-        branches: [{ 
-            type: String, 
-            enum: ['CSE', 'EE', 'ME', 'Civil', 'ECE', 'Other'],
-            trim: true 
+        branches: [{
+            type: String,
+            enum: BRANCHES,
+            trim: true
         }],
-        Skills: [{ 
-            type: String, 
-            trim: true 
-        }],
-
+        // Skills are a preference used for match scoring; they never block an application.
         preferredSkills: [{
             type: String,
             trim: true
         }]
     },
-    formFields: [
-        {
-        key : { type: String, required: true },
-        label: { type: String, required: true },
-        type: { 
-            type: String, 
-            enum: ["text", "number", "file", "url"], 
-            default: "text" 
+    formFields: [{
+        key: { type: String, required: true, trim: true },
+        label: { type: String, required: true, trim: true },
+        type: {
+            type: String,
+            enum: FORM_FIELD_TYPES,
+            default: "text"
         },
         required: { type: Boolean, default: false }
-        }
-    ],
-    deadline: { 
-        type: Date, 
-        required: [true, "Application deadline is required"] 
+    }],
+    // 'google_form': students apply on the company's Google Form and record it here.
+    // 'portal': students answer the questions below inside the app.
+    applyMode: {
+        type: String,
+        enum: APPLY_MODES,
+        default: "portal"
+    },
+    formLink: {
+        type: String,
+        trim: true,
+        default: ""
+    },
+    deadline: {
+        type: Date,
+        required: [true, "Application deadline is required"]
     },
     status: {
         type: String,
         enum: ["active", "closed"],
         default: "active"
     },
-
-    isLocked : {
-        type: Boolean,
-        default: false , 
-    },
-
     stipend: {
         type: Number,
         default: 0,
         min: 0
     },
-
     location: {
         type: String,
-        trim: true
+        trim: true,
+        default: ""
     },
-
     type: {
         type: String,
-        enum: ["full-time", "part-time", "remote"],
+        enum: INTERNSHIP_TYPES,
         default: "full-time"
     },
-
-    
     createdBy: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: "User", 
-        required: true
+        ref: "User",
+        required: true,
+        index: true
     }
-    }, {
-    timestamps: true 
-    });
+}, {
+    timestamps: true
+});
 
-const  InternshipModel = mongoose.model('Internship', internshipSchema);
+const InternshipModel = mongoose.model('Internship', internshipSchema);
 
 module.exports = InternshipModel;

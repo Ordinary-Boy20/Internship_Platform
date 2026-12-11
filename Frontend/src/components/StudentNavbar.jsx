@@ -23,7 +23,10 @@ const StudentNavbar = () => {
             </div>
             <div className="student-navbar__links">
                 <NavLink to="/student/dashboard">Dashboard</NavLink>
+                <NavLink to="/notices">Notices</NavLink>
+                <NavLink to="/placements">Placements</NavLink>
                 <NavLink to="/student/myApplication">My Applications</NavLink>
+                <NavLink to="/student/prep">Practice</NavLink>
                 <NavLink to="/student/profile">Profile</NavLink>
                 <button type="button" onClick={onLogout}>Logout</button>
             </div>

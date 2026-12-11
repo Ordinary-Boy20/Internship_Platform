@@ -1,56 +1,54 @@
 .timeline {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 6px;
-}
-
-.timeline-line {
-  flex: 1;
-  height: 1px;
-  background: #e5e7eb;
+    list-style: none;
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    overflow-x: auto;
+    padding: 6px 2px;
 }
 
 .timeline-step {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+    flex: 1 0 96px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    text-align: center;
+    font-size: 0.78rem;
+    color: #94a3b8;
+
+    &:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        top: 12px;
+        left: 50%;
+        width: 100%;
+        height: 2px;
+        background: #e2e8f0;
+        z-index: 0;
+    }
+    &.is-done:not(:last-child)::after { background: #2453a6; }
+    &.is-done, &.is-current { color: #0f172a; font-weight: 600; }
 }
 
 .timeline-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 999px;
-  border: 1.5px solid #cbd5f5;
-  background: #ffffff;
-  display: grid;
-  place-items: center;
-  font-size: 9px;
-  color: #ffffff;
-  line-height: 1;
+    position: relative;
+    z-index: 1;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    border: 2px solid #cbd5e1;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #64748b;
+
+    .is-done & { background: #2453a6; border-color: #2453a6; color: #fff; }
+    .is-current & { box-shadow: 0 0 0 4px #dbeafe; }
+    .is-rejected & { background: #dc2626; border-color: #dc2626; color: #fff; }
 }
 
-.timeline-label {
-  font-size: 0.75rem;
-  color: #9ca3af;
-  font-weight: 600;
-}
-
-.timeline-step.is-active .timeline-dot {
-  border-color: #2563eb;
-  background: #2563eb;
-}
-
-.timeline-step.is-active .timeline-label {
-  color: #111827;
-}
-
-.timeline-step.is-complete .timeline-dot {
-  border-color: #2563eb;
-  background: #2563eb;
-}
-
-.timeline-step.is-rejected .timeline-dot {
-  border-color: #ef4444;
-  background: #ef4444;
-}
+.timeline-label { line-height: 1.2; }

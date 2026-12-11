@@ -1,0 +1,512 @@
+// Shared design system for the student and coordinator screens.
+// Loaded last from style.scss so it overrides the older per-page styles.
+// Look: quiet white surfaces, hairline borders, one accent colour, clear status colours.
+
+$ink: #0f172a;
+$ink-soft: #334155;
+$muted: #64748b;
+$line: #e2e8f0;
+$line-strong: #cbd5e1;
+$surface: #ffffff;
+$canvas: #f5f5f2;
+$accent: #2453a6;
+$accent-strong: #1c3f86;
+$accent-soft: #eff6ff;
+$radius: 12px;
+$radius-sm: 8px;
+$ring: 0 0 0 3px #dbeafe;
+$shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+$shadow-md: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 18px rgba(15, 23, 42, 0.06);
+
+// Status colours, reused everywhere a stage or match is shown
+$ok: #047857;   $ok-bg: #ecfdf5;   $ok-line: #a7f3d0;
+$warn: #b45309; $warn-bg: #fffbeb; $warn-line: #fde68a;
+$bad: #b91c1c;  $bad-bg: #fef2f2;  $bad-line: #fecaca;
+$info: #2453a6; $info-bg: #eff6ff; $info-line: #bfdbfe;
+
+@mixin pill($bg, $fg, $line: transparent) {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    line-height: 1.4;
+    background: $bg;
+    color: $fg;
+    border: 1px solid $line;
+}
+
+body {
+    font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: $canvas;
+    color: $ink;
+    line-height: 1.5;
+}
+
+h1, h2, h3, h4 { color: $ink; letter-spacing: -0.01em; }
+
+/* ---------- Buttons ---------- */
+.apply-button,
+.btn-primary,
+.create-internship-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border: 1px solid $accent;
+    border-radius: $radius-sm;
+    background: $accent;
+    color: #fff;
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+    &:hover:not(:disabled) { background: $accent-strong; border-color: $accent-strong; }
+    &:focus-visible { outline: none; box-shadow: $ring; }
+    &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+.apply-button.is-applied,
+.apply-button--secondary {
+    background: $surface;
+    color: $accent;
+    border-color: $line-strong;
+    &:hover:not(:disabled) { background: $accent-soft; border-color: $accent; }
+}
+
+button.danger,
+.danger {
+    background: $surface;
+    color: $bad;
+    border: 1px solid $bad-line;
+    border-radius: $radius-sm;
+    padding: 7px 12px;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    &:hover:not(:disabled) { background: $bad-bg; }
+    &:disabled { opacity: 0.45; cursor: not-allowed; }
+}
+
+/* ---------- Forms ---------- */
+.form-field label,
+.apply-field label,
+.create-internship-card label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $ink-soft;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+    font: inherit;
+    font-size: 0.93rem;
+    color: $ink;
+    background: $surface;
+    border: 1px solid $line-strong;
+    border-radius: $radius-sm;
+    padding: 9px 12px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    &:focus { outline: none; border-color: $accent; box-shadow: $ring; }
+    &::placeholder { color: #94a3b8; }
+}
+
+.checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: $ink-soft;
+    font-weight: 500;
+    input { accent-color: $accent; width: 16px; height: 16px; }
+}
+
+/* ---------- Page headers ---------- */
+.dashboard-page,
+.my-application-page,
+.apply-page,
+.applicants-page,
+.create-internship-page,
+.status-page {
+    color: $ink;
+}
+
+.dashboard-title,
+.my-application-title,
+.create-internship-header h1,
+.applicants-header h2,
+.apply-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.dashboard-subtitle,
+.my-application-subtitle,
+.applicants-subtitle,
+.apply-subtitle,
+.create-internship-subtitle {
+    color: $muted;
+    font-size: 0.95rem;
+}
+
+.applicants-eyebrow,
+.create-internship-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: none;
+    color: $accent;
+    margin-bottom: 4px;
+}
+
+.muted { color: $muted; }
+
+/* ---------- Alerts ---------- */
+.alert,
+.apply-error,
+.create-internship-error {
+    border-radius: $radius-sm;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    border: 1px solid $line;
+}
+.alert--success { background: $ok-bg; color: $ok; border-color: $ok-line; }
+.alert--error,
+.apply-error,
+.create-internship-error { background: $bad-bg; color: $bad; border-color: $bad-line; }
+
+/* ---------- Cards ---------- */
+.card,
+.internship-card,
+.applicant-card,
+.apply-card,
+.create-internship-card,
+.status-card,
+.bulk-panel,
+.my-application-stat {
+    background: $surface;
+    border: 1px solid $line;
+    border-radius: $radius;
+    box-shadow: $shadow-sm;
+}
+
+.internship-card {
+    padding: 18px;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+    &:hover {
+        transform: translateY(-1px);
+        border-color: $line-strong;
+        box-shadow: $shadow-md;
+    }
+}
+
+.internship-title,
+.applicant-card h3,
+.status-role {
+    font-weight: 650;
+    color: $ink;
+    font-size: 1rem;
+}
+.internship-company,
+.internship-role,
+.status-company {
+    color: $muted;
+    font-size: 0.88rem;
+}
+.internship-meta,
+.internship-extra {
+    color: $muted;
+    font-size: 0.85rem;
+}
+
+.internship-logo {
+    border-radius: $radius-sm;
+    background: $accent-soft;
+    color: $accent;
+    border: 1px solid $info-line;
+    font-weight: 700;
+}
+
+.dashboard-filters button,
+.pipeline-bar button {
+    border: 1px solid $line-strong;
+    background: $surface;
+    color: $ink-soft;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+    &:hover { border-color: $accent; color: $accent; }
+    &.active, &.is-active {
+        background: $ink;
+        border-color: $ink;
+        color: #fff;
+    }
+}
+
+.dashboard-search { position: relative; }
+.dashboard-search input[type="text"] {
+    border-radius: 999px;
+    padding-left: 42px;
+}
+.dashboard-search .search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $muted;
+    pointer-events: none;
+}
+
+/* ---------- Tags and badges ---------- */
+.priority-tag,
+.deadline-badge,
+.source-tag,
+.eligibility-pill,
+.match-chip,
+.status-badge,
+.applicant-status,
+.admin-applicants__badge,
+.recommendation {
+    @include pill($surface, $muted, $line);
+}
+
+.eligibility-pill.is-eligible,
+.match-chip.is-high { @include pill($ok-bg, $ok, $ok-line); }
+.eligibility-pill.is-ineligible,
+.match-chip.is-low { @include pill($bad-bg, $bad, $bad-line); }
+.match-chip.is-mid { @include pill($warn-bg, $warn, $warn-line); }
+
+.deadline-badge.deadline-urgent,
+.deadline-badge.deadline-soon { @include pill($warn-bg, $warn, $warn-line); }
+.deadline-badge.deadline-expired { @include pill($surface, $muted, $line); }
+.deadline-badge.deadline-open { @include pill($info-bg, $info, $info-line); }
+
+.source-tag { @include pill($ok-bg, $ok, $ok-line); }
+
+.status-badge--applied, .status-applied,
+.applicant-status--applied,
+.admin-applicants__badge--applied { @include pill($info-bg, $info, $info-line); }
+
+.status-badge--shortlisted, .status-shortlisted,
+.applicant-status--shortlisted,
+.admin-applicants__badge--shortlisted { @include pill($warn-bg, $warn, $warn-line); }
+
+.status-badge--oa, .status-oa,
+.status-badge--interview, .status-interview,
+.applicant-status--oa, .applicant-status--interview,
+.admin-applicants__badge--oa, .admin-applicants__badge--interview { @include pill(#f5f3ff, #6d28d9, #ddd6fe); }
+
+.status-badge--selected, .status-selected,
+.applicant-status--selected,
+.admin-applicants__badge--selected { @include pill($ok-bg, $ok, $ok-line); }
+
+.status-badge--rejected, .status-rejected,
+.applicant-status--rejected,
+.admin-applicants__badge--rejected { @include pill($bad-bg, $bad, $bad-line); }
+
+.recommendation.shortlist { @include pill($ok-bg, $ok, $ok-line); }
+.recommendation.review { @include pill($warn-bg, $warn, $warn-line); }
+.recommendation.reject { @include pill($bad-bg, $bad, $bad-line); }
+
+.ai-hint { color: $muted; font-size: 0.8rem; }
+
+/* ---------- Navbars ---------- */
+.student-navbar,
+.admin-navbar {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: saturate(160%) blur(8px);
+    border-bottom: 1px solid $line;
+    box-shadow: none;
+}
+.student-navbar__brand,
+.admin-navbar__brand { color: $ink; font-weight: 700; letter-spacing: -0.01em; }
+
+.student-navbar__links a,
+.admin-navbar__links a {
+    color: $ink-soft;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 6px 10px;
+    border-radius: $radius-sm;
+    transition: background 0.15s, color 0.15s;
+    &:hover { background: $canvas; color: $ink; }
+    &.active { background: $accent-soft; color: $accent; }
+}
+
+/* ---------- Coordinator screens ---------- */
+.pipeline-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.bulk-panel {
+    padding: 20px;
+    h3 { font-size: 0.98rem; font-weight: 650; }
+    textarea { width: 100%; margin-top: 8px; font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 0.86rem; }
+    &__actions label { color: $ink-soft; }
+}
+
+.applicant-card {
+    padding: 18px;
+    display: grid;
+    gap: 12px;
+}
+.applicant-card .applicant-head h3 { margin: 0; }
+.applicant-card .roll { margin-top: 2px; }
+
+.applicant-answer {
+    background: $canvas;
+    border: 1px solid $line;
+    border-radius: $radius-sm;
+    padding: 10px 12px;
+    span { font-size: 0.75rem; font-weight: 700; text-transform: none; letter-spacing: 0.05em; color: $muted; }
+    p { margin-top: 4px; font-size: 0.9rem; color: $ink-soft; }
+}
+
+.applicant-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    button {
+        border: 1px solid $line-strong;
+        background: $surface;
+        color: $ink-soft;
+        border-radius: $radius-sm;
+        padding: 6px 10px;
+        font: inherit;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        &:hover:not(:disabled) { border-color: $accent; color: $accent; }
+        &:disabled { opacity: 0.45; cursor: default; background: $canvas; }
+    }
+}
+
+.ai-insight-btn,
+.ai-draft-btn {
+    border: 1px dashed $accent;
+    background: $accent-soft;
+    color: $accent;
+    border-radius: $radius-sm;
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    &:hover:not(:disabled) { background: #dbeafe; }
+    &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+.ai-insight {
+    background: $accent-soft;
+    border: 1px solid $info-line;
+    border-radius: $radius-sm;
+    padding: 12px;
+    h4 { font-size: 0.85rem; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    p { font-size: 0.88rem; color: $ink-soft; margin-top: 6px; }
+}
+
+.ai-badge {
+    @include pill($accent, #fff);
+    border: 0;
+    padding: 2px 7px;
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+}
+
+.match-chip { font-size: 0.78rem; }
+
+.resume-link { color: $accent; font-weight: 600; font-size: 0.88rem; text-decoration: none; &:hover { text-decoration: underline; } }
+
+/* ---------- Timeline (my applications) ---------- */
+.timeline-dot { border-radius: 50%; }
+.timeline-step.is-current .timeline-label { color: $accent; }
+
+/* ---------- Apply page ---------- */
+.apply-card {
+    padding: 28px;
+    max-width: 720px;
+    margin: 0 auto;
+}
+.apply-form { display: grid; gap: 18px; }
+.apply-field { display: grid; gap: 6px; }
+.apply-field textarea { min-height: 110px; resize: vertical; }
+.gform-steps { color: $ink-soft; }
+
+/* ---------- Motion respect ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation-duration: 0.01ms !important; }
+}
+
+/* Headings on dark panels keep their own colour */
+.auth-aside h1, .public-hero h1, .hero h1 { color: #fff; }
+
+/* Chips and links in grid cards keep their own width */
+.applicant-card > span,
+.applicant-card > a { justify-self: start; }
+
+/* ---------- Flat, quiet pass ----------
+   No elevation shadows, no hover lift, no shouting labels. Structure comes from
+   hairline borders and spacing, not from effects. */
+.card, .internship-card, .applicant-card, .apply-card, .create-internship-card,
+.status-card, .bulk-panel, .my-application-stat, .auth-card, .public-card {
+    box-shadow: none;
+}
+.internship-card:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: $line-strong;
+}
+.applicants-eyebrow,
+.create-internship-eyebrow {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: $muted;
+}
+.priority-tag,
+.deadline-badge,
+.source-tag,
+.eligibility-pill,
+.match-chip,
+.status-badge,
+.applicant-status,
+.admin-applicants__badge,
+.recommendation,
+.ai-badge {
+    border-radius: 4px;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    padding: 2px 8px;
+}
+.ai-badge { background: $accent-soft; border: 0; color: $accent; font-size: 0.72rem; }
+.timeline-dot { box-shadow: none; }
+.bulk-panel, .applicant-card { border-color: $line; }
+
+/* Disabled action buttons stay readable: muted text on a quiet surface, not a grey block */
+.apply-button:disabled,
+.apply-button--secondary:disabled {
+    opacity: 1;
+    background: $canvas;
+    color: $muted;
+    border: 1px solid $line;
+    cursor: not-allowed;
+}
+.apply-subtitle { margin-bottom: 20px; }

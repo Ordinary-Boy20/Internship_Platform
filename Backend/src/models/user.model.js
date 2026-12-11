@@ -1,4 +1,6 @@
 const mongoose = require('mongoose');
+const { BRANCHES } = require('../config/constants');
+const { PREP_TRACKS, PREP_COMPANY_SLUGS } = require('../config/prepCatalog');
 
 const userSchema = new mongoose.Schema({
 
@@ -18,7 +20,8 @@ const userSchema = new mongoose.Schema({
 
     password: {
         type: String,
-        required: [true, 'Password is required']
+        required: [true, 'Password is required'],
+        select: false
     },
 
     role: {
@@ -41,15 +44,32 @@ const userSchema = new mongoose.Schema({
     skills: {
         type: [String],
         default: [],
+        index: true
+    },
+
+    // Preparation: which tracks the student practises (core and/or tech) and the companies they are targeting
+    tracks: {
+        type: [String],
+        enum: PREP_TRACKS,
+        default: ["core"]
+    },
+    targetCompanies: {
+        type: [String],
+        enum: PREP_COMPANY_SLUGS,
+        default: []
+    },
+
+    rollNumber: {
+        type: String,
+        trim: true,
+        uppercase: true,
         index: true,
-        required: function () {
-            return this.role === "student";
-        }
+        sparse: true
     },
 
     branch: {
         type: String,
-        enum: ['CSE', 'EE', 'ME', 'Civil', 'ECE', 'Other'],
+        enum: BRANCHES,
         required: function () {
             return this.role === "student";
         },
@@ -58,6 +78,15 @@ const userSchema = new mongoose.Schema({
 
 }, {
     timestamps: true
+});
+
+// Never send the password hash to the client, wherever a user document is serialised.
+userSchema.set('toJSON', {
+    transform: (_doc, ret) => {
+        delete ret.password;
+        delete ret.__v;
+        return ret;
+    }
 });
 
 const userModel = mongoose.model('User', userSchema);

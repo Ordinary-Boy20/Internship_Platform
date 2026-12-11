@@ -1,0 +1,208 @@
+.module-page {
+  min-height: 100vh;
+  background: #f8fafc;
+  padding: 40px;
+  font-family: "Inter", sans-serif;
+}
+
+.module-container {
+  max-width: 1350px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 280px minmax(600px, 900px);
+  justify-content: center;
+  gap: 56px;
+}
+
+/* ---------------- SIDEBAR ---------------- */
+
+.module-sidebar {
+  position: sticky;
+  top: 40px;
+  align-self: start;
+}
+
+.back-button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #64748b;
+  font-size: 0.95rem;
+  margin-bottom: 18px;
+}
+
+.module-title {
+  font-size: 2.5rem;
+  line-height: 1.1;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 14px;
+}
+
+.module-subtitle {
+  font-size: 1rem;
+  color: #64748b;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+/* ---------------- TOGGLE ---------------- */
+
+.mode-toggle {
+  display: flex;
+  gap: 10px;
+}
+
+.mode-toggle button {
+  border: 1px solid #e2e8f0;
+  background: white;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #334155;
+  transition: 0.2s ease;
+}
+
+.mode-toggle button.active {
+  background: #2453a6;
+  color: white;
+  border-color: #2453a6;
+}
+
+.mode-toggle button:hover {
+  background: #eff6ff;
+}
+
+/* ---------------- CONTENT ---------------- */
+
+.module-content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 2rem;
+  color: #0f172a;
+}
+
+.section-header p {
+  color: #64748b;
+  margin-top: 8px;
+}
+
+/* ---------------- TOPIC GRID ---------------- */
+
+.topic-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px,420px));
+  gap: 22px;
+}
+
+/* ---------------- CARD ---------------- */
+
+.topic-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 22px;
+  transition: 0.2s ease;
+}
+
+.topic-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.topic-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.topic-top h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: #0f172a;
+}
+
+.difficulty-badge {
+  background: #eff6ff;
+  color: #2453a6;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+.topic-overview {
+  color: #475569;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.topic-meta {
+  display: flex;
+  gap: 18px;
+  color: #64748b;
+  font-size: 0.92rem;
+  margin-bottom: 18px;
+}
+
+.topic-company {
+  font-size: 0.95rem;
+  margin-bottom: 18px;
+  color: #334155;
+}
+
+.topic-learn h4 {
+  margin-bottom: 12px;
+  color: #0f172a;
+}
+
+.topic-learn ul {
+  padding-left: 18px;
+}
+
+.topic-learn li {
+  margin-bottom: 10px;
+  color: #475569;
+}
+
+/* ---------------- BUTTON ---------------- */
+
+.start-topic-btn {
+  width: fit-content;
+  min-width: 170px;
+  padding: 14px 24px;
+  border: none;
+  background: #2453a6;
+  color: white;
+  padding: 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: 0.2s ease;
+  align-self: flex-start;
+}
+
+.start-topic-btn:hover {
+  background: #2453a6;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+
+@media (max-width: 900px) {
+  .module-container {
+    grid-template-columns: 1fr;
+  }
+
+  .module-title {
+    font-size: 2.4rem;
+  }
+}

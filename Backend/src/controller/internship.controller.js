@@ -4,56 +4,50 @@ const {
     getInternshipByIdService
 } = require("../services/internship.services");
 
-async function createInternship ( req, res , next) {
-
+async function createInternship(req, res, next) {
     try {
-
-        const internship = await createInternshipService(req.user, req.body) ;
+        const internship = await createInternshipService(req.user, req.body);
 
         return res.status(201).json({
             success: true,
             message: "Internship created",
             data: internship,
         });
-        
-    }catch(err){
+    } catch (err) {
         next(err);
     }
 }
 
-async function getAllInternship ( req, res , next) {
-
-    try{
-        const internships = await getAllInternshipService();
+async function getAllInternship(req, res, next) {
+    try {
+        const internships = await getAllInternshipService(req.user);
 
         return res.status(200).json({
             success: true,
             message: "Internship fetched",
             data: internships,
         });
-    }catch(err){
+    } catch (err) {
         next(err);
-
     }
-}    
+}
 
-async function getInternshipById ( req, res , next) {
-
-    try{
-        const internship = await getInternshipByIdService(req.params.id);
+async function getInternshipById(req, res, next) {
+    try {
+        const internship = await getInternshipByIdService(req.params.id, req.user);
 
         return res.status(200).json({
             success: true,
             message: "Internship fetched",
             data: internship,
         });
-    }catch(err){
+    } catch (err) {
         next(err);
     }
 }
 
 module.exports = {
-     createInternship,
-     getAllInternship,
-     getInternshipById
-}
+    createInternship,
+    getAllInternship,
+    getInternshipById
+};

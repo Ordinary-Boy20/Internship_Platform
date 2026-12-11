@@ -1,7 +1,14 @@
-import {createBrowserRouter} from "react-router-dom"
+import { createBrowserRouter, Link } from "react-router-dom"
 import Login from "./features/auth/pages/Login"
 import Register from "./features/auth/pages/Register"
+import ProtectedRoute from "./features/auth/ProtectedRoute"
 import StudentDashboard from "./features/internship/pages/studentDashboard"
+import Prep from "./features/prep/pages/Prep.page"
+import Mock from "./features/prep/pages/Mock.page"
+import StoryBank from "./features/prep/pages/StoryBank.page"
+import JobPrep from "./features/prep/pages/JobPrep.page"
+import Aptitude from "./features/prep/pages/Aptitude.page"
+import Experiences from "./features/prep/pages/Experiences.page"
 import ApplyPage from "./features/internship/pages/Apply.page"
 import MyApplication from "./features/internship/pages/MyApplication.page"
 import CreateInternshipPage from "./features/internship/pages/CreateIntership.page"
@@ -10,7 +17,13 @@ import StatusPage from "./features/internship/pages/Status.page"
 import Layout from "./components/Layout"
 import AdminDashboardPage from "./features/internship/pages/AdminDashboard.page"
 import ProfilePage from "./features/profile/pages/profile.page"
-
+import ModulePage from "./features/modules/pages/modulePage"
+import TopicPage from "./features/modules/pages/topicPage"
+import Home from "./features/public/pages/Home.page"
+import Notices from "./features/public/pages/Notices.page"
+import Placements from "./features/public/pages/Placements.page"
+import NotFound from "./features/public/pages/NotFound.page"
+import AdminNotices from "./features/admin/pages/AdminNotices.page"
 
 export const router = createBrowserRouter([
 
@@ -20,7 +33,15 @@ export const router = createBrowserRouter([
         children: [
             {
                 index: true,
-                element: <h1>"WELCOME TO MY PAGE"</h1>
+                element: <Home />
+            },
+            {
+                path: "/notices",
+                element: <Notices />
+            },
+            {
+                path: "/placements",
+                element: <Placements />
             },
             {
                 path: "/login",
@@ -28,49 +49,89 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/register",
-                element: <Register />   
+                element: <Register />
             },
+
+            // Student routes
             {
                 path: "/student/dashboard",
-                element: <StudentDashboard />   
+                element: <ProtectedRoute role="student"><StudentDashboard /></ProtectedRoute>
             },
             {
                 path: "/internships",
-                element: <StudentDashboard />
+                element: <ProtectedRoute role="student"><StudentDashboard /></ProtectedRoute>
             },
             {
                 path: "/student/apply/:id",
-                element: <ApplyPage />
+                element: <ProtectedRoute role="student"><ApplyPage /></ProtectedRoute>
             },
             {
                 path: "/student/myApplication",
-                element: <MyApplication />
+                element: <ProtectedRoute role="student"><MyApplication /></ProtectedRoute>
             },
             {
                 path: "/student/status",
-                element: <StatusPage />
+                element: <ProtectedRoute role="student"><StatusPage /></ProtectedRoute>
+            },
+            {
+                path: "/student/prep",
+                element: <ProtectedRoute role="student"><Prep /></ProtectedRoute>
+            },
+            {
+                path: "/student/mock",
+                element: <ProtectedRoute role="student"><Mock /></ProtectedRoute>
+            },
+            {
+                path: "/student/stories",
+                element: <ProtectedRoute role="student"><StoryBank /></ProtectedRoute>
+            },
+            {
+                path: "/student/job-prep",
+                element: <ProtectedRoute role="student"><JobPrep /></ProtectedRoute>
+            },
+            {
+                path: "/student/aptitude",
+                element: <ProtectedRoute role="student"><Aptitude /></ProtectedRoute>
+            },
+            {
+                path: "/student/experiences",
+                element: <ProtectedRoute role="student"><Experiences /></ProtectedRoute>
+            },
+            {
+                path: "/student/profile",
+                element: <ProtectedRoute role="student"><ProfilePage /></ProtectedRoute>
+            },
+            {
+                path: "/student/module/:moduleId",
+                element: <ProtectedRoute role="student"><ModulePage /></ProtectedRoute>
+            },
+            {
+                path: "/student/topic/:topicId",
+                element: <ProtectedRoute role="student"><TopicPage /></ProtectedRoute>
             },
 
-            // Admin routes will be added here in the future
+            // Admin routes
             {
                 path: "/admin/dashboard",
-                element: <AdminDashboardPage />
+                element: <ProtectedRoute role="admin"><AdminDashboardPage /></ProtectedRoute>
             },
             {
                 path: "/admin/create-internship",
-                element: <CreateInternshipPage />
+                element: <ProtectedRoute role="admin"><CreateInternshipPage /></ProtectedRoute>
+            },
+            {
+                path: "/admin/notices",
+                element: <ProtectedRoute role="admin"><AdminNotices /></ProtectedRoute>
             },
             {
                 path: "/admin/internship/:id/applicants",
-                element: <ApplicantsPage />
+                element: <ProtectedRoute role="admin"><ApplicantsPage /></ProtectedRoute>
             },
-
             {
-                path: "/student/profile",
-                element: <ProfilePage />
-
+                path: "*",
+                element: <NotFound />
             }
         ]
     }
 
-]) 
+])

@@ -42,7 +42,7 @@
 .my-application-stat span {
   font-size: 0.7rem;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
+  text-transform: none;
   color: #9ca3af;
   font-weight: 700;
 }
@@ -182,7 +182,7 @@
 .status-applied {
   background: #eff6ff;
   border-color: #bae6fd;
-  color: #2563eb;
+  color: #2453a6;
 }
 
 .status-under_review {

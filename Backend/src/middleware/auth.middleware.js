@@ -1,58 +1,50 @@
-require("dotenv").config();
+const jwt = require("jsonwebtoken");
 const userModel = require("../models/user.model");
-const jwt = require("jsonwebtoken")
-async function authMiddleware( req, res, next) {
 
-    try{
-        // Get Token
-        const token = req.header("Authorization") || req.cookies?.token;
+// Accepts "Authorization: Bearer <token>" or the httpOnly "token" cookie set at login.
+async function authMiddleware(req, res, next) {
+    try {
+        const header = req.headers.authorization || "";
+        const token = header.startsWith("Bearer ")
+            ? header.slice(7)
+            : header || req.cookies?.token;
 
-        // Check Token recieved or not
-        if(!token) {
-            return res.status(401).json({
-                message: "Forbidden, Token not found"
-            })
+        if (!token) {
+            return res.status(401).json({ success: false, message: "Unauthorized, please log in" });
         }
 
-        // verify token
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
-        // Find user who have this token
-        const user = await userModel.findById(decoded.userId)
-
-        if(!user) {
-            return res.status(403).json({
-                message: "Forbidden, User not found"
-            })
+        let decoded;
+        try {
+            decoded = jwt.verify(token, process.env.JWT_SECRET);
+        } catch (err) {
+            return res.status(401).json({ success: false, message: "Session expired, please log in again" });
         }
 
-        // ab isko req.user me dal do
+        const user = await userModel.findById(decoded.userId);
+        if (!user) {
+            return res.status(401).json({ success: false, message: "User no longer exists" });
+        }
+
         req.user = user;
-
-        next();
+        return next();
+    } catch (err) {
+        return next(err);
     }
-    catch(err){
-        console.log("Error in authmiddleware");
-        return res.status(500).json({
-            message: "Error in authMidlleware"
-        })
-    }
-    
 }
 
 const roleMiddleware = (...roles) => {
     return (req, res, next) => {
-        if(!roles.includes(req.user.role)) {
+        if (!req.user || !roles.includes(req.user.role)) {
             return res.status(403).json({
-                message: "Forbidden, You don't have access to this resource"
-            })
+                success: false,
+                message: "Forbidden, you don't have access to this resource",
+            });
         }
-        next();
-    }
-
-}
+        return next();
+    };
+};
 
 module.exports = {
     authMiddleware,
-    roleMiddleware
-}
+    roleMiddleware,
+};

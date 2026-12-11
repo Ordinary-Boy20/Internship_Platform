@@ -1,0 +1,132 @@
+import api from "../../services/api";
+
+export async function getPrepCatalogAPI() {
+    const response = await api.get("/prep/catalog");
+    return response.data.data;
+}
+
+export async function getPrepQuestionsAPI({ track, topic, company } = {}) {
+    const params = { track };
+    if (topic) params.topic = topic;
+    if (company) params.company = company;
+    const response = await api.get("/prep/questions", { params });
+    return response.data.data;
+}
+
+export async function submitPrepAnswerAPI(questionId, answer, speech, sessionId) {
+    const response = await api.post(`/prep/questions/${questionId}/attempts`, { answer, speech, sessionId });
+    return response.data.data;
+}
+
+export async function getPrepAttemptsAPI(questionId) {
+    const response = await api.get("/prep/attempts", { params: { questionId } });
+    return response.data.data;
+}
+
+export async function getPrepProgressAPI() {
+    const response = await api.get("/prep/progress");
+    return response.data.data;
+}
+
+// Mock interviews
+export async function createMockSessionAPI(settings) {
+    const response = await api.post("/prep/mock", settings);
+    return response.data.data;
+}
+
+export async function listMockSessionsAPI() {
+    const response = await api.get("/prep/mock");
+    return response.data.data;
+}
+
+export async function getMockSessionAPI(id) {
+    const response = await api.get(`/prep/mock/${id}`);
+    return response.data.data;
+}
+
+export async function finishMockSessionAPI(id) {
+    const response = await api.post(`/prep/mock/${id}/finish`);
+    return response.data.data;
+}
+
+// Story bank
+export async function listStoriesAPI() {
+    const response = await api.get("/prep/stories");
+    return response.data.data;
+}
+
+export async function createStoryAPI(story) {
+    const response = await api.post("/prep/stories", story);
+    return response.data.data;
+}
+
+export async function updateStoryAPI(id, story) {
+    const response = await api.put(`/prep/stories/${id}`, story);
+    return response.data.data;
+}
+
+export async function deleteStoryAPI(id) {
+    await api.delete(`/prep/stories/${id}`);
+}
+
+// Prepare for a job: a portal listing id or pasted job text, plus an optional resume file (read, never stored)
+export async function jobMatchAPI({ internshipId, jobText, resume }) {
+    const form = new FormData();
+    if (internshipId) form.append("internshipId", internshipId);
+    if (jobText) form.append("jobText", jobText);
+    if (resume) form.append("resume", resume);
+    const response = await api.post("/prep/job-match", form, { headers: { "Content-Type": undefined } });
+    return response.data.data;
+}
+
+// Timed aptitude / online tests
+export async function startAptitudeTestAPI(settings) {
+    const response = await api.post("/prep/aptitude", settings);
+    return response.data.data;
+}
+
+export async function submitAptitudeTestAPI(id, answers) {
+    const response = await api.post(`/prep/aptitude/${id}/submit`, { answers });
+    return response.data.data;
+}
+
+export async function getAptitudeTestAPI(id) {
+    const response = await api.get(`/prep/aptitude/${id}`);
+    return response.data.data;
+}
+
+export async function listAptitudeTestsAPI() {
+    const response = await api.get("/prep/aptitude");
+    return response.data.data;
+}
+
+// Interview experiences
+// Pasted text plus optional PDFs and photos (read on the server, never stored)
+export async function extractExperienceAPI(text, company, files = []) {
+    const form = new FormData();
+    form.append("text", text || "");
+    form.append("company", company || "");
+    files.forEach((file) => form.append("files", file));
+    const response = await api.post("/prep/experiences/extract", form, { headers: { "Content-Type": undefined } });
+    return response.data.data;
+}
+
+export async function saveExperienceAPI(experience) {
+    const response = await api.post("/prep/experiences", experience);
+    return response.data.data;
+}
+
+export async function listExperiencesAPI() {
+    const response = await api.get("/prep/experiences");
+    return response.data.data;
+}
+
+export async function getExperienceAPI(id) {
+    const response = await api.get(`/prep/experiences/${id}`);
+    return response.data.data;
+}
+
+export async function deleteExperienceAPI(id) {
+    const response = await api.delete(`/prep/experiences/${id}`);
+    return response.data.data;
+}

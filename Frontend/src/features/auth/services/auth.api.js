@@ -1,32 +1,24 @@
-import axios from "axios"
+import api from "../../services/api";
 
-
-const api = axios.create({
-    baseURL: "http://localhost:3000",
-    withCredentials: true
-})
-
-
-
-export async function register({ name, email, password, role, cgpa, branch, skills }){
-    const response = await api.post('/api/auth/register', {
-        name, email, password, role, cgpa, branch, skills
-    })
-    
-    return response.data;
-    
+export async function register({ name, email, password, role, cgpa, branch, skills, adminCode }) {
+    const { data } = await api.post("/auth/register", {
+        name, email, password, role, cgpa, branch, skills, adminCode
+    });
+    return data;
 }
 
-export async function login({ email, password }){
-    const response = await api.post('/api/auth/login', {
-        email, password
-    })
-
-    return response.data;
+export async function login({ email, password }) {
+    const { data } = await api.post("/auth/login", { email, password });
+    return data;
 }
 
-export async function logout(){
-    const response = await api.get('/api/auth/logout')
-    return response;
+export async function logout() {
+    const { data } = await api.post("/auth/logout");
+    return data;
 }
 
+// Returns the logged-in user from the session cookie (used on page load)
+export async function getCurrentUser() {
+    const { data } = await api.get("/auth/me");
+    return data;
+}

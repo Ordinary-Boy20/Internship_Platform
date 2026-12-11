@@ -1,130 +1,141 @@
-require("dotenv").config();
 const userModel = require("../models/user.model");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const { BRANCHES } = require("../config/constants");
+const { parseCollegeEmail, COLLEGE_EMAIL_HINT } = require("../utils/collegeEmail");
+
+const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+
+const cookieOptions = () => ({
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    maxAge: SEVEN_DAYS_MS,
+});
+
+const signToken = (userId) => jwt.sign({ userId }, process.env.JWT_SECRET, { expiresIn: "7d" });
+
+const normaliseEmail = (email) => String(email).trim().toLowerCase();
+
+const cleanSkills = (skills) => {
+    if (!Array.isArray(skills)) return [];
+    return skills
+        .filter((s) => typeof s === "string")
+        .map((s) => s.trim())
+        .filter(Boolean);
+};
 
 async function registerUser(req, res) {
-    
-    try{
-
-        const { name, email, password, cgpa, branch, skills, role } = req.body;
-
+    try {
+        const { name, email, password, cgpa, branch, skills, role, adminCode, rollNumber } = req.body;
 
         if (!name || !email || !password) {
-            return res.status(400).json({
-                message: "Name, email and password are required"
-            });
+            return res.status(400).json({ success: false, message: "Name, email and password are required" });
         }
 
-        // Only validate cgpa & branch for students
-        if (role === "student") {
-            if (!cgpa || !branch) {
-                    return res.status(400).json({
-                        message: "CGPA and branch are required for students"
-                    });
+        if (String(password).length < 6) {
+            return res.status(400).json({ success: false, message: "Password must be at least 6 characters" });
+        }
+
+        // Admins can only be created with the secret ADMIN_SIGNUP_CODE set on the server.
+        const userRole = role === "admin" ? "admin" : "student";
+        if (userRole === "admin") {
+            if (!process.env.ADMIN_SIGNUP_CODE || adminCode !== process.env.ADMIN_SIGNUP_CODE) {
+                return res.status(403).json({ success: false, message: "Invalid admin code" });
             }
         }
 
-        const userExist = await userModel.findOne({
-            $or:[
-                { email},
-                { name}
-            ]
-        })
+        let studentData = {};
+        if (userRole === "student") {
+            // Students must use their college address; the enrollment number in it is their roll number.
+            const college = parseCollegeEmail(email);
+            if (!college) {
+                return res.status(400).json({ success: false, message: COLLEGE_EMAIL_HINT });
+            }
+            if (cgpa === undefined || cgpa === "" || !branch) {
+                return res.status(400).json({ success: false, message: "CGPA and branch are required for students" });
+            }
+            const numericCgpa = Number(cgpa);
+            if (Number.isNaN(numericCgpa) || numericCgpa < 0 || numericCgpa > 10) {
+                return res.status(400).json({ success: false, message: "CGPA must be between 0 and 10" });
+            }
+            if (!BRANCHES.includes(branch)) {
+                return res.status(400).json({ success: false, message: "Invalid branch" });
+            }
+            studentData = { cgpa: numericCgpa, branch, skills: cleanSkills(skills), rollNumber: college.enrollment };
+        }
 
-        if(userExist){
-            return res.status(400).json({
-                message: "User already exists"
-            });
+        const normalisedEmail = userRole === "student" ? parseCollegeEmail(email).email : normaliseEmail(email);
+        const userExist = await userModel.findOne({ email: normalisedEmail });
+        if (userExist) {
+            return res.status(409).json({ success: false, message: "User already exists" });
         }
 
         const hash = await bcrypt.hash(password, 10);
 
         const user = await userModel.create({
-            name,
-            email,
+            name: String(name).trim(),
+            email: normalisedEmail,
             password: hash,
-            cgpa,
-            branch,
-            skills,
-            role: role || "student",
-        })
-
-       const token = jwt.sign(
-        {userId : user._id},
-        process.env.JWT_SECRET,
-        {expiresIn: "7d" }
-       )
-
-       res.cookie("token",token, {
-        httpOnly: true
-       })
-
-       return res.status(201).json({
-        success: true,
-        message: "User registered successfully",
-        Data : user,
-       })
-
-    }catch(err){
-        console.log(err);
-        return res.status(500).json({
-            success: false,
-            message: "Error in RegisterUser"
+            role: userRole,
+            ...studentData,
         });
+
+        res.cookie("token", signToken(user._id), cookieOptions());
+
+        return res.status(201).json({
+            success: true,
+            message: "User registered successfully",
+            data: user,
+        });
+    } catch (err) {
+        console.error(err);
+        return res.status(500).json({ success: false, message: "Error in registerUser" });
     }
 }
 
 async function loginUser(req, res) {
-  try {
-    const { email, password } = req.body;
+    try {
+        const { email, password } = req.body;
 
-    if (!email || !password) {
-      return res.status(400).json({
-        message: "Email and password are required"
-      });
+        if (!email || !password) {
+            return res.status(400).json({ success: false, message: "Email and password are required" });
+        }
+
+        // password is excluded by default in the schema, so ask for it explicitly
+        const user = await userModel.findOne({ email: normaliseEmail(email) }).select("+password");
+
+        const match = user ? await bcrypt.compare(password, user.password) : false;
+        if (!match) {
+            return res.status(401).json({ success: false, message: "Invalid email or password" });
+        }
+
+        res.cookie("token", signToken(user._id), cookieOptions());
+
+        return res.status(200).json({
+            success: true,
+            message: "User logged in successfully",
+            data: user,
+        });
+    } catch (err) {
+        console.error(err);
+        return res.status(500).json({ success: false, message: "Error in loginUser" });
     }
+}
 
-    const user = await userModel.findOne({ email });
+async function logoutUser(req, res) {
+    res.clearCookie("token", { httpOnly: true, sameSite: "lax" });
+    return res.status(200).json({ success: true, message: "Logged out" });
+}
 
-    if (!user) {
-      return res.status(400).json({
-        message: "Invalid email or password"
-      });
-    }
-
-    const match = await bcrypt.compare(password, user.password);
-
-    if (!match) {
-      return res.status(400).json({
-        message: "Invalid email or password"
-      });
-    }
-
-    const token = jwt.sign(
-      { userId: user._id },
-      process.env.JWT_SECRET,
-      { expiresIn: "7d" }
-    );
-
-    res.cookie("token", token, { httpOnly: true });
-
-    return res.status(200).json({
-      success: true,
-      message: "User logged in successfully",
-      Data: user,
-    });
-
-  } catch (err) {
-    console.error(err);
-    return res.status(500).json({
-        success: false,
-      message: "Error in LoginUser"
-    });
-  }
+// Used by the frontend on page load to restore the logged-in user
+async function getCurrentUser(req, res) {
+    return res.status(200).json({ success: true, data: req.user });
 }
 
 module.exports = {
     registerUser,
-    loginUser
-}
+    loginUser,
+    logoutUser,
+    getCurrentUser,
+};

@@ -137,7 +137,7 @@
 /* PROFILE WARNING */
 .profile-warning {
   font-size: 0.78rem;
-  color: #1d4ed8;
+  color: #2453a6;
   display: flex;
   gap: 6px;
 }
@@ -145,7 +145,7 @@
 .profile-warning button {
   border: none;
   background: none;
-  color: #1d4ed8;
+  color: #2453a6;
   font-weight: 600;
   cursor: pointer;
 }
@@ -154,6 +154,21 @@
 .internship-actions {
   display: flex;
   justify-content: flex-end;
+  gap: 8px;
+}
+
+.prepare-button {
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: white;
+  color: #1e293b;
+  padding: 0 14px;
+  cursor: pointer;
+}
+
+.prepare-button:hover {
+  border-color: #1e293b;
 }
 
 .apply-button {

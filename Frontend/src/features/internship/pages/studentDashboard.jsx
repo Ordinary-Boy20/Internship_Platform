@@ -1,35 +1,38 @@
-import React from "react";
+import React, { useState } from "react";
 import { useInternship } from "../hooks/internship.hook";
-import InternshipCard from "../component/internshipcard";
-import "../studentDashboard.scss";
-import { checkEligibility } from "../utils/checkEligibility";
-import { getDeadlineStatus } from "../utils/date";
 import { useAppliedInternships } from "../hooks/application.hook";
-import { useState } from "react";
-import { useAuth } from "../../auth/hooks/useAuth";
+import InternshipCard from "../component/internshipcard";
+import { getDeadlineStatus } from "../utils/date";
+import "../studentDashboard.scss";
+import "../../ai/ai.scss";
 
-const studentDashboard = () => {
+const FILTERS = [
+    { key: "all", label: "All" },
+    { key: "eligible", label: "Eligible" },
+    { key: "applied", label: "Applied" },
+    { key: "urgent", label: "Closing Soon" }
+];
+
+const StudentDashboard = () => {
     const { internships, loading, error } = useInternship();
-    const { user } = useAuth();
+    const { appliedIds } = useAppliedInternships();
     const [filter, setFilter] = useState("all");
     const [search, setSearch] = useState("");
-    const appliedIds = useAppliedInternships();
 
     const sortedInternships = [...internships].sort(
         (a, b) => new Date(a.deadline) - new Date(b.deadline)
     );
 
     const filteredInternships = sortedInternships.filter((internship) => {
-        const { cgpaMatch, branchMatch, skillsMatch } = checkEligibility(internship, user);
-        const isEligible = cgpaMatch && branchMatch && skillsMatch;
-        const isApplied = appliedIds.includes(internship._id);
+        const isEligible = Boolean(internship.match?.eligible);
+        const isApplied = appliedIds.includes(String(internship._id));
         const deadlineStatus = getDeadlineStatus(internship.deadline);
-        const isUrgent =
-            deadlineStatus.type === "urgent" || deadlineStatus.type === "warning";
+        const isUrgent = deadlineStatus.type === "urgent" || deadlineStatus.type === "warning";
+        const query = search.trim().toLowerCase();
         const matchesSearch =
-            !search.trim() ||
-            internship.title?.toLowerCase().includes(search.toLowerCase()) ||
-            internship.companyName?.toLowerCase().includes(search.toLowerCase());
+            !query ||
+            internship.title?.toLowerCase().includes(query) ||
+            internship.companyName?.toLowerCase().includes(query);
 
         if (!matchesSearch) return false;
         if (filter === "eligible") return isEligible;
@@ -52,7 +55,9 @@ const studentDashboard = () => {
                 <div className="dashboard-header">
                     <div>
                         <h1 className="dashboard-title">Available Internships</h1>
-                        <p className="dashboard-subtitle">Showing {filteredInternships.length} active opportunities for your batch.</p>
+                        <p className="dashboard-subtitle">
+                            Showing {filteredInternships.length} opportunities, ranked by your match score when you apply.
+                        </p>
                     </div>
                 </div>
 
@@ -72,43 +77,29 @@ const studentDashboard = () => {
                         />
                     </div>
                     <div className="dashboard-filters">
-                        <button
-                            type="button"
-                            className={filter === "all" ? "is-active" : ""}
-                            onClick={() => setFilter("all")}
-                        >
-                            All
-                        </button>
-                        <button
-                            type="button"
-                            className={filter === "eligible" ? "is-active" : ""}
-                            onClick={() => setFilter("eligible")}
-                        >
-                            Eligible
-                        </button>
-                        <button
-                            type="button"
-                            className={filter === "applied" ? "is-active" : ""}
-                            onClick={() => setFilter("applied")}
-                        >
-                            Applied
-                        </button>
-                        <button
-                            type="button"
-                            className={filter === "urgent" ? "is-active" : ""}
-                            onClick={() => setFilter("urgent")}
-                        >
-                            Closing Soon
-                        </button>
+                        {FILTERS.map((f) => (
+                            <button
+                                key={f.key}
+                                type="button"
+                                className={filter === f.key ? "is-active" : ""}
+                                onClick={() => setFilter(f.key)}
+                            >
+                                {f.label}
+                            </button>
+                        ))}
                     </div>
                 </div>
 
                 <div className="internship-grid">
                     {filteredInternships.length === 0 ? (
-                        <p className="alert">No Internship Available</p>
+                        <p className="alert">No internships available</p>
                     ) : (
                         filteredInternships.map((internship) => (
-                            <InternshipCard key={internship._id} internship={internship} />
+                            <InternshipCard
+                                key={internship._id}
+                                internship={internship}
+                                isApplied={appliedIds.includes(String(internship._id))}
+                            />
                         ))
                     )}
                 </div>
@@ -117,4 +108,4 @@ const studentDashboard = () => {
     );
 };
 
-export default studentDashboard;
+export default StudentDashboard;

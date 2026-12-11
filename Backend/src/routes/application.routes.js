@@ -1,5 +1,5 @@
 const express = require('express');
-const { applyToInternship , getMyApplication, getApplicantsForInternship, updateApplicationStatus} = require('../controller/application.controller');
+const { applyToInternship, getMyApplication, getApplicantsForInternship, updateApplicationStatus, bulkUpdateStage } = require('../controller/application.controller');
 const {  authMiddleware, roleMiddleware } = require('../middleware/auth.middleware');
 
 
@@ -14,6 +14,8 @@ router.get("/my", authMiddleware, roleMiddleware("student"), getMyApplication);
 // All applicants for that internship
 router.get("/internship/:id", authMiddleware, roleMiddleware("admin"), getApplicantsForInternship);
 
+
+router.patch("/internship/:id/stage", authMiddleware, roleMiddleware("admin"), bulkUpdateStage);
 
 router.patch("/:id/status", authMiddleware, roleMiddleware("admin"), updateApplicationStatus);
 

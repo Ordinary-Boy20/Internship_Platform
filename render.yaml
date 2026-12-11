@@ -1,0 +1,23 @@
+# Render blueprint: one web service runs the API and serves the built React app.
+# Secrets are marked sync: false, so Render asks for them in the dashboard; they never live in git.
+services:
+  - type: web
+    name: nita-internship-portal
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_SIGNUP_CODE
+        sync: false
+      - key: CLIENT_URL
+        sync: false
