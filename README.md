@@ -1,34 +1,76 @@
 # Internship Portal
 
-A full-stack internship portal for students and admins.
+A full-stack internship portal for students and the placement cell (admins), with
+AI-assisted applications and applicant screening.
 
 ## Structure
 
 - `Frontend/` - React + Vite client
-- `Backend/` - Node.js + Express API
+- `Backend/` - Node.js + Express + MongoDB API
 
 ## Features
 
-- Student login and profile
-- Browse internships
-- Apply to internships
-- Track application status
-- Admin internship management
-- Applicant review and status updates
+**Students**
+- Register / login (session kept across page refreshes)
+- Browse internships with an instant **match score** (CGPA, branch and preferred skills)
+- Apply with the questions set by the admin, enforced server-side
+- **✨ Draft with AI**: Claude writes a first draft of an answer from the student's real profile
+- Track application status and update profile
+
+**Admins**
+- Create internships with custom application questions, eligibility rules and deadlines
+- View applicants ranked by match score
+- Move applicants through *Under review → Shortlisted → Rejected*
+- **✨ AI screening**: a short written review with strengths, gaps and a recommendation
+
+## AI features
+
+AI runs through the Anthropic API (Claude). It is optional:
+
+- Without `ANTHROPIC_API_KEY` the app works fully. The draft button is disabled, and AI screening
+  falls back to a rule-based review, clearly labelled as such.
+- The match score is deterministic and never needs AI.
+
+Endpoints: `GET /api/ai/status`, `POST /api/ai/draft-answer` (student),
+`POST /api/ai/applicant-summary` (admin).
+
+## Pages
+
+| Page | Who | Purpose |
+|---|---|---|
+| `/` Home | everyone | Stats, latest notices, how it works |
+| `/notices` | everyone | Filterable notices (general, placement, internship, deadline) |
+| `/placements` | everyone | Aggregate stats and applications by branch (no personal data) |
+| `/internships` | students | Listings with match score and eligibility |
+| `/student/apply/:id` | students | Apply, with AI answer drafts |
+| `/student/myApplication`, `/student/status` | students | Track applications |
+| `/student/profile` | students | CGPA, branch, skills |
+| `/admin/dashboard` | admin | Internships and applicants |
+| `/admin/create-internship` | admin | Create an internship with custom questions |
+| `/admin/internship/:id/applicants` | admin | Ranked applicants, AI screening, status changes |
+| `/admin/notices` | admin | Publish and delete notices |
+
+## Sample data
+
+`npm run seed` (in `Backend/`) adds 8 students, 6 internships, applications and notices
+for demos. All names and companies are fictional. Login with `placement@nita.demo` / `Admin@123`
+or any student such as `aditi@nita.demo` / `Student@123`.
+Use `npm run seed -- --reset` to wipe the data and reseed. Do not run it against a production database.
 
 ## Run Locally
 
 ### Backend
 
-```bash
+```powershell
 cd Backend
 npm install
+copy .env.example .env   # then fill in MONGO_URI, JWT_SECRET, ADMIN_SIGNUP_CODE and optionally ANTHROPIC_API_KEY
 npm run dev
 ```
 
 ### Frontend
 
-```bash
+```powershell
 cd Frontend
 npm install
 npm run dev
@@ -36,6 +78,6 @@ npm run dev
 
 ## Notes
 
-- Frontend runs on `http://localhost:5173`
-- Backend is expected on `http://localhost:3000`
-- Add your own `.env` files for local development
+- Frontend runs on `http://localhost:5173`; the backend is expected on `http://localhost:3000`.
+- Admin accounts can only be created on the register page with the `ADMIN_SIGNUP_CODE` from `Backend/.env`.
+- Change the API URL with `VITE_API_URL` in `Frontend/.env` (see `Frontend/.env.example`).

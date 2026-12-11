@@ -17,6 +17,8 @@ const AdminNavbar = () => {
             <div className="admin-navbar__links">
                 <Link to="/admin/dashboard">Dashboard</Link>
                 <Link to="/admin/create-internship">Create Internship</Link>
+                <Link to="/admin/notices">Notices</Link>
+                <Link to="/placements">Placements</Link>
                 <button type="button" onClick={onLogout}>Logout</button>
             </div>
         </nav>

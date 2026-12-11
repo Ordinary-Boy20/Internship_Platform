@@ -1,0 +1,141 @@
+// Login and register pages, using the same look as the public pages.
+$ink: #0f172a;
+$muted: #64748b;
+$line: #e2e8f0;
+$brand: #2453a6;
+$brand-dark: #1b3a63;
+
+.auth-page {
+    min-height: calc(100vh - 140px);
+    display: grid;
+    place-items: center;
+    padding: 40px 16px;
+    background: #f5f5f2;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 920px;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    background: #fff;
+    border: 1px solid $line;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.1);
+}
+
+.auth-aside {
+    background: #1b3a63;
+    color: #fff;
+    padding: 40px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    img { width: 84px; background: #fff; border-radius: 12px; padding: 6px; }
+    h1 { font-size: 1.5rem; line-height: 1.2; }
+    p { color: #dbeafe; line-height: 1.55; font-size: 0.95rem; }
+    ul { list-style: none; display: grid; gap: 8px; color: #bfdbfe; font-size: 0.9rem;
+        li::before { content: "–"; margin-right: 8px; color: #93c5fd; }
+    }
+    a { color: #fff; margin-top: auto; font-weight: 600; font-size: 0.9rem; }
+}
+
+.auth-main {
+    padding: 40px 36px;
+    h2 { font-size: 1.5rem; margin-bottom: 4px; }
+    .sub { color: $muted; margin-bottom: 24px; font-size: 0.95rem; }
+}
+
+.auth-form {
+    display: grid;
+    gap: 16px;
+
+    label { display: grid; gap: 6px; font-size: 0.88rem; font-weight: 600; color: #334155; }
+    .hint { font-size: 0.78rem; font-weight: 400; color: $muted; }
+
+    input, select {
+        width: 100%;
+        padding: 11px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        font: inherit;
+        font-weight: 400;
+        background: #fff;
+        &:focus { outline: 2px solid #bfdbfe; border-color: $brand; }
+    }
+}
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 480px) { .field-row { grid-template-columns: 1fr; } }
+
+.password-field {
+    position: relative;
+    input { padding-right: 64px; }
+    button {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: 0;
+        color: $brand;
+        font: inherit;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+}
+
+.segmented {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 10px;
+    button {
+        border: 0;
+        background: transparent;
+        padding: 9px;
+        border-radius: 8px;
+        font: inherit;
+        font-weight: 600;
+        color: $muted;
+        cursor: pointer;
+        &.is-active { background: #fff; color: $ink; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1); }
+    }
+}
+
+.auth-submit {
+    margin-top: 6px;
+    padding: 12px;
+    border: 0;
+    border-radius: 10px;
+    background: $brand;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    &:hover:not(:disabled) { background: $brand-dark; }
+    &:disabled { opacity: 0.6; cursor: wait; }
+}
+
+.auth-error {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.auth-footer { margin-top: 22px; text-align: center; color: $muted; font-size: 0.92rem;
+    a { color: $brand; font-weight: 700; text-decoration: none; }
+}
+
+@media (max-width: 760px) {
+    .auth-card { grid-template-columns: 1fr; }
+    .auth-aside { padding: 28px 24px; }
+    .auth-main { padding: 28px 24px; }
+}

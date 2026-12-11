@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
+import ResumeImport from "../components/ResumeImport";
 import { useProfile } from "../hooks/profile.hook";
 import "../profile.scss"
+import { BRANCHES } from "../../../constants";
 
 
 const ProfilePage = () => {
@@ -8,26 +10,38 @@ const ProfilePage = () => {
     const { user, updateUserProfile } = useProfile();
 
     const [cgpa, setCgpa] = useState("");
+    const [rollNumber, setRollNumber] = useState("");
     const [branch, setBranch] = useState("");
     const[skills, setSkills] = useState("");
+    const [message, setMessage] = useState(null);
 
     useEffect(() => {
         if(user){
             setCgpa(user.cgpa || "");
+            setRollNumber(user.rollNumber || "");
             setBranch(user.branch || "");
             setSkills(user.skills ? user.skills.join(", ") : "")
         }
     }, [user])
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        updateUserProfile({
+        setMessage(null);
+
+        if (cgpa === "" || Number.isNaN(Number(cgpa))) {
+            setMessage({ type: "error", text: "Enter a valid CGPA between 0 and 10" });
+            return;
+        }
+
+        const ok = await updateUserProfile({
             cgpa: Number(cgpa),
             branch,
             skills: skills.split(",").map((s) => s.trim()).filter(Boolean)
         });
 
-        alert("Profile updated successfully!")
+        setMessage(ok
+            ? { type: "success", text: "Profile updated successfully" }
+            : { type: "error", text: "Could not update your profile. Check the values and try again." });
     };
 
     const calculateCompletion = (user) => {
@@ -71,6 +85,12 @@ const ProfilePage = () => {
                     <button className="profile-primary" type="button" onClick={handleSubmit}>Update Profile</button>
                 </header>
 
+                {message && (
+                    <p className={`alert ${message.type === "success" ? "alert--success" : "alert--error"}`}>
+                        {message.text}
+                    </p>
+                )}
+
                 <section className="profile-cards">
                     <div className="profile-info-card">
                         <span className="info-label">Email</span>
@@ -85,6 +105,23 @@ const ProfilePage = () => {
                         <strong className="info-value">{user?.branch || "Not available"}</strong>
                     </div>
                 </section>
+
+                <ResumeImport
+                    onApply={async (newSkills) => {
+                        const existing = skills.split(",").map((s) => s.trim()).filter(Boolean);
+                        const seen = new Set(existing.map((s) => s.toLowerCase()));
+                        const merged = [...existing];
+                        newSkills.forEach((skill) => {
+                            if (!seen.has(skill.toLowerCase())) { seen.add(skill.toLowerCase()); merged.push(skill); }
+                        });
+                        setSkills(merged.join(", "));
+                        // Save straight away so the skills are not lost if "Update Profile" is not pressed
+                        const ok = await updateUserProfile({ skills: merged });
+                        setMessage(ok
+                            ? { type: "success", text: `Saved ${merged.length} skills to your profile` }
+                            : { type: "error", text: "Could not save your skills. Try again." });
+                    }}
+                />
 
                 <section className="profile-card">
                     <div className="profile-progress">
@@ -122,13 +159,17 @@ const ProfilePage = () => {
                         </div>
 
                         <div className="form-row">
+                            <label htmlFor="rollNumber">Roll number</label>
+                            <input id="rollNumber" value={rollNumber} readOnly aria-describedby="rollNumberHint" />
+                            <span id="rollNumberHint" className="hint">Taken from your college email and used to match shortlists.</span>
+                        </div>
+
+                        <div className="form-row">
                             <label htmlFor="branch">Branch</label>
-                            <input
-                                id="branch"
-                                value={branch}
-                                onChange={(e) => setBranch(e.target.value)}
-                                placeholder="CSE"
-                            />
+                            <select id="branch" value={branch} onChange={(e) => setBranch(e.target.value)}>
+                                <option value="">Select branch</option>
+                                {BRANCHES.map((b) => <option key={b} value={b}>{b}</option>)}
+                            </select>
                         </div>
 
                         <div className="form-row">

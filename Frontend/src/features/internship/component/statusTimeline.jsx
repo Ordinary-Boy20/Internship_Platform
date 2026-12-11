@@ -1,54 +1,28 @@
-import React from "react";
+import { STAGES } from "../../../constants";
 import "./statusTimeline.scss";
 
-const getStep = (status) => {
-  switch (status) {
-    case "applied": return 1;
-    case "under_review": return 2;
-    case "shortlisted":
-    case "rejected": return 3;
-    default: return 1;
-  }
-};
-
-// 🔥 NEW: status color logic
-const getClass = (stepNumber, currentStep, status) => {
-  if (stepNumber > currentStep) return "";
-
-  if (status === "rejected" && stepNumber === 3) {
-    return "rejected";
-  }
-
-  if (status === "under_review" && stepNumber === 2) {
-    return "review";
-  }
-
-  return "active";
-};
-
+// Shows where an application is in the pipeline: Applied -> Shortlisted -> OA -> Interview -> Selected
 const StatusTimeline = ({ status }) => {
-  const step = getStep(status);
+    const rejected = status === "rejected";
+    // "under_review" sits between applied and shortlisted
+    const order = STAGES.map((s) => s.value);
+    const current = status === "under_review" ? order.indexOf("applied") : order.indexOf(status);
 
-  return (
-    <div className="timeline">
-      <div className={`timeline-step ${step > 1 ? "is-complete" : ""} ${step >= 1 ? "is-active" : ""}`}>
-        <span className="timeline-dot">{step > 1 ? "✓" : ""}</span>
-        <span className="timeline-label">Applied</span>
-      </div>
-      <div className="timeline-line" />
-      <div className={`timeline-step ${step > 2 ? "is-complete" : ""} ${step >= 2 ? "is-active" : ""}`}>
-        <span className="timeline-dot">{step > 2 ? "✓" : ""}</span>
-        <span className="timeline-label">Review</span>
-      </div>
-      <div className="timeline-line" />
-      <div className={`timeline-step ${step >= 3 ? "is-active" : ""} ${status === "rejected" ? "is-rejected" : ""}`}>
-        <span className="timeline-dot">{step >= 3 && status !== "rejected" ? "✓" : ""}</span>
-        <span className="timeline-label">
-          {status === "shortlisted" ? "Shortlisted" : status === "rejected" ? "Rejected" : "Final"}
-        </span>
-      </div>
-    </div>
-  );
+    return (
+        <ol className={`timeline ${rejected ? "timeline--rejected" : ""}`} aria-label="Application progress">
+            {STAGES.map((stage, index) => {
+                const done = !rejected && current >= index;
+                const isCurrent = !rejected && current === index;
+                return (
+                    <li key={stage.value} className={`timeline-step ${done ? "is-done" : ""} ${isCurrent ? "is-current" : ""}`}>
+                        <span className="timeline-dot">{done ? "✓" : index + 1}</span>
+                        <span className="timeline-label">{stage.label}</span>
+                    </li>
+                );
+            })}
+            {rejected && <li className="timeline-step is-rejected"><span className="timeline-dot">×</span><span className="timeline-label">Not selected</span></li>}
+        </ol>
+    );
 };
 
 export default StatusTimeline;

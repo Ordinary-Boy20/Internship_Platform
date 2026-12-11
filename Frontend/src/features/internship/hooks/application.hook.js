@@ -1,62 +1,41 @@
-import { useEffect } from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { getMyApplicationAPI } from "../services/application.api";
+import { getErrorMessage } from "../../services/api";
 
-
+// The logged-in student's applications (with the internship populated)
 export function useMyApplication() {
-
-    const [application, setApplication] = useState([])
-    const [loading, setLoading] = useState(true)
-    const [error, setError] = useState(null)  
+    const [application, setApplication] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
-        const fetchApplication = async () => {
-            setLoading(true)
-            try{
-                const response = await getMyApplicationAPI();
-                const payload = response?.Data ?? response?.data ?? [];
-                setApplication(Array.isArray(payload) ? payload : payload ? [payload] : []);    
-            }catch(err){
-                setError(
-                    err?.response?.data?.message ||
-                    err?.message ||
-                    "An error occurred while fetching your application"
-                )   
-            }finally{
-                setLoading(false)
-            }  
-            
-        } 
-        fetchApplication();
+        let active = true;
 
-    }, [] )
+        getMyApplicationAPI()
+            .then((response) => {
+                if (active) setApplication(Array.isArray(response?.data) ? response.data : []);
+            })
+            .catch((err) => {
+                if (active) setError(getErrorMessage(err, "An error occurred while fetching your applications"));
+            })
+            .finally(() => {
+                if (active) setLoading(false);
+            });
 
-    return {
-        application,
-        loading,
-        error
-    }
-    
-} 
+        return () => {
+            active = false;
+        };
+    }, []);
 
+    return { application, loading, error };
+}
+
+// Ids of internships the student has already applied to
 export function useAppliedInternships() {
+    const { application, loading } = useMyApplication();
+    const appliedIds = application
+        .map((app) => app.internshipId?._id)
+        .filter(Boolean);
 
-    const [appliedIds, setAppliedIds] = useState([]);
-
-        useEffect( () => {
-            const fetch = async() => {
-
-                const response = await getMyApplicationAPI();
-                const payload = response?.Data ?? response?.data ?? [];
-                const app = Array.isArray(payload) ? payload : payload ? [payload] : [];
-                const ids = app.map( application => application.internshipId._id);
-                setAppliedIds(ids);
-            }
-
-            fetch();
-
-        }, [])
-
-        return appliedIds;
-
+    return { appliedIds, loading };
 }

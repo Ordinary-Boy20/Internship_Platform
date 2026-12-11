@@ -1,59 +1,54 @@
 import { useEffect, useState } from "react";
 import { applyToInternshipAPI } from "../services/application.api";
 import { getInternshipById } from "../services/internship.api";
+import { getErrorMessage } from "../../services/api";
 
-
+// Submits an application. Returns the created application, or null on failure.
 export function useApply() {
+    const [error, setError] = useState(null);
+    const [loading, setLoading] = useState(false);
 
-
-    const [error, setError] = useState(null)
-    const [loading, setLoading] = useState(false)
-
-        
-        const apply = async (data) => {
-            setLoading(true)
-            try {
-                const response = await applyToInternshipAPI(data);
-                return response;
-
-            } catch (error) {
-                setError(
-                    error?.response?.data?.message ||
-                    error?.message ||
-                    "Application failed. Please try again later.");
-            
-            }finally{
-                setLoading(false)
-            }
-        };
-
-    return {
-        apply,
-        loading,
-        error
-    }
-}
-
-export const useInternshipDetails = (id) => {
-    const [internship, setInternship] = useState(null)
-    const [loading, setLoading] = useState(true)
-
-    useEffect( () => {
-        const fetchInternship = async () => {
-            try{
-                const response = await getInternshipById(id);
-                setInternship(response?.Data ?? response?.data ?? null);
-            }catch(err){
-                console.log(err);
-            }finally {
-                setLoading(false);
-            }
+    const apply = async (data) => {
+        setLoading(true);
+        setError(null);
+        try {
+            return await applyToInternshipAPI(data);
+        } catch (err) {
+            setError(getErrorMessage(err, "Application failed. Please try again later."));
+            return null;
+        } finally {
+            setLoading(false);
         }
+    };
 
-        fetchInternship();
-    }, [id])
-
-    return { internship, loading };
+    return { apply, loading, error };
 }
 
+// One internship, including its application questions and the student's match
+export function useInternshipDetails(id) {
+    const [internship, setInternship] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
 
+    useEffect(() => {
+        let active = true;
+        setLoading(true);
+
+        getInternshipById(id)
+            .then((data) => {
+                if (active) setInternship(data);
+            })
+            .catch((err) => {
+                if (active) setError(getErrorMessage(err, "Could not load this internship"));
+            })
+            .finally(() => {
+                if (active) setLoading(false);
+            });
+
+        return () => {
+            active = false;
+        };
+    }, [id]);
+
+    return { internship, loading, error };
+}

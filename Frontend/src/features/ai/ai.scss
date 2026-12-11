@@ -1,0 +1,115 @@
+// Styles shared by the AI features (match scores, AI drafts and screening insights)
+
+.match-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: #eff6ff;
+    color: var(--accent-strong);
+
+    &.is-high { background: #dcfce7; color: #166534; }
+    &.is-mid { background: #fef9c3; color: #854d0e; }
+    &.is-low { background: #fee2e2; color: var(--danger); }
+}
+
+.ai-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    background: #2453a6;
+    color: #fff;
+}
+
+.ai-draft-btn,
+.ai-insight-btn {
+    margin-top: 6px;
+    padding: 6px 12px;
+    border: 1px solid #c4b5fd;
+    border-radius: 8px;
+    background: #f5f3ff;
+    color: #5b21b6;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+    }
+}
+
+.ai-hint {
+    margin-top: 4px;
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+.ai-insight {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px dashed #c4b5fd;
+    background: #faf5ff;
+    text-align: left;
+
+    h4 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 6px;
+        font-size: 0.9rem;
+    }
+
+    p {
+        font-size: 0.85rem;
+        line-height: 1.45;
+        margin-bottom: 6px;
+    }
+
+    ul {
+        margin: 0 0 6px 18px;
+        font-size: 0.8rem;
+        color: var(--muted);
+    }
+}
+
+.recommendation {
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: none;
+
+    &.shortlist { background: #dcfce7; color: #166534; }
+    &.review { background: #fef9c3; color: #854d0e; }
+    &.reject { background: #fee2e2; color: var(--danger); }
+}
+
+// Coordinator pipeline + bulk move
+.pipeline-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0;
+    button { border: 1px solid #e2e8f0; background: #fff; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 0.88rem; cursor: pointer;
+        b { margin-left: 4px; color: #2453a6; }
+        &.is-active { background: #2453a6; color: #fff; border-color: #2453a6; b { color: #fff; } }
+    }
+}
+.bulk-panel { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: start; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; margin-bottom: 18px;
+    h3 { font-size: 1rem; margin-bottom: 2px; }
+    textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; margin-top: 8px; }
+    &__actions { display: grid; gap: 10px; min-width: 200px;
+        label { display: grid; gap: 4px; font-size: 0.85rem; font-weight: 600; }
+        select { padding: 9px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; }
+    }
+    .alert { grid-column: 1 / -1; }
+}
+.btn-primary { background: #2453a6; color: #fff; border: 0; border-radius: 8px; padding: 10px 14px; font: inherit; font-weight: 600; cursor: pointer;
+    &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+.source-tag { display: inline-block; margin-left: 8px; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: #ecfdf5; color: #047857; }
+.roll { font-size: 0.85rem; }
+@media (max-width: 720px) { .bulk-panel { grid-template-columns: 1fr; } }

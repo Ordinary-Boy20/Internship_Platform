@@ -1,0 +1,18 @@
+.study-list { border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; background: #fff;
+  summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; color: #1b3a63; }
+  ul { list-style: none; display: grid; gap: 8px; margin-top: 10px; }
+  li { display: flex; align-items: baseline; gap: 10px; font-size: 0.9rem; }
+  a { color: #2453a6; text-decoration: none; &:hover { text-decoration: underline; } }
+}
+.study-kind { flex: 0 0 64px; font-size: 0.72rem; font-weight: 600; color: #64748b; border: 1px solid #e2e8f0; border-radius: 4px; padding: 1px 6px; text-align: center; }
+
+.story-hints { border: 1px dashed #cbd5e1; border-radius: 10px; padding: 10px 14px; background: #f8fafc; display: grid; gap: 6px;
+  a { color: #2453a6; font-weight: 600; }
+}
+.story-hints__title { font-size: 0.88rem; font-weight: 600; color: #334155; }
+.story-hints__item { summary { cursor: pointer; font-size: 0.9rem; color: #1b3a63; font-weight: 600; }
+  dl { display: grid; gap: 4px; margin: 8px 0 4px; }
+  div { display: grid; grid-template-columns: 80px 1fr; gap: 8px; font-size: 0.88rem; }
+  dt { color: #64748b; font-weight: 600; }
+  dd { margin: 0; color: #1e293b; }
+}
