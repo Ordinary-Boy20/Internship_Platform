@@ -25,9 +25,9 @@ AI-assisted applications and applicant screening.
 
 ## AI features
 
-AI runs through the Anthropic API (Claude). It is optional:
+AI runs through the Anthropic API (Claude) or, free, through Groq (`GROQ_API_KEY`). It is optional:
 
-- Without `ANTHROPIC_API_KEY` the app works fully. The draft button is disabled, and AI screening
+- Without an AI key the app works fully. The draft button is disabled, and AI screening
   falls back to a rule-based review, clearly labelled as such.
 - The match score is deterministic and never needs AI.
 
@@ -64,7 +64,7 @@ Use `npm run seed -- --reset` to wipe the data and reseed. Do not run it against
 ```powershell
 cd Backend
 npm install
-copy .env.example .env   # then fill in MONGO_URI, JWT_SECRET, ADMIN_SIGNUP_CODE and optionally ANTHROPIC_API_KEY
+copy .env.example .env   # then fill in MONGO_URI, JWT_SECRET, ADMIN_SIGNUP_CODE and optionally ANTHROPIC_API_KEY or GROQ_API_KEY
 npm run dev
 ```
 

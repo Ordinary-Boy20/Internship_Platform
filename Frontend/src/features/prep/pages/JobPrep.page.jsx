@@ -68,6 +68,7 @@ const JobPrep = () => {
                 </div>
                 <span className="job-links">
                     <Link to={internshipId ? `/student/resumes/tailor?listing=${internshipId}` : "/student/resumes/tailor"} className="job-link">Tailor my resume for this job</Link>
+                    <Link to={internshipId ? `/student/plans?listing=${internshipId}` : "/student/plans"} className="job-link">Make a day-by-day plan</Link>
                     <Link to="/student/resumes" className="job-link">Resume builder</Link>
                     <Link to="/student/prep" className="job-link">Back to practice</Link>
                 </span>

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { getAllInternship } from "../../internship/services/internship.api";
-import { listResumesAPI, tailorResumeAPI, createResumeAPI } from "../services/prep.api";
+import { listResumesAPI, tailorResumeAPI, createResumeAPI, aiResumeSummaryAPI } from "../services/prep.api";
+import { getAiStatus } from "../../ai/services/ai.api";
 import { getErrorMessage } from "../../services/api";
 import "../tailor.scss";
 
@@ -42,6 +43,11 @@ const TailorResume = () => {
     const [busy, setBusy] = useState("");
     const [error, setError] = useState("");
     const requestId = useRef(0);
+    const [aiOn, setAiOn] = useState(false);
+    const [aiSummary, setAiSummary] = useState(null); // { text, model } once the student asks for one
+    const [useAi, setUseAi] = useState(false);
+    const [aiBusy, setAiBusy] = useState(false);
+    const [aiError, setAiError] = useState("");
 
     useEffect(() => {
         listResumesAPI().then((list) => {
@@ -49,6 +55,7 @@ const TailorResume = () => {
             setResumeId((current) => current || list[0]?._id || "");
         }).catch((err) => setError(getErrorMessage(err, "Could not load your resumes")));
         getAllInternship().then((res) => setListings(res.data || [])).catch(() => {});
+        getAiStatus().then((s) => setAiOn(Boolean(s.enabled))).catch(() => {});
     }, []);
 
     const canRun = Boolean(resumeId) && (source === "listing" ? Boolean(internshipId) : jobText.trim().length >= MIN_JOB_TEXT);
@@ -80,6 +87,7 @@ const TailorResume = () => {
         e.preventDefault();
         if (!canRun) return;
         setConfirmed([]);
+        setAiSummary(null); setUseAi(false); setAiError("");
         run([]);
     };
 
@@ -89,10 +97,33 @@ const TailorResume = () => {
         run(next, "update");
     };
 
+    const askAi = async () => {
+        setAiBusy(true); setAiError("");
+        try {
+            const data = await aiResumeSummaryAPI({ ...payload(confirmed) });
+            setAiSummary({ text: data.summary, model: data.model });
+            setUseAi(true);
+        } catch (err) {
+            setAiError(getErrorMessage(err, "The AI could not write a summary"));
+        } finally {
+            setAiBusy(false);
+        }
+    };
+
+    // The tailored resume with the AI summary swapped in, if the student chose it
+    const withSummary = (resume) => {
+        if (!useAi || !aiSummary) return resume;
+        const sections = resume.sections.map((s) => ({ ...s }));
+        const at = sections.findIndex((s) => s.type === "text" && /summary|objective|profile|about/i.test(s.title));
+        if (at >= 0) sections[at].text = aiSummary.text;
+        else sections.unshift({ type: "text", title: "Professional Summary", text: aiSummary.text });
+        return { ...resume, sections };
+    };
+
     const create = async () => {
         setBusy("create"); setError("");
         try {
-            const saved = await createResumeAPI({ ...result.tailored, forJob: result.forJob });
+            const saved = await createResumeAPI({ ...withSummary(result.tailored), forJob: result.forJob });
             navigate(`/student/resumes?open=${saved._id}`);
         } catch (err) {
             setError(getErrorMessage(err, "Could not save the tailored resume"));
@@ -270,7 +301,22 @@ const TailorResume = () => {
                             </div>
                             <div>
                                 <h3>Summary for this job</h3>
-                                <p className="tl-summary">{(summaryOf(result.tailored) || "").replace(/\*\*/g, "")}</p>
+                                <p className="tl-summary">{(useAi && aiSummary ? aiSummary.text : (summaryOf(result.tailored) || "")).replace(/\*\*/g, "")}</p>
+                                {aiOn && (
+                                    <div className="tl-ai">
+                                        <button type="button" className="tl-secondary" disabled={aiBusy || Boolean(busy)} onClick={askAi}>
+                                            {aiBusy ? "Writing..." : aiSummary ? "✨ Write another with AI" : "✨ Write this summary with AI"}
+                                        </button>
+                                        {aiSummary && (
+                                            <label className="tl-confirm">
+                                                <input type="checkbox" checked={useAi} onChange={(e) => setUseAi(e.target.checked)} />
+                                                Use the AI summary in my new resume
+                                            </label>
+                                        )}
+                                        {aiSummary && <span className="tl-hint">Written by AI ({aiSummary.model}) from your own resume only, and checked so it names no skill you have not shown or confirmed. Read it before you use it.</span>}
+                                        {aiError && <span className="tl-ai__err" role="alert">{aiError}</span>}
+                                    </div>
+                                )}
                             </div>
                         </div>
                         <button type="button" className="tl-primary" disabled={Boolean(busy)} onClick={create}>

@@ -2,7 +2,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
     importResumeAPI, listResumesAPI, getResumeAPI, createResumeAPI, updateResumeAPI, deleteResumeAPI, renderResumeAPI,
+    aiResumeBulletsAPI,
 } from "../services/prep.api";
+import { getAiStatus } from "../../ai/services/ai.api";
 import { getErrorMessage } from "../../services/api";
 import "../resume.scss";
 
@@ -121,6 +123,61 @@ const Bullets = ({ items, onChange, label = "Bullet points", hint }) => (
     </div>
 );
 
+// Is AI switched on? Asked once per page load and shared by every entry.
+let aiStatusPromise = null;
+const useAiEnabled = () => {
+    const [enabled, setEnabled] = useState(false);
+    useEffect(() => {
+        aiStatusPromise = aiStatusPromise || getAiStatus().catch(() => ({ enabled: false }));
+        aiStatusPromise.then((s) => setEnabled(Boolean(s.enabled)));
+    }, []);
+    return enabled;
+};
+
+// Asks the AI for stronger wording of the points above it. Nothing changes until the student presses Use.
+const AiBullets = ({ entry, name, onChange }) => {
+    const enabled = useAiEnabled();
+    const [busy, setBusy] = useState(false);
+    const [error, setError] = useState("");
+    const [result, setResult] = useState(null);
+    const bullets = entry.bullets.map((b) => b.trim()).filter(Boolean);
+    if (!enabled) return null;
+
+    const ask = async () => {
+        setBusy(true); setError(""); setResult(null);
+        try {
+            setResult(await aiResumeBulletsAPI({ name, tech: entry.tech || "", bullets }));
+        } catch (err) {
+            setError(getErrorMessage(err, "The AI could not help right now"));
+        } finally {
+            setBusy(false);
+        }
+    };
+    // Points may hold **bold** markers the server stripped before sending, so compare without them
+    const plain = (text) => text.replace(/\*\*/g, "").trim();
+    const use = (original, improved) => onChange(entry.bullets.map((b) => (plain(b) === original ? improved : b)));
+    const useful = result?.points.filter((p) => p.improved) || [];
+
+    return (
+        <div className="rb-ai">
+            <button type="button" className="rb-add" disabled={busy || bullets.length === 0} onClick={ask}>
+                {busy ? "Thinking..." : "✨ Improve these points with AI"}
+            </button>
+            {error && <span className="rb-ai__err" role="alert">{error}</span>}
+            {result && useful.length === 0 && <span className="rb-hint">The AI had no safe improvement. Your points are already clear, or it would have needed facts you did not write.</span>}
+            {useful.map((p) => (
+                <div className="rb-ai__item" key={p.original}>
+                    <span className="rb-hint">Now: {p.original}</span>
+                    <span className="rb-ai__new">Suggested: {p.improved}</span>
+                    {p.hasPlaceholder && <span className="rb-hint">Replace the [brackets] with your real numbers, or delete them.</span>}
+                    <button type="button" className="rb-add" onClick={() => use(p.original, p.improved)}>Use this</button>
+                </div>
+            ))}
+            {result && useful.length > 0 && <span className="rb-hint">Written by AI ({result.model}). Check every point is true before you keep it.</span>}
+        </div>
+    );
+};
+
 const LinksEditor = ({ links, onChange, max }) => (
     <div className="rb-links">
         {links.map((l, i) => (
@@ -160,6 +217,7 @@ function EntryFields({ type, entry, set }) {
                     <Field label="Dates" value={entry.dates} onChange={(v) => set({ dates: v })} placeholder="May 2026 – Jul 2026" maxLength={40} />
                 </div>
                 <Bullets items={entry.bullets} onChange={(bullets) => set({ bullets })} />
+                <AiBullets entry={entry} name={entry.role} onChange={(bullets) => set({ bullets })} />
             </>
         );
     }
@@ -174,6 +232,7 @@ function EntryFields({ type, entry, set }) {
                 <span className="rb-sub">Links</span>
                 <LinksEditor links={entry.links} onChange={(links) => set({ links })} max={3} />
                 <Bullets items={entry.bullets} onChange={(bullets) => set({ bullets })} />
+                <AiBullets entry={entry} name={entry.name} onChange={(bullets) => set({ bullets })} />
             </>
         );
     }

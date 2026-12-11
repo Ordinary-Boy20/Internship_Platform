@@ -179,3 +179,23 @@ export async function tailorResumeAPI(payload) {
     const response = await api.post("/prep/resumes/tailor", payload);
     return response.data.data;
 }
+
+// AI: a summary written for one job from a saved resume (checked on the server before it is returned)
+export async function aiResumeSummaryAPI(payload) {
+    const response = await api.post("/prep/resumes/ai/summary", payload);
+    return response.data.data;
+}
+
+// AI: stronger wording for a few resume points; each suggestion is checked on the server
+export async function aiResumeBulletsAPI(payload) {
+    const response = await api.post("/prep/resumes/ai/bullets", payload);
+    return response.data.data;
+}
+
+// ---- Job workspace plans ----
+export const createPlanAPI = async (payload) => (await api.post("/prep/plans", payload)).data.data;
+export const listPlansAPI = async () => (await api.get("/prep/plans")).data.data;
+export const getPlanAPI = async (id) => (await api.get(`/prep/plans/${id}`)).data.data;
+export const updatePlanAPI = async (id, payload) => (await api.patch(`/prep/plans/${id}`, payload)).data.data;
+export const toggleTaskAPI = async (id, taskId, done) => (await api.patch(`/prep/plans/${id}/tasks/${taskId}`, { done })).data.data;
+export const deletePlanAPI = async (id) => (await api.delete(`/prep/plans/${id}`)).data.data;

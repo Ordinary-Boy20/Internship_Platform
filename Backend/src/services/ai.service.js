@@ -1,7 +1,7 @@
-// AI features powered by Claude.
+// AI features, powered by Claude or Groq (see provider() below).
 //  1. Application assistant: drafts an answer for a student from their real profile + the internship.
 //  2. Applicant screening: gives an admin a short, structured summary and a recommendation.
-// Both work only when ANTHROPIC_API_KEY is set. The screening summary falls back to
+// Both work only when an AI key is set (ANTHROPIC_API_KEY or GROQ_API_KEY). The screening summary falls back to
 // rule-based insight when AI is off, so the admin view always works.
 const mongoose = require("mongoose");
 const Anthropic = require("@anthropic-ai/sdk");
@@ -10,11 +10,30 @@ const applicationModel = require("../models/application.model");
 const { createError } = require("../utils/httpError");
 const { computeMatch } = require("./match.service");
 
-const MODEL = process.env.AI_MODEL || "claude-sonnet-5-5";
+// Two providers are supported. Claude is used when ANTHROPIC_API_KEY is set, otherwise Groq (free tier) when
+// GROQ_API_KEY is set. Set AI_PROVIDER to "groq" or "claude" to force one. With neither key, AI is off and the
+// rest of the app keeps working with its rule-based versions.
+const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
+const GROQ_MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
+const CLAUDE_MODEL = process.env.AI_MODEL || "claude-sonnet-5-5";
+// Keeps the free Groq quota (about 200,000 tokens a day) from running out: past this, AI pauses until tomorrow
+const DAILY_TOKEN_LIMIT = Number(process.env.AI_DAILY_TOKEN_LIMIT) || 150000;
+const REQUEST_TIMEOUT_MS = 40000;
 
 let client = null;
+let usage = { day: "", tokens: 0 };
 
-const isAiEnabled = () => Boolean(process.env.ANTHROPIC_API_KEY);
+function provider() {
+    const forced = String(process.env.AI_PROVIDER || "").toLowerCase();
+    if (forced === "groq") return process.env.GROQ_API_KEY ? "groq" : null;
+    if (forced === "claude") return process.env.ANTHROPIC_API_KEY ? "claude" : null;
+    if (process.env.ANTHROPIC_API_KEY) return "claude";
+    if (process.env.GROQ_API_KEY) return "groq";
+    return null;
+}
+
+const isAiEnabled = () => provider() !== null;
+const modelName = () => (provider() === "groq" ? GROQ_MODEL : CLAUDE_MODEL);
 
 function getClient() {
     if (!client) {
@@ -23,9 +42,49 @@ function getClient() {
     return client;
 }
 
-async function callClaude(system, prompt, maxTokens) {
+function trackTokens(count) {
+    const day = new Date().toISOString().slice(0, 10);
+    if (usage.day !== day) usage = { day, tokens: 0 };
+    usage.tokens += Number(count) || 0;
+}
+
+function budgetLeft() {
+    const day = new Date().toISOString().slice(0, 10);
+    return usage.day !== day || usage.tokens < DAILY_TOKEN_LIMIT;
+}
+
+async function callGroq(system, prompt, maxTokens) {
+    // The model thinks before it answers and those tokens count towards the limit, so leave room for them
+    const body = JSON.stringify({
+        model: GROQ_MODEL,
+        messages: [{ role: "system", content: system }, { role: "user", content: prompt }],
+        max_completion_tokens: maxTokens + 1200,
+        reasoning_effort: "low",
+        temperature: 0.4,
+    });
+    for (let attempt = 0; attempt < 2; attempt++) {
+        const response = await fetch(GROQ_URL, {
+            method: "POST",
+            headers: { "content-type": "application/json", authorization: `Bearer ${process.env.GROQ_API_KEY}` },
+            body,
+            signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+        });
+        if (response.status === 429 && attempt === 0) {
+            const wait = Math.min(Number(response.headers.get("retry-after")) || 3, 8);
+            await new Promise((resolve) => setTimeout(resolve, wait * 1000));
+            continue;
+        }
+        if (!response.ok) throw new Error(`Groq answered ${response.status}`);
+        const data = await response.json();
+        trackTokens(data.usage?.total_tokens);
+        return String(data.choices?.[0]?.message?.content || "").trim();
+    }
+    throw new Error("Groq rate limit");
+}
+
+async function callClaudeApi(system, prompt, maxTokens) {
     const response = await getClient().messages.create({
-        model: MODEL,
+        model: CLAUDE_MODEL,
         max_tokens: maxTokens,
         system,
         messages: [{ role: "user", content: prompt }],
@@ -36,6 +95,15 @@ async function callClaude(system, prompt, maxTokens) {
         .map((block) => block.text)
         .join("")
         .trim();
+}
+
+// Sends one prompt to whichever provider is on. Throws if AI is off, paused for the day, or the call fails;
+// every caller catches that and falls back to its rule-based version.
+async function callModel(system, prompt, maxTokens) {
+    const which = provider();
+    if (!which) throw new Error("AI is not configured");
+    if (!budgetLeft()) throw new Error("Daily AI budget used up");
+    return which === "groq" ? callGroq(system, prompt, maxTokens) : callClaudeApi(system, prompt, maxTokens);
 }
 
 function parseJsonObject(text) {
@@ -93,8 +161,8 @@ async function draftAnswerService(student, { internshipId, question }) {
     ].join("\n");
 
     try {
-        const answer = await callClaude(system, prompt, 400);
-        return { answer, model: MODEL };
+        const answer = await callModel(system, prompt, 400);
+        return { answer, model: modelName() };
     } catch (err) {
         console.error("AI draft failed:", err.message);
         throw createError(502, "The AI assistant is unavailable right now. Please write your answer manually.");
@@ -171,7 +239,7 @@ async function applicantSummaryService(adminUser, applicationId) {
                 `- Answers: ${application.answers.map((a) => `${a.fieldKey}: "${a.answer}"`).join(" | ") || "none"}`,
             ].join("\n");
 
-            const parsed = parseJsonObject(await callClaude(system, prompt, 500));
+            const parsed = parseJsonObject(await callModel(system, prompt, 500));
             if (parsed && ["shortlist", "review", "reject"].includes(parsed.recommendation)) {
                 insight = {
                     summary: String(parsed.summary || "").slice(0, 600),
@@ -198,10 +266,11 @@ async function applicantSummaryService(adminUser, applicationId) {
 
 module.exports = {
     isAiEnabled,
-    callClaude,
+    callModel,
+    callClaude: callModel, // old name, kept so existing callers keep working
     parseJsonObject,
     SAFETY_NOTE,
-    MODEL,
+    modelName,
     draftAnswerService,
     applicantSummaryService,
 };

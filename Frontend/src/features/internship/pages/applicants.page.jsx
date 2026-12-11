@@ -145,7 +145,7 @@ const ApplicantsPage = () => {
                                         {app.aiInsight.recommendation && <span className={`recommendation ${app.aiInsight.recommendation}`}>{app.aiInsight.recommendation}</span>}
                                     </h4>
                                     <p>{app.aiInsight.summary}</p>
-                                    <p className="ai-hint">{app.aiInsight.source === "ai" ? "Written by Claude" : "Rule-based (AI not configured)"}</p>
+                                    <p className="ai-hint">{app.aiInsight.source === "ai" ? "Written by AI" : "Rule-based (AI not configured)"}</p>
                                 </div>
                             )}
 

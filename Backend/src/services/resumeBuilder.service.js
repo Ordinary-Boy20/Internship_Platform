@@ -125,5 +125,5 @@ async function tailorResumeService(user, body = {}) {
 
 module.exports = {
     tailorResumeService, importResumeService, listResumesService, createResumeService, getResumeService,
-    updateResumeService, deleteResumeService, renderResumeService, MAX_RESUMES,
+    updateResumeService, deleteResumeService, renderResumeService, MAX_RESUMES, findOwn, toPublic,
 };

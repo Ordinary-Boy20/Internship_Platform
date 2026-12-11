@@ -1,7 +1,7 @@
 const express = require("express");
 const { resumeUpload } = require("../middleware/resumeUpload.middleware");
 const { experienceUpload } = require("../middleware/experienceUpload.middleware");
-const { uploadLimiter, renderLimiter } = require("../middleware/rateLimit.middleware");
+const { uploadLimiter, renderLimiter, aiLimiter } = require("../middleware/rateLimit.middleware");
 const { authMiddleware, roleMiddleware } = require("../middleware/auth.middleware");
 const {
     listQuestions, submitAttempt, listAttempts, getProgress, getCatalog,
@@ -9,7 +9,7 @@ const {
     listStories, createStory, updateStory, deleteStory, jobMatch,
     startAptitudeTest, submitAptitudeTest, getAptitudeTest, listAptitudeTests,
     extractExperience, saveExperience, listExperiences, getExperience, deleteExperience,
-    tailorResume, importResume, listResumes, createResume, getResume, updateResume, deleteResume, renderResume,
+    createPlan, listPlans, getPlan, updatePlan, toggleTask, deletePlan, aiResumeSummary, aiResumeBullets, tailorResume, importResume, listResumes, createResume, getResume, updateResume, deleteResume, renderResume,
 } = require("../controller/prep.controller");
 
 const router = express.Router();
@@ -47,6 +47,14 @@ router.post("/aptitude/:id/submit", ...student, submitAptitudeTest);
 router.post("/resumes/import", ...student, uploadLimiter, resumeUpload, importResume);
 router.post("/resumes/render", ...student, renderLimiter, renderResume);
 router.post("/resumes/tailor", ...student, renderLimiter, tailorResume);
+router.post("/plans", ...student, renderLimiter, createPlan);
+router.get("/plans", ...student, listPlans);
+router.get("/plans/:id", ...student, getPlan);
+router.patch("/plans/:id", ...student, updatePlan);
+router.patch("/plans/:id/tasks/:taskId", ...student, toggleTask);
+router.delete("/plans/:id", ...student, deletePlan);
+router.post("/resumes/ai/summary", ...student, aiLimiter, aiResumeSummary);
+router.post("/resumes/ai/bullets", ...student, aiLimiter, aiResumeBullets);
 router.get("/resumes", ...student, listResumes);
 router.post("/resumes", ...student, createResume);
 router.get("/resumes/:id", ...student, getResume);
