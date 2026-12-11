@@ -130,3 +130,44 @@ export async function deleteExperienceAPI(id) {
     const response = await api.delete(`/prep/experiences/${id}`);
     return response.data.data;
 }
+
+// Resume builder
+export async function importResumeAPI(file) {
+    const form = new FormData();
+    form.append("resume", file);
+    const response = await api.post("/prep/resumes/import", form, { headers: { "Content-Type": undefined } });
+    return response.data.data;
+}
+
+export async function listResumesAPI() {
+    const response = await api.get("/prep/resumes");
+    return response.data.data;
+}
+
+export async function getResumeAPI(id) {
+    const response = await api.get(`/prep/resumes/${id}`);
+    return response.data.data;
+}
+
+export async function createResumeAPI(resume) {
+    const response = await api.post("/prep/resumes", resume);
+    return response.data.data;
+}
+
+export async function updateResumeAPI(id, resume) {
+    const response = await api.put(`/prep/resumes/${id}`, resume);
+    return response.data.data;
+}
+
+export async function deleteResumeAPI(id) {
+    const response = await api.delete(`/prep/resumes/${id}`);
+    return response.data.data;
+}
+
+// Returns the rendered file as a Blob, plus the page count for PDFs
+export async function renderResumeAPI(resume, format = "pdf") {
+    const response = await api.post(`/prep/resumes/render?format=${format}`, resume, { responseType: "blob" });
+    const disposition = response.headers["content-disposition"] || "";
+    const fileName = disposition.match(/filename="([^"]+)"/)?.[1] || `resume.${format}`;
+    return { blob: response.data, fileName, pages: Number(response.headers["x-resume-pages"]) || null };
+}

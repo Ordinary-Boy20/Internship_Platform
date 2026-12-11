@@ -37,3 +37,4 @@
 .job-tips, .job-bullets { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 0.9rem; }
 .job-bullets li { font-family: ui-monospace, Consolas, monospace; font-size: 0.84rem; color: #334155; }
 @media (max-width: 640px) { .job-topic__head { grid-template-columns: 1fr; } }
+.job-links { display: flex; gap: 14px; flex-wrap: wrap; }

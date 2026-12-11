@@ -1,7 +1,7 @@
 const express = require("express");
 const { resumeUpload } = require("../middleware/resumeUpload.middleware");
 const { experienceUpload } = require("../middleware/experienceUpload.middleware");
-const { uploadLimiter } = require("../middleware/rateLimit.middleware");
+const { uploadLimiter, renderLimiter } = require("../middleware/rateLimit.middleware");
 const { authMiddleware, roleMiddleware } = require("../middleware/auth.middleware");
 const {
     listQuestions, submitAttempt, listAttempts, getProgress, getCatalog,
@@ -9,6 +9,7 @@ const {
     listStories, createStory, updateStory, deleteStory, jobMatch,
     startAptitudeTest, submitAptitudeTest, getAptitudeTest, listAptitudeTests,
     extractExperience, saveExperience, listExperiences, getExperience, deleteExperience,
+    importResume, listResumes, createResume, getResume, updateResume, deleteResume, renderResume,
 } = require("../controller/prep.controller");
 
 const router = express.Router();
@@ -42,6 +43,15 @@ router.get("/aptitude/:id", ...student, getAptitudeTest);
 router.post("/aptitude/:id/submit", ...student, submitAptitudeTest);
 
 // Interview experiences: paste a write-up, review the questions found, save them as your own
+// Resume builder (resume files are read in memory and never stored; the structured resume is saved)
+router.post("/resumes/import", ...student, uploadLimiter, resumeUpload, importResume);
+router.post("/resumes/render", ...student, renderLimiter, renderResume);
+router.get("/resumes", ...student, listResumes);
+router.post("/resumes", ...student, createResume);
+router.get("/resumes/:id", ...student, getResume);
+router.put("/resumes/:id", ...student, updateResume);
+router.delete("/resumes/:id", ...student, deleteResume);
+
 router.post("/experiences/extract", ...student, uploadLimiter, experienceUpload, extractExperience);
 router.post("/experiences", ...student, saveExperience);
 router.get("/experiences", ...student, listExperiences);

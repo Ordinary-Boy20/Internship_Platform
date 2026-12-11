@@ -4,6 +4,7 @@ const storyService = require("../services/story.service");
 const { jobMatchService } = require("../services/jobMatch.service");
 const aptitudeService = require("../services/aptitude.service");
 const experienceService = require("../services/experience.service");
+const resumeBuilder = require("../services/resumeBuilder.service");
 const { APTITUDE_SECTIONS } = require("../data/aptitudeQuestions");
 const { PREP_COMPANIES, PREP_TOPICS_BY_TRACK, STORY_TAGS } = require("../config/prepCatalog");
 const { STUDY_RESOURCES } = require("../config/studyResources");
@@ -170,7 +171,63 @@ async function deleteExperience(req, res, next) {
     } catch (err) { next(err); }
 }
 
+// Resume builder: import an old resume, edit it in sections, download PDF or LaTeX
+async function importResume(req, res, next) {
+    try {
+        const data = await resumeBuilder.importResumeService(req.file);
+        return res.status(200).json({ success: true, data });
+    } catch (err) { next(err); }
+}
+
+async function listResumes(req, res, next) {
+    try {
+        return res.status(200).json({ success: true, data: await resumeBuilder.listResumesService(req.user) });
+    } catch (err) { next(err); }
+}
+
+async function createResume(req, res, next) {
+    try {
+        const data = await resumeBuilder.createResumeService(req.user, req.body);
+        return res.status(201).json({ success: true, message: "Resume saved", data });
+    } catch (err) { next(err); }
+}
+
+async function getResume(req, res, next) {
+    try {
+        return res.status(200).json({ success: true, data: await resumeBuilder.getResumeService(req.user, req.params.id) });
+    } catch (err) { next(err); }
+}
+
+async function updateResume(req, res, next) {
+    try {
+        const data = await resumeBuilder.updateResumeService(req.user, req.params.id, req.body);
+        return res.status(200).json({ success: true, message: "Resume saved", data });
+    } catch (err) { next(err); }
+}
+
+async function deleteResume(req, res, next) {
+    try {
+        const data = await resumeBuilder.deleteResumeService(req.user, req.params.id);
+        return res.status(200).json({ success: true, message: "Resume deleted", data });
+    } catch (err) { next(err); }
+}
+
+async function renderResume(req, res, next) {
+    try {
+        const format = req.query.format === "tex" ? "tex" : "pdf";
+        const file = await resumeBuilder.renderResumeService(req.body, format);
+        res.set({
+            "Content-Type": file.type,
+            "Content-Disposition": `attachment; filename="${file.fileName}"`,
+            "Cache-Control": "no-store",
+        });
+        if (file.pages) res.set("X-Resume-Pages", String(file.pages));
+        return res.status(200).send(file.content);
+    } catch (err) { next(err); }
+}
+
 module.exports = {
+    importResume, listResumes, createResume, getResume, updateResume, deleteResume, renderResume,
     extractExperience, saveExperience, listExperiences, getExperience, deleteExperience,
     startAptitudeTest, submitAptitudeTest, getAptitudeTest, listAptitudeTests,
     jobMatch,
