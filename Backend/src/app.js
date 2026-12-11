@@ -28,7 +28,7 @@ const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
 
 app.use(express.json({ limit: "100kb" }));
 app.use(cookieParser());
-app.use(cors({ origin: allowedOrigins, credentials: true, exposedHeaders: ["X-Resume-Pages", "Content-Disposition"] }));
+app.use(cors({ origin: allowedOrigins, credentials: true, exposedHeaders: ["X-Resume-Pages", "X-Resume-Trimmed", "Content-Disposition"] }));
 
 app.get("/api/health", (req, res) => res.json({ success: true, message: "API is running" }));
 

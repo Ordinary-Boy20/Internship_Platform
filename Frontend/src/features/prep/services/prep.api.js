@@ -169,5 +169,7 @@ export async function renderResumeAPI(resume, format = "pdf") {
     const response = await api.post(`/prep/resumes/render?format=${format}`, resume, { responseType: "blob" });
     const disposition = response.headers["content-disposition"] || "";
     const fileName = disposition.match(/filename="([^"]+)"/)?.[1] || `resume.${format}`;
-    return { blob: response.data, fileName, pages: Number(response.headers["x-resume-pages"]) || null };
+    let trimmed = [];
+    try { trimmed = JSON.parse(decodeURIComponent(response.headers["x-resume-trimmed"] || "[]")); } catch { trimmed = []; }
+    return { blob: response.data, fileName, pages: Number(response.headers["x-resume-pages"]) || null, trimmed };
 }

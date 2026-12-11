@@ -83,4 +83,11 @@ function listItemSegments(item) {
     return richSegments(item);
 }
 
-module.exports = { sanitizeResume, richSegments, listItemSegments, SECTION_TYPES, LIMITS };
+// A section with nothing in it prints no heading (and would break the LaTeX list), so renderers skip it
+function hasBody(section) {
+    if (section.type === "text") return Boolean(section.text);
+    if (section.type === "list") return section.items.length > 0;
+    return section.entries.length > 0;
+}
+
+module.exports = { hasBody, sanitizeResume, richSegments, listItemSegments, SECTION_TYPES, LIMITS };

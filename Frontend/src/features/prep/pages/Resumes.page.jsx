@@ -254,7 +254,7 @@ const Resumes = () => {
     const [list, setList] = useState([]);
     const [doc, setDoc] = useState(null); // resume being edited; has _id once saved
     const [dirty, setDirty] = useState(false);
-    const [preview, setPreview] = useState({ url: "", pages: null, loading: false });
+    const [preview, setPreview] = useState({ url: "", pages: null, loading: false, trimmed: [] });
     const [busy, setBusy] = useState("");
     const [message, setMessage] = useState("");
     const [error, setError] = useState("");
@@ -273,12 +273,12 @@ const Resumes = () => {
         const timer = setTimeout(async () => {
             setPreview((p) => ({ ...p, loading: true }));
             try {
-                const { blob, pages } = await renderResumeAPI(doc, "pdf");
+                const { blob, pages, trimmed } = await renderResumeAPI(doc, "pdf");
                 if (cancelled) return;
                 const url = URL.createObjectURL(blob);
                 if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
                 previewUrlRef.current = url;
-                setPreview({ url, pages, loading: false });
+                setPreview({ url, pages, loading: false, trimmed });
             } catch (err) {
                 if (!cancelled) {
                     setPreview((p) => ({ ...p, loading: false }));
@@ -379,16 +379,18 @@ const Resumes = () => {
     const downloadAs = async (format) => {
         setBusy(format); setError("");
         try {
-            const { blob, fileName } = await renderResumeAPI(doc, format);
+            const { blob, fileName, trimmed } = await renderResumeAPI(doc, format);
             download(blob, fileName);
+            if (format === "tex" && trimmed.length) setMessage(`The LaTeX file is set up to fit one page in Overleaf, so ${trimmed.length} item${trimmed.length === 1 ? " was" : "s were"} left out: ${trimmed.slice(0, 3).join("; ")}${trimmed.length > 3 ? "..." : ""}`);
         } catch (err) { setError(await blobError(err, "Could not create the file")); } finally { setBusy(""); }
     };
 
     const toOverleaf = async () => {
         setBusy("overleaf"); setError("");
         try {
-            const { blob } = await renderResumeAPI(doc, "tex");
+            const { blob, trimmed } = await renderResumeAPI(doc, "tex");
             openInOverleaf(await blob.text(), doc.title || "Resume");
+            if (trimmed.length) setMessage(`Opened in Overleaf. To keep it on one page, ${trimmed.length} item${trimmed.length === 1 ? " was" : "s were"} left out: ${trimmed.slice(0, 3).join("; ")}${trimmed.length > 3 ? "..." : ""}`);
         } catch (err) { setError(await blobError(err, "Could not prepare the LaTeX file")); } finally { setBusy(""); }
     };
 
@@ -503,9 +505,18 @@ const Resumes = () => {
                             <div className="rb-preview__bar">
                                 <span>Preview</span>
                                 {preview.loading && <span className="muted small">Updating...</span>}
-                                {!preview.loading && preview.pages === 1 && <span className="rb-ok">Fits on 1 page</span>}
-                                {!preview.loading && preview.pages > 1 && <span className="rb-warn">{preview.pages} pages: shorten some points so it fits on one</span>}
+                                {!preview.loading && preview.pages === 1 && !preview.trimmed.length && <span className="rb-ok">Fits on 1 page</span>}
+                                {!preview.loading && preview.pages === 1 && preview.trimmed.length > 0 && (
+                                    <span className="rb-warn">1 page: {preview.trimmed.length} item{preview.trimmed.length === 1 ? "" : "s"} left out</span>
+                                )}
                             </div>
+                            {preview.trimmed.length > 0 && (
+                                <details className="rb-trim">
+                                    <summary>Too much content for one page. The download leaves these out (your saved resume keeps them). Show list</summary>
+                                    <ul>{preview.trimmed.map((t, i) => <li key={i}>{t}</li>)}</ul>
+                                    <p className="muted small">To keep them, shorten other points or remove less important ones yourself.</p>
+                                </details>
+                            )}
                             {preview.url
                                 ? <iframe title="Resume preview" src={`${preview.url}#toolbar=0&navpanes=0&view=FitH`} />
                                 : <div className="rb-preview__empty muted">The preview appears here.</div>}

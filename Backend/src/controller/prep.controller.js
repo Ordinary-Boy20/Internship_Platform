@@ -222,6 +222,8 @@ async function renderResume(req, res, next) {
             "Cache-Control": "no-store",
         });
         if (file.pages) res.set("X-Resume-Pages", String(file.pages));
+        // What was left out to keep one page, as URL-encoded JSON (header values must be plain ASCII)
+        res.set("X-Resume-Trimmed", encodeURIComponent(JSON.stringify((file.trimmed || []).slice(0, 25))));
         return res.status(200).send(file.content);
     } catch (err) { next(err); }
 }

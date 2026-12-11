@@ -3,11 +3,19 @@ const Resume = require("../models/resume.model");
 const { createError } = require("../utils/httpError");
 const { parseResumeFile } = require("../utils/resumeParse");
 const { sanitizeResume } = require("../utils/resumeData");
-const { renderPdf } = require("../utils/resumePdf");
+const { renderPdf, fitToOnePage } = require("../utils/resumePdf");
 const { renderLatex } = require("../utils/resumeLatex");
 const { MAX_RESUME_BYTES } = require("./resume.service");
 
 const MAX_RESUMES = 10;
+
+// LaTeX can only change in whole steps: 11pt, 10pt, then 10pt with slightly smaller page margins.
+// The layout values mirror what the tight preamble does, so the fit check matches the real output.
+const LATEX_TIERS = [
+    { scale: 1, pt: 11 },
+    { scale: 0.91, pt: 10 },
+    { scale: 0.91, pt: 10, tight: true, layout: { x: 28.8, top: 12, bottom: 17 } },
+];
 
 const toPublic = (doc) => ({
     _id: doc._id, title: doc.title, header: doc.header, sections: doc.sections,
@@ -76,10 +84,13 @@ async function renderResumeService(body, format) {
     const data = sanitizeResume(body);
     const base = (data.header.name || data.title || "resume").replace(/[^\w-]+/g, "_").replace(/^_+|_+$/g, "") || "resume";
     if (format === "tex") {
-        return { content: Buffer.from(renderLatex(data), "utf8"), type: "application/x-tex; charset=utf-8", fileName: `${base}_resume.tex`, pages: null };
+        // Real LaTeX lays text out a little differently from our preview, so fit with a safety margin
+        // and use the 10pt class when the content is tight. Same trimming rules as the PDF.
+        const fit = await fitToOnePage(data, { tiers: LATEX_TIERS, reserve: 14 });
+        return { content: Buffer.from(renderLatex(fit.resume, fit.tier), "utf8"), type: "application/x-tex; charset=utf-8", fileName: `${base}_resume.tex`, pages: 1, trimmed: fit.trimmed };
     }
     const pdf = await renderPdf(data);
-    return { content: pdf.buffer, type: "application/pdf", fileName: `${base}_resume.pdf`, pages: pdf.pages };
+    return { content: pdf.buffer, type: "application/pdf", fileName: `${base}_resume.pdf`, pages: pdf.pages, trimmed: pdf.trimmed };
 }
 
 module.exports = {

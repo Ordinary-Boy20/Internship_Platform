@@ -1,6 +1,7 @@
 const path = require("path");
 const PDFDocument = require("pdfkit");
-const { richSegments, listItemSegments } = require("./resumeData");
+const { richSegments, listItemSegments, hasBody } = require("./resumeData");
+const { trimOne } = require("./resumeTrim");
 
 // Draws the resume as a PDF that matches the LaTeX template's layout, using the same Computer Modern
 // font family, so students get a download without needing LaTeX installed. Text stays selectable,
@@ -14,9 +15,7 @@ const FONTS = {
     boldItalic: path.join(FONT_DIR, "cmu-serif-700-italic.ttf"),
 };
 const PAGE = { width: 612, height: 792 }; // US Letter, as in the template
-const MARGIN_X = 36;
-const MARGIN_TOP = 30;
-const MARGIN_BOTTOM = 28;
+const DEFAULT_LAYOUT = { x: 36, top: 30, bottom: 28 };
 const LINK_COLOR = "#1a3fbf";
 const SCALES = [1, 0.97, 0.94, 0.91, 0.88, 0.85];
 // "fi" and "fl" ligatures look nice but make copied text read "efcient", which confuses screening software
@@ -25,7 +24,10 @@ const NO_LIGATURES = { liga: false, clig: false, dlig: false };
 // Characters the font lacks are swapped for close ones
 const tidy = (s) => String(s || "").replace(/[●▪]/g, "•").replace(/ /g, " ");
 
-function createRenderer(doc, scale) {
+function createRenderer(doc, scale, reserve = 0, layout = {}) {
+    const MARGIN_X = layout.x ?? DEFAULT_LAYOUT.x;
+    const MARGIN_TOP = layout.top ?? DEFAULT_LAYOUT.top;
+    const MARGIN_BOTTOM = layout.bottom ?? DEFAULT_LAYOUT.bottom;
     const width = PAGE.width - MARGIN_X * 2;
     const size = { name: 24.9 * scale, section: 12 * scale, normal: 11 * scale, small: 10 * scale };
     const gap = (pt) => pt * scale;
@@ -35,7 +37,7 @@ function createRenderer(doc, scale) {
     const lineHeight = (pt) => pt * 1.18;
 
     const ensure = (height) => {
-        if (y + height > PAGE.height - MARGIN_BOTTOM) {
+        if (y + height > PAGE.height - MARGIN_BOTTOM - reserve) {
             doc.addPage({ size: [PAGE.width, PAGE.height], margin: 0 });
             y = MARGIN_TOP;
         }
@@ -182,7 +184,7 @@ function createRenderer(doc, scale) {
     return { header, section };
 }
 
-function draw(resume, scale) {
+function draw(resume, scale, reserve = 0, layout = {}) {
     return new Promise((resolve, reject) => {
         const doc = new PDFDocument({
             size: [PAGE.width, PAGE.height], margin: 0, bufferPages: true,
@@ -192,23 +194,53 @@ function draw(resume, scale) {
         const chunks = [];
         doc.on("data", (c) => chunks.push(c));
         doc.on("error", reject);
-        const r = createRenderer(doc, scale);
+        const r = createRenderer(doc, scale, reserve, layout);
         r.header(resume.header);
-        resume.sections.forEach(r.section);
+        resume.sections.filter(hasBody).forEach(r.section);
         const pages = doc.bufferedPageRange().count;
         doc.on("end", () => resolve({ buffer: Buffer.concat(chunks), pages, scale }));
         doc.end();
     });
 }
 
-// Shrinks the layout a little at a time to keep the resume on one page, like adjusting spacing in LaTeX
-async function renderPdf(resume) {
+// Fits the resume on exactly one page, always:
+//  1. shrink spacing and type a little at a time (down to a still-readable size)
+//  2. if it still does not fit, leave out the least important content, one piece at a time
+// The student's saved resume is never changed; the caller gets a list of what was left out.
+// `scales` and `reserve` let the LaTeX output ask for a safer fit (real LaTeX lays text out slightly differently).
+async function fitToOnePage(resume, { tiers = SCALES.map((scale) => ({ scale })), reserve = 0 } = {}) {
     let result;
-    for (const scale of SCALES) {
-        result = await draw(resume, scale);
-        if (result.pages === 1) return result;
+    for (const tier of tiers) {
+        result = await draw(resume, tier.scale, reserve, tier.layout);
+        if (result.pages === 1) return { ...result, tier, resume, trimmed: [] };
     }
-    return result;
+    // Plan every possible cut first (cheap), then binary-search how many are needed (a few draws, not dozens)
+    const last = tiers[tiers.length - 1];
+    const states = [resume];
+    const notes = [];
+    for (let current = resume; states.length < 400;) {
+        const cut = trimOne(current);
+        if (!cut) break;
+        current = cut.resume;
+        states.push(current);
+        notes.push(cut.note);
+    }
+    let lo = 1; // states[0] is known not to fit
+    let hi = states.length - 1;
+    let best = null;
+    while (lo <= hi) {
+        const mid = (lo + hi) >> 1;
+        const attempt = await draw(states[mid], last.scale, reserve, last.layout);
+        if (attempt.pages === 1) { best = { attempt, mid }; hi = mid - 1; } else lo = mid + 1;
+    }
+    if (best) return { ...best.attempt, tier: last, resume: states[best.mid], trimmed: notes.slice(0, best.mid) };
+    // Nothing fits (only possible if even an empty resume overflows); keep the smallest attempt
+    return { ...result, tier: last, resume: states[states.length - 1], trimmed: notes };
 }
 
-module.exports = { renderPdf };
+async function renderPdf(resume) {
+    const fit = await fitToOnePage(resume);
+    return { buffer: fit.buffer, pages: fit.pages, scale: fit.scale, trimmed: fit.trimmed };
+}
+
+module.exports = { renderPdf, fitToOnePage, SCALES };
