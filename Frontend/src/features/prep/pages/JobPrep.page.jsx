@@ -66,7 +66,11 @@ const JobPrep = () => {
                         Pick a listing or paste any job description. You'll see which skills you match, what your resume is missing and which topics to practise.
                     </p>
                 </div>
-                <Link to="/student/prep" className="job-link">Back to practice</Link>
+                <span className="job-links">
+                    <Link to={internshipId ? `/student/resumes/tailor?listing=${internshipId}` : "/student/resumes/tailor"} className="job-link">Tailor my resume for this job</Link>
+                    <Link to="/student/resumes" className="job-link">Resume builder</Link>
+                    <Link to="/student/prep" className="job-link">Back to practice</Link>
+                </span>
             </header>
 
             <form className="job-card job-form" onSubmit={handleAnalyse}>

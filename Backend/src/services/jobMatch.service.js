@@ -72,9 +72,8 @@ function resumeTips({ missingSkills, profileNotResume, matchedSkills, missingKey
     return { tips, bullets };
 }
 
-// Compares a job (a portal listing or pasted text) with the student's resume and profile.
-// Nothing is stored: the resume is read in memory and discarded.
-async function jobMatchService(user, { internshipId, jobText } = {}, file) {
+// Loads the job to prepare for: a portal listing or pasted text. Shared by job match and resume tailoring.
+async function resolveJob({ internshipId, jobText } = {}) {
     let job;
     let internship = null;
     if (internshipId) {
@@ -94,6 +93,13 @@ async function jobMatchService(user, { internshipId, jobText } = {}, file) {
         if (text.length > MAX_JOB_TEXT) throw createError(400, `Job description must be ${MAX_JOB_TEXT} characters or fewer`);
         job = { title: "", company: "", text, listedSkills: [] };
     }
+    return { job, internship };
+}
+
+// Compares a job (a portal listing or pasted text) with the student's resume and profile.
+// Nothing is stored: the resume is read in memory and discarded.
+async function jobMatchService(user, { internshipId, jobText } = {}, file) {
+    const { job, internship } = await resolveJob({ internshipId, jobText });
 
     let resumeText = "";
     if (file) {
@@ -140,4 +146,4 @@ async function jobMatchService(user, { internshipId, jobText } = {}, file) {
     };
 }
 
-module.exports = { jobMatchService, jobKeywords };
+module.exports = { jobMatchService, jobKeywords, resolveJob };
