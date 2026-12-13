@@ -19,6 +19,9 @@ AI-assisted applications and applicant screening.
 - **Mock interview training**: pick a role (embedded, data analyst, electrical, software) and a level; get rounds,
   cross-questions on your answers, project questions from your resume, a scorecard and progress over time.
   Run `npm run questions:load` in `Backend/` once so the question bank is up to date
+- **Career tracks** (data analyst, embedded systems): sections to work through, timed tests, an SQL lab that runs
+  your queries, coding problems and practice games. Company papers are kept out of this repository: put them in
+  `Backend/private/accenture/` and run `npm run tracks:load` (with `MONGO_URI` set to the database to fill)
 
 **Admins**
 - Create internships with custom application questions, eligibility rules and deadlines

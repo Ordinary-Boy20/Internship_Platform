@@ -1,0 +1,47 @@
+@Q Debug interfaces
+What is SWD used for on Arm microcontrollers?
++ Programming and debugging over two signal wires
+- Sending sensor data
+- Supplying power
+- Wireless updates
+= Serial Wire Debug is the two-wire alternative to JTAG.
+
+@Q Faults
+Which is a common cause of a HardFault on a Cortex-M?
++ Dereferencing an invalid or null function pointer
+- Declaring a variable volatile
+- Using an unsigned integer
+- Putting a const table in flash
+= Calling through a bad pointer jumps to an invalid address.
+
+@Q Tools
+Which tool shows the timing and contents of the bytes on an SPI bus?
+- Multimeter
++ Logic analyser
+- Compiler
+- Power supply
+= It records digital signals and decodes protocols. An oscilloscope shows analog quality.
+
+@Q Heisenbugs
+A bug disappears when you add a printf. What is the most likely reason?
++ Timing changed, hiding a race condition or missing volatile
+- printf fixes memory
+- The compiler is broken
+- The LED is faulty
+= Printing is slow and changes the order of events.
+
+@Q Testing
+Why test firmware logic on a PC as well as on the board?
++ Tests run fast and repeatably when logic is separated from hardware access
+- The PC has the same peripherals
+- It removes the need to test on hardware
+- The compiler output is identical
+= Both are needed; a hardware abstraction layer makes PC tests possible.
+
+@Q HardFault
+How do you find the cause of a HardFault?
+= Read the fault status registers and the stacked program counter and link register in the fault handler, then map the address to a source line with the map file or addr2line. Then check for null or bad pointers, stack overflow, unaligned access and unclocked peripherals.
+
+@Q Random resets
+A device resets randomly in the field. How do you investigate?
+= Log the reset cause register at start, check power dips and brown-out, the watchdog, stack overflow and faults, record a small crash log in retained RAM or flash, and try to reproduce with the same load and temperature.

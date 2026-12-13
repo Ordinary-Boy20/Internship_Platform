@@ -1,0 +1,67 @@
+@Q Boot
+What is the usual boot order of an embedded Linux board?
++ Boot ROM, bootloader (such as U-Boot), kernel, root filesystem and init
+- Kernel, boot ROM, bootloader, init
+- Bootloader, init, kernel, boot ROM
+- init, kernel, bootloader, boot ROM
+= Each stage loads the next.
+
+@Q Device tree
+What is a device tree for?
++ Describing the board's hardware to the kernel without hard-coding it
+- Listing the files on the root filesystem
+- Scheduling processes
+- Compiling user programs
+= One kernel image can then serve many boards.
+
+@Q User and kernel space
+How does a user program normally ask the kernel to do something?
+- By calling kernel functions directly
++ Through system calls
+- By writing into kernel memory
+- Through the bootloader
+= The system call switches to kernel mode safely.
+
+@Q Cross compilation
+What is a cross compiler?
++ A compiler that runs on one architecture and produces code for another
+- A compiler for two languages at once
+- A compiler that needs no linker
+- A compiler that runs on the target only
+= For example, building Arm binaries on an x86 PC.
+
+@Q Drivers
+What is a character device driver?
++ A driver accessed as a stream of bytes through a file in /dev
+- A driver for text displays only
+- A driver that handles fixed-size disk blocks
+- A driver for network packets
+= It implements operations such as open, read, write and ioctl.
+
+@Q Processes and threads
+What do threads of the same process share?
++ The address space and open files
+- The stack and registers
+- Nothing
+- Only the program counter
+= Each thread has its own stack and registers.
+
+@Q Build systems
+What are Yocto and Buildroot used for?
++ Building a custom Linux system image from source
+- Debugging kernel panics
+- Flashing microcontroller fuses
+- Simulating circuits
+= They produce the toolchain, kernel and root filesystem.
+
+@Q Kernel memory
+Why must a driver use copy_from_user instead of dereferencing a user pointer?
+= The pointer is supplied by an untrusted program: it may be invalid, swapped out or point into kernel memory. copy_from_user checks it and handles faults, returning an error instead of crashing or leaking memory.
+
+@Q Driver flow
+How does a platform driver get connected to its hardware?
+= The device tree node has a compatible string; the driver lists the strings it supports. When they match, the kernel calls the driver's probe function, which maps registers, requests interrupts and registers the interface to user space.
+
+@Q Linux and RTOS
+When would you choose Linux over an RTOS?
+= Linux when you need networking, filesystems, a UI or large libraries and have an MMU and enough memory. An RTOS or bare metal when you need hard deadlines, fast start, low power and a small cost. Many products use both, with the real-time work on a separate core.

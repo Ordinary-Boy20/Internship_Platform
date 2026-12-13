@@ -8,7 +8,8 @@
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "seed": "node src/seed.js",
-    "questions:load": "node src/loadQuestions.js"
+    "questions:load": "node src/loadQuestions.js",
+    "tracks:load": "node src/loadTracks.js"
   },
   "keywords": [],
   "author": "",

@@ -1,0 +1,71 @@
+@Q Lookups
+Why is XLOOKUP often preferred to VLOOKUP?
++ It can look to the left and matches exactly by default
+- It only works on sorted data
+- It works in all old Excel versions
+- It can only return numbers
+= VLOOKUP needs the key in the first column and defaults to approximate matching.
+
+@Q References
+You copy the formula =A2*$B$1 down one row. What does it become?
+- =A3*$B$2
++ =A3*$B$1
+- =A2*$B$1
+- =A3*B2
+= Dollar signs fix the row and column.
+
+@Q Conditional totals
+Which formula totals column C where column A is "North"?
++ =SUMIF(A:A, "North", C:C)
+- =SUM(C:C, "North")
+- =COUNTIF(A:A, "North")
+- =SUMIF(C:C, A:A, "North")
+= SUMIF takes the range to test, the criterion, then the range to add.
+
+@Q Pivot tables
+What is a pivot table for?
++ Summarising many rows by categories without writing formulas
+- Drawing only charts
+- Cleaning duplicate rows automatically
+- Protecting a sheet
+= Drag fields to rows, columns and values.
+
+@Q Data model
+In a star schema, what sits in the middle?
+- A dimension table
++ A fact table
+- A lookup of users
+- A calendar only
+= Facts hold the measurements; dimensions describe them.
+
+@Q DAX
+What is the difference between a calculated column and a measure in Power BI?
++ A column is computed row by row and stored; a measure is computed for the current filters
+- A measure is stored in every row
+- They are the same thing
+- A column can only be text
+= Use measures for totals and ratios.
+
+@Q DAX
+What does CALCULATE do?
++ Evaluates an expression with a changed filter context
+- Adds a column of numbers only
+- Refreshes the data source
+- Creates a relationship
+= It is how most DAX measures apply filters.
+
+@Q Charts
+Which chart best shows how sales changed month by month?
+- Pie chart
++ Line chart
+- Scatter plot
+- Treemap
+= Lines show trends over time.
+
+@Q Dashboard
+How do you design a dashboard that people use?
+= Start from the decisions it should support and who reads it. Put the few key numbers first with a comparison, use simple charts, keep colours meaningful, allow filtering, label units and the refresh date, and test it with a real user.
+
+@Q Cleaning
+A file has mixed date formats, extra spaces and duplicates. How do you clean it?
+= Keep the raw copy, use Power Query so the steps repeat on new data: trim text, set types with the right locale, standardise categories, remove duplicates on the key, check for blanks and impossible values, and reconcile totals with the source.

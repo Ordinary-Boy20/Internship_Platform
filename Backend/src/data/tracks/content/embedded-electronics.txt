@@ -1,0 +1,75 @@
+@Q Ohm's law
+An LED with a 2 V forward drop runs at 10 mA from 3.3 V. What series resistor is needed?
++ 130 ohms
+- 330 ohms
+- 200 ohms
+- 1.3 kilohms
+= (3.3 - 2) / 0.010 = 130 ohms.
+
+@Q Voltage divider
+A 10 kilohm resistor sits above a 20 kilohm resistor on a 5 V signal. What is the voltage at the middle point?
+- 1.67 V
+- 2.5 V
++ 3.33 V
+- 5 V
+= 5 x 20 / (10 + 20).
+
+@Q Pull-up resistors
+Why does a button input need a pull-up or pull-down resistor?
++ To give the pin a defined level when the button is open
+- To limit the current drawn by the whole chip
+- To increase the switching speed of the pin
+- To protect against reverse polarity
+= A floating input reads noise.
+
+@Q Capacitors
+What is the job of a 100 nF capacitor next to a chip's supply pin?
+- To raise the supply voltage
++ To supply brief current demands and filter noise locally
+- To set the clock frequency
+- To limit the inrush current of the board
+= This is a decoupling capacitor.
+
+@Q Time constant
+What is the time constant of a 10 kilohm resistor with a 1 microfarad capacitor?
+- 1 ms
++ 10 ms
+- 100 ms
+- 10 microseconds
+= R x C = 10^4 x 10^-6 = 10^-2 s.
+
+@Q Transistors
+A GPIO pin must switch a 200 mA relay coil. What do you use?
+- Connect the coil straight to the pin
+- A series resistor from the pin to the coil
++ A transistor or MOSFET driver with a flyback diode across the coil
+- A capacitor between the pin and the coil
+= A pin cannot source that current, and the diode absorbs the coil's voltage spike.
+
+@Q ADC resolution
+A 12-bit ADC has a 3.3 V reference. About how much is one step?
+- 12.9 mV
+- 3.3 mV
++ 0.81 mV
+- 0.2 mV
+= 3.3 / 4096.
+
+@Q Sampling
+What is the minimum sampling rate to capture a signal whose highest frequency is 5 kHz?
+- 2.5 kHz
+- 5 kHz
++ More than 10 kHz
+- 50 kHz exactly
+= Nyquist: more than twice the highest frequency, or it aliases.
+
+@Q Logic levels
+How do you connect a 5 V sensor output to a 3.3 V input that is not 5 V tolerant?
+= Use a level shifter, or a resistor divider for a slow one-way signal. Check the input limits in the datasheet, and for open-drain buses such as I2C use a MOSFET level shifter with pull-ups on both sides.
+
+@Q Switch bounce
+What is switch bounce and how do you deal with it?
+= Mechanical contacts make and break several times in a few milliseconds. Handle it with an RC filter or a Schmitt trigger in hardware, or in software by accepting a change only after it has been stable for around 10 to 20 ms, using a timer rather than a blocking delay.
+
+@Q Flyback diode
+Why is a diode placed across a relay or motor coil?
+= An inductor resists a change of current. Switching it off produces a large reverse voltage that can destroy the transistor. The diode gives the current a path until it dies away.

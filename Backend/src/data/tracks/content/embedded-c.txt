@@ -1,0 +1,209 @@
+@Q Bit manipulation
+What does this print?
+```
+int main(void) {
+    uint8_t reg = 0x00;
+    reg |= (1u << 3);
+    reg |= (1u << 0);
+    reg &= ~(1u << 3);
+    reg ^= (1u << 7);
+    printf("0x%02X", reg);
+}
+```
++ 0x81
+- 0x89
+- 0x80
+- 0x09
+= Set bits 3 and 0, clear bit 3, toggle bit 7: bits 7 and 0 remain.
+
+@Q Integer overflow
+What does this print?
+```
+int main(void) {
+    uint8_t x = 250;
+    x += 10;
+    printf("%u", x);
+}
+```
++ 4
+- 260
+- 255
+- 0
+= Unsigned arithmetic wraps: 260 - 256 = 4.
+
+@Q Integer promotion
+What does this print?
+```
+int main(void) {
+    uint8_t a = 0x0F;
+    if ((uint8_t)~a == ~a)
+        printf("equal");
+    else
+        printf("not equal");
+}
+```
+- equal
++ not equal
+- It does not compile
+- It depends on the value of a
+= ~a is computed as an int (0xFFFFFFF0), while the cast keeps only 0xF0.
+
+@Q Signed and unsigned
+What does this print?
+```
+int main(void) {
+    int a = -1;
+    unsigned int b = 1;
+    printf("%s", a < b ? "less" : "not less");
+}
+```
+- less
++ not less
+- It does not compile
+- Undefined behaviour
+= a is converted to unsigned and becomes a very large number.
+
+@Q Pointers
+What does this print?
+```
+int main(void) {
+    int v[] = {10, 20, 30, 40};
+    int *p = v;
+    printf("%d %d", *p++, *(p + 1));
+}
+```
+! The order in which printf arguments are evaluated is not defined, so never write this in real code.
+- 10 30
+- 10 20
+- 20 30
++ The result is not defined by the C standard
+= p++ modifies p while another argument reads it, with no sequence point between.
+
+@Q Pointers
+What does this print?
+```
+int main(void) {
+    int v[] = {10, 20, 30, 40};
+    int *p = v + 1;
+    printf("%d %d", p[1], (int)(&v[3] - p));
+}
+```
++ 30 2
+- 20 3
+- 30 8
+- 40 2
+= p points at 20, so p[1] is 30. Pointer subtraction counts elements, not bytes.
+
+@Q static
+What does this print?
+```
+int next(void) {
+    static int count = 5;
+    return count++;
+}
+int main(void) {
+    next();
+    next();
+    printf("%d", next());
+}
+```
+- 5
+- 6
++ 7
+- 8
+= A static local keeps its value between calls.
+
+@Q Macros
+What does this print?
+```
+#define SQUARE(x) x * x
+int main(void) {
+    printf("%d", SQUARE(2 + 3));
+}
+```
++ 11
+- 25
+- 13
+- 10
+= It expands to 2 + 3 * 2 + 3. Always write ((x) * (x)).
+
+@Q Unions and endianness
+What does this print on a little-endian processor?
+```
+int main(void) {
+    union { uint32_t word; uint8_t byte[4]; } u;
+    u.word = 0x11223344;
+    printf("%02X", u.byte[0]);
+}
+```
+- 11
++ 44
+- 22
+- 33
+= Little-endian stores the least significant byte at the lowest address.
+
+@Q sizeof
+What does this print?
+```
+int main(void) {
+    char s[] = "MCU";
+    printf("%d %d", (int)sizeof(s), (int)strlen(s));
+}
+```
++ 4 3
+- 3 3
+- 4 4
+- 3 4
+= sizeof counts the terminating zero; strlen does not.
+
+@Q volatile
+When must a variable be declared volatile?
+- When it should be stored in flash
++ When it can change outside the current flow of code, such as in an interrupt or a hardware register
+- When it is shared between two functions
+- When it must be updated atomically
+= volatile forces a real read or write each time. It does not make access atomic.
+
+@Q const and pointers
+What does `const volatile uint32_t *reg` describe?
+- A constant pointer to a normal variable
++ A read-only register that the hardware can change
+- A register that can be written but never read
+- An invalid declaration
+= The code may not write through it, and must read it afresh every time.
+
+@Q Structure padding
+A struct holds a char, then a uint32_t, then a char. What is its usual size on a 32-bit MCU?
+- 6 bytes
+- 8 bytes
+- 9 bytes
++ 12 bytes
+= Padding aligns the uint32_t and rounds the struct size to a multiple of 4. Ordering members by size gives 8.
+
+@Q Memory sections
+Where does an initialised global variable live?
+- Only in RAM
+- Only in flash
++ Its initial value is in flash and the variable is in RAM (.data)
+- On the stack
+= Startup code copies .data from flash to RAM. Zeroed globals go in .bss.
+
+@Q volatile
+Why is volatile needed on a flag set in an interrupt and polled in main?
+= Without it the compiler may read the flag once, keep it in a register and loop forever, because nothing in the loop appears to change it. volatile makes it read memory every time. It does not give atomicity: for read-modify-write or wide values you still need to disable interrupts or use atomic operations.
+
+@Q static
+What are the uses of static in C?
+= Inside a function it keeps a variable's value between calls. On a global variable or function it limits visibility to that file, which keeps modules private and avoids name clashes.
+
+@Q Dynamic memory
+Why is malloc often avoided in embedded firmware?
+= Fragmentation can make an allocation fail after long running, timing is not predictable, there is little RAM, and a failure is hard to recover from. Firmware uses static buffers or fixed-size pools allocated at start.
+
+@Q Bit manipulation
+How do you set, clear, toggle and test bit n of a register?
+= Set with reg |= (1u << n). Clear with reg &= ~(1u << n). Toggle with reg ^= (1u << n). Test with (reg >> n) & 1u. Where the hardware offers set and clear registers, use them because they are atomic.
+
+@Q Buffers
+How would you build a ring buffer between a UART interrupt and the main loop?
+= A fixed array with a head index written only by the interrupt and a tail index written only by the main loop, both volatile. Empty when head equals tail; full when the next head equals tail. With a power-of-two size the index wraps with a mask. With a single producer and consumer it needs no lock.

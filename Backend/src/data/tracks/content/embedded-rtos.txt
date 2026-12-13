@@ -1,0 +1,87 @@
+@Q Real time
+What defines a hard real-time system?
+- It is very fast
++ Missing a deadline counts as a failure of the system
+- It has no operating system
+- It runs only one task
+= Real time is about guaranteed timing, not speed.
+
+@Q Scheduling
+In a preemptive priority scheduler, when does a higher priority task that becomes ready run?
++ Immediately, preempting the lower priority task
+- At the end of the current task's time slice only
+- When the running task finishes completely
+- After all lower priority tasks have run
+= That is what preemption means.
+
+@Q Task states
+A task waiting on an empty queue with a timeout is in which state?
+- Running
+- Ready
++ Blocked
+- Deleted
+= It uses no CPU until data arrives or the time expires.
+
+@Q Mutex and semaphore
+What can a mutex do that a plain binary semaphore does not?
++ Track an owner and apply priority inheritance
+- Be used from any interrupt
+- Count more than one resource
+- Work without a scheduler
+= Ownership is what makes inheritance possible.
+
+@Q Priority inversion
+What is priority inversion?
++ A high priority task waits for a low one that holds a resource, while a medium one keeps the low one from running
+- Priorities being numbered in reverse
+- Two tasks with equal priority taking turns
+- An interrupt running before a task
+= Priority inheritance limits it.
+
+@Q Queues
+What is the usual way to pass data from one task to another in an RTOS?
+- A global variable with no protection
++ A queue
+- Calling the other task's function
+- Disabling the scheduler for the whole exchange
+= A queue copies data and can block the receiver until something arrives.
+
+@Q From an interrupt
+In FreeRTOS, what must be used to give a semaphore from an interrupt handler?
+- xSemaphoreGive
++ xSemaphoreGiveFromISR
+- xSemaphoreTake
+- vTaskDelay
+= Interrupt handlers may not block, so they use the FromISR functions.
+
+@Q Delays
+What is the difference between vTaskDelay and a busy-wait loop?
++ vTaskDelay blocks the task so others can run; a loop holds the CPU
+- They are the same
+- vTaskDelay is more accurate to the microsecond
+- A loop saves more power
+= Blocking is how tasks share the processor.
+
+@Q Deadlock
+Two tasks each hold one mutex and wait for the other. What prevents this?
++ Always taking the mutexes in the same order
+- Raising both priorities
+- Using more stack
+- Making the variables volatile
+= A fixed lock order removes the cycle.
+
+@Q Why an RTOS
+When is an RTOS worth using over a super loop?
+= When there are several activities with different timing needs or blocking work, such as communication stacks. It gives priorities and clean separation at the cost of RAM, complexity and new bugs such as races and deadlock. Simple products are often better with a loop plus interrupts.
+
+@Q Priority inversion
+Explain priority inversion with an example and how it is fixed.
+= A low task holds a mutex that a high task needs. A medium task preempts the low one, so the high task waits for the medium task too. Priority inheritance raises the holder to the waiter's priority until it releases the mutex. The Mars Pathfinder resets are the well-known example.
+
+@Q Stack sizing
+How do you choose and check a task's stack size?
+= Start generous, then measure the high water mark (uxTaskGetStackHighWaterMark in FreeRTOS), enable stack overflow checking, and leave margin for interrupts, printf-like functions and large locals.
+
+@Q Context switch
+What happens during a context switch?
+= The kernel saves the running task's registers and stack pointer, picks the highest priority ready task, restores its saved registers and stack pointer, and resumes it. On Cortex-M this is normally done in the PendSV exception.

@@ -1,0 +1,57 @@
+@Q Lists
+What does this print?
+```
+a = [1, 2, 3]
+b = a
+b.append(4)
+print(len(a))
+```
+- 3
++ 4
+- 1
+- An error
+= b is another name for the same list.
+
+@Q Slicing
+What does "analytics"[0:4] give?
++ anal
+- analy
+- naly
+- tics
+= The end index is not included.
+
+@Q pandas
+Which gives the average salary for each department?
++ df.groupby("dept")["salary"].mean()
+- df["salary"].mean("dept")
+- df.mean().groupby("dept")
+- df.sort_values("dept").salary
+= Split by group, then aggregate.
+
+@Q pandas
+Which keeps the rows with age above 30?
++ df[df["age"] > 30]
+- df["age" > 30]
+- df.where("age > 30").count()
+- df.filter(age=30)
+= A boolean mask selects rows.
+
+@Q pandas
+Which method combines two tables on a common column, like an SQL join?
+- concat only along rows
++ merge
+- pivot
+- apply
+= df1.merge(df2, on="id", how="left").
+
+@Q Types
+Which type cannot be changed after it is created?
+- list
+- dict
++ tuple
+- set
+= Tuples are immutable.
+
+@Q pandas
+How would you explore a new dataset?
+= Check shape, column types and a few rows, then missing values and duplicates, summary statistics, value counts of categories, distributions and relationships with plots, and write down questions and data problems found.

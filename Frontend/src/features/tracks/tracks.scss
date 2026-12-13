@@ -1,0 +1,53 @@
+.track-modules { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.track-module { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; color: #1e293b; text-decoration: none;
+  &:hover { border-color: #2453a6; background: #f8fafc; }
+  &.is-empty { opacity: 0.6; &:hover { border-color: #e2e8f0; background: none; } } }
+.track-test { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; }
+.track-history { list-style: none; display: grid; gap: 6px;
+  li { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center; font-size: 0.9rem; } }
+.track-list { margin-left: 18px; display: grid; gap: 6px; }
+.track-links a { margin-right: 14px; color: #2453a6; }
+.track-text { display: grid; gap: 8px; min-width: 0;
+  p { white-space: pre-line; font-size: 1rem; line-height: 1.55; } }
+.track-text pre, .track-solution { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 0.86rem; line-height: 1.5; }
+.track-options { display: grid; gap: 8px; }
+.track-option { display: flex; gap: 10px; align-items: baseline; text-align: left; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; padding: 10px 14px; font: inherit; font-size: 0.93rem; color: #1e293b;
+  overflow-wrap: anywhere;
+  &.is-picked { border-color: #2453a6; background: #eff6ff; }
+  &.is-right { border-color: #15803d; background: #f0fdf4; }
+  &.is-wrong { border-color: #b91c1c; background: #fef2f2; } }
+button.track-option { cursor: pointer; &:hover { border-color: #2453a6; } }
+.track-note { font-size: 0.86rem; color: #92400e; background: #fffbeb; border-radius: 6px; padding: 6px 10px; margin: 8px 0; }
+.track-start { justify-self: start; }
+.prep-form textarea.track-code { font-family: ui-monospace, Consolas, monospace; font-size: 0.88rem; }
+.track-error { color: #b91c1c; font-family: ui-monospace, Consolas, monospace; font-size: 0.86rem; }
+.track-tables summary { cursor: pointer; color: #2453a6; font-weight: 600; font-size: 0.9rem; }
+.track-table { overflow-x: auto; margin-top: 10px;
+  table { border-collapse: collapse; font-size: 0.82rem; }
+  caption { text-align: left; font-weight: 600; padding-bottom: 4px; }
+  th, td { border: 1px solid #cbd5e1; padding: 4px 9px; text-align: left; white-space: nowrap; }
+  th { background: #f1f5f9; } }
+.track-clock { font-size: 1.4rem; font-weight: 700; color: #1b3a63; font-variant-numeric: tabular-nums;
+  &.is-low { color: #b91c1c; } }
+.track-palette { display: flex; flex-wrap: wrap; gap: 6px;
+  button { width: 36px; height: 34px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; cursor: pointer; font: inherit; font-size: 0.82rem;
+    &.is-done { background: #dbeafe; border-color: #2453a6; }
+    &.is-current { outline: 2px solid #1b3a63; outline-offset: 1px; } } }
+.track-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.track-score { font-size: 1.1rem; }
+.track-cards { display: flex; gap: 12px; flex-wrap: wrap; }
+.track-card { position: relative; min-width: 130px; padding: 22px 18px; border: 2px solid #cbd5e1; border-radius: 12px; background: #fff; cursor: pointer; font: inherit; font-size: 1.25rem; font-weight: 600;
+  small { position: absolute; top: 4px; left: 8px; color: #2453a6; }
+  &.is-picked { border-color: #2453a6; background: #eff6ff; } }
+.track-pipes { display: flex; align-items: stretch; gap: 6px; max-width: 360px;
+  > span { font-size: 1.4rem; color: #2453a6; }
+  > span:last-child { align-self: flex-end; } }
+.track-pipes__grid { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px;
+  button { aspect-ratio: 1; padding: 0; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; cursor: pointer; }
+  svg { display: block; width: 100%; height: 100%; }
+  path { fill: none; stroke: #94a3b8; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+  .is-lit { background: #eff6ff; path { stroke: #2453a6; } } }
+.track-maze { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; max-width: 300px;
+  div { aspect-ratio: 1; display: grid; place-items: center; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; }
+  .is-trail { background: #e8eef8; }
+  .is-me { background: #2453a6; color: #fff; } }

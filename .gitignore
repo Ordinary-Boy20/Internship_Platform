@@ -34,3 +34,7 @@ coverage/
 uploads/
 tmp/
 temp/
+
+# Company papers and questions transcribed from them: never commit these (public repository)
+Accenture/
+Backend/private/
