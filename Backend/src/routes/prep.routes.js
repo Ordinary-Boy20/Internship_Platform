@@ -5,7 +5,7 @@ const { uploadLimiter, renderLimiter, aiLimiter } = require("../middleware/rateL
 const { authMiddleware, roleMiddleware } = require("../middleware/auth.middleware");
 const {
     getCompany, listQuestions, submitAttempt, listAttempts, getProgress, getCatalog,
-    createMockSession, listMockSessions, getMockSession, finishMockSession,
+    createMockSession, listMockSessions, getMockSession, finishMockSession, answerMockTurn,
     listStories, createStory, updateStory, deleteStory, jobMatch,
     startAptitudeTest, submitAptitudeTest, getAptitudeTest, listAptitudeTests,
     extractExperience, saveExperience, listExperiences, getExperience, deleteExperience,
@@ -26,6 +26,7 @@ router.get("/progress", ...student, getProgress);
 router.post("/mock", ...student, createMockSession);
 router.get("/mock", ...student, listMockSessions);
 router.get("/mock/:id", ...student, getMockSession);
+router.post("/mock/:id/turns/:turnId", ...student, renderLimiter, answerMockTurn);
 router.post("/mock/:id/finish", ...student, finishMockSession);
 
 // Story bank for behavioural questions

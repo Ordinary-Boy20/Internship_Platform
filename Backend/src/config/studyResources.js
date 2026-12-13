@@ -87,6 +87,25 @@ const STUDY_RESOURCES = {
         { kind: "article", title: "SparkFun: Serial Peripheral Interface (SPI)", url: "https://learn.sparkfun.com/tutorials/serial-peripheral-interface-spi/all" },
         { kind: "book", title: "Making Embedded Systems, Elecia White" },
     ],
+    "SQL": [
+        { kind: "practice", title: "SQLBolt: interactive SQL lessons", url: "https://sqlbolt.com/" },
+        { kind: "practice", title: "SQLZoo: SQL tutorial with exercises", url: "https://sqlzoo.net/wiki/SQL_Tutorial" },
+        { kind: "course", title: "Mode: SQL tutorial for data analysis", url: "https://mode.com/sql-tutorial" },
+    ],
+    "Statistics": [
+        { kind: "course", title: "Khan Academy: statistics and probability", url: "https://www.khanacademy.org/math/statistics-probability" },
+        { kind: "article", title: "Seeing Theory: statistics shown visually", url: "https://seeing-theory.brown.edu/" },
+    ],
+    "Data analysis": [
+        { kind: "article", title: "pandas: 10 minutes to pandas", url: "https://pandas.pydata.org/docs/user_guide/10min.html" },
+        { kind: "course", title: "Kaggle Learn: Python, pandas and data cleaning", url: "https://www.kaggle.com/learn" },
+    ],
+    "Excel and BI": [
+        { kind: "article", title: "Exceljet: Excel formulas and pivot tables", url: "https://exceljet.net/" },
+        { kind: "course", title: "Microsoft Learn: Power BI training", url: "https://learn.microsoft.com/en-us/training/powerplatform/power-bi" },
+        { kind: "course", title: "Kaggle Learn: data visualization", url: "https://www.kaggle.com/learn/data-visualization" },
+    ],
+
     // ---------- HR and behavioural ----------
     "Introduction": [
         { kind: "article", title: "Harvard career services: interviewing guide", url: "https://careerservices.fas.harvard.edu/resources/interviewing/" },

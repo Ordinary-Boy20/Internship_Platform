@@ -86,6 +86,13 @@ async function getMockSession(req, res, next) {
     } catch (err) { next(err); }
 }
 
+async function answerMockTurn(req, res, next) {
+    try {
+        const data = await mockService.answerTurnService(req.user, req.params.id, req.params.turnId, req.body || {});
+        return res.status(200).json({ success: true, data });
+    } catch (err) { next(err); }
+}
+
 async function finishMockSession(req, res, next) {
     try {
         const data = await mockService.finishMockSessionService(req.user, req.params.id);
@@ -284,6 +291,6 @@ module.exports = { getCompany,
     startAptitudeTest, submitAptitudeTest, getAptitudeTest, listAptitudeTests,
     jobMatch,
     listQuestions, submitAttempt, listAttempts, getProgress, getCatalog,
-    createMockSession, listMockSessions, getMockSession, finishMockSession,
+    createMockSession, listMockSessions, getMockSession, finishMockSession, answerMockTurn,
     listStories, createStory, updateStory, deleteStory,
 };
