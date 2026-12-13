@@ -44,6 +44,11 @@ export async function getMockSessionAPI(id) {
     return response.data.data;
 }
 
+export async function answerMockTurnAPI(sessionId, turnId, answer, speech) {
+    const response = await api.post(`/prep/mock/${sessionId}/turns/${turnId}`, { answer, speech });
+    return response.data.data;
+}
+
 export async function finishMockSessionAPI(id) {
     const response = await api.post(`/prep/mock/${id}/finish`);
     return response.data.data;

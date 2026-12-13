@@ -1,0 +1,91 @@
+@Q UART
+How many bits are sent for one byte with 8N1 framing?
+- 8
+- 9
++ 10
+- 11
+= One start bit, eight data bits, one stop bit.
+
+@Q UART throughput
+About how many bytes per second can 115200 baud 8N1 carry?
+- 115200
+- 14400
++ 11520
+- 1152
+= 115200 / 10 bits per byte.
+
+@Q I2C
+How many signal wires does I2C use, not counting ground?
+- 1
++ 2
+- 3
+- 4
+= SDA and SCL, both open-drain with pull-ups.
+
+@Q I2C acknowledge
+In I2C, how does the receiver acknowledge a byte?
++ It holds SDA low during the ninth clock
+- It holds SCL high for two clocks
+- It sends a separate ACK byte
+- It releases SDA during the eighth clock
+= A released (high) SDA means not acknowledged.
+
+@Q I2C addressing
+How many 7-bit I2C addresses exist in total, before reserved ones are removed?
+- 64
++ 128
+- 255
+- 1024
+= 2 to the power 7.
+
+@Q SPI
+Which lines does standard four-wire SPI use?
++ SCLK, MOSI, MISO and chip select
+- SDA, SCL, VCC and GND
+- TX, RX, RTS and CTS
+- CANH, CANL, clock and ground
+= Each slave normally has its own chip select.
+
+@Q SPI modes
+What do CPOL and CPHA set in SPI?
++ The idle level of the clock and which edge samples data
+- The data rate and word length
+- The slave address and priority
+- The parity and stop bits
+= Master and slave must use the same mode.
+
+@Q CAN
+How does CAN decide which node wins when two start transmitting together?
+- The node that started first
+- A random back-off
++ The message with the lower identifier, because dominant bits override recessive ones
+- A central master chooses
+= Arbitration is non-destructive: the winner continues without resending.
+
+@Q CAN physical layer
+What is needed at the two ends of a CAN bus?
++ 120 ohm termination resistors
+- 4.7 kilohm pull-up resistors
+- Series capacitors
+- Nothing
+= Termination prevents reflections.
+
+@Q Comparison
+Which protocol is full duplex and usually the fastest for a display on the same board?
+- I2C
++ SPI
+- 1-Wire
+- LIN
+= SPI sends and receives on separate lines at high clock rates.
+
+@Q UART, SPI and I2C
+Compare UART, SPI and I2C.
+= UART is asynchronous, two wires, point to point, with both sides agreeing a baud rate. SPI is synchronous, full duplex, fast, with a chip select per slave and more pins. I2C is synchronous, half duplex, two shared wires with addresses and acknowledgement, slower but cheap in pins.
+
+@Q I2C debugging
+An I2C sensor does not respond. How do you find the fault?
+= Check power and ground, pull-ups, that the address is right (7-bit, shifted for the read or write bit), and that SDA and SCL are not swapped. Run a bus scan, look at the lines on a logic analyser for an ACK, and if SDA is stuck low, clock SCL up to nine times and send a stop.
+
+@Q Reliability
+How do you make a serial protocol of your own reliable?
+= Frame messages with a start marker and length, add a CRC, number them, acknowledge and retransmit with a timeout, and discard partial frames after a gap so the receiver can resynchronise.

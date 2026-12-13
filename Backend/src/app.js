@@ -12,6 +12,7 @@ const aiRoutes = require("./routes/ai.routes");
 const noticeRoutes = require("./routes/notice.routes");
 const statsRoutes = require("./routes/stats.routes");
 const prepRoutes = require("./routes/prep.routes");
+const tracksRoutes = require("./routes/tracks.routes");
 const { errorHandler, notFound } = require("./middleware/error.middleware");
 
 const app = express();
@@ -40,6 +41,7 @@ app.use("/api/ai", aiRoutes);
 app.use("/api/notices", noticeRoutes);
 app.use("/api/stats", statsRoutes);
 app.use("/api/prep", prepRoutes);
+app.use("/api/tracks", tracksRoutes);
 
 // In production the built frontend (Frontend/dist) is served from this same server, so the site and
 // the API share one address and login cookies stay first-party.

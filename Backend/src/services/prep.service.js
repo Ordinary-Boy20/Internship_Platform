@@ -237,4 +237,4 @@ async function getProgressService(user) {
     return { totalAttempts, topics, topicStats, triedQuestions, totalQuestions, streak, speaking: speakingSummary, companies: PREP_COMPANIES };
 }
 
-module.exports = { visibleTo, listQuestionsService, submitAttemptService, listAttemptsService, getProgressService, scoreAnswer, cleanSpeech, toPublicQuestion };
+module.exports = { visibleTo, listQuestionsService, submitAttemptService, listAttemptsService, getProgressService, scoreAnswer, cleanSpeech, aiJudge, toPublicQuestion };

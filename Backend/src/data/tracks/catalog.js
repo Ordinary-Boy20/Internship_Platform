@@ -1,0 +1,80 @@
+// The career tracks. Questions come from data/tracks/content/<track>-<module>.txt and, for company
+// papers, from the database.
+const link = (title, url) => ({ title, url });
+
+const TRACKS = [
+    {
+        key: "data-analyst",
+        name: "Data Analyst",
+        blurb: "The Accenture campus test from past papers, then the skills a data analyst is interviewed on.",
+        groups: [
+            {
+                name: "Accenture test",
+                about: "Built from past papers. The answers were not published by Accenture, so treat them as a study aid.",
+                modules: [
+                    { key: "common-apps", name: "Common applications and MS Office" },
+                    { key: "pseudocode", name: "Pseudocode and SQL MCQs" },
+                    { key: "networking-cloud", name: "Networking, security and cloud" },
+                    { key: "computer-science", name: "Computer science fundamentals" },
+                    { key: "sql-lab", name: "SQL lab: write and run queries", type: "sql" },
+                    { key: "coding", name: "Coding problems", type: "code" },
+                    { key: "games", name: "Game-based round", type: "games" },
+                ],
+            },
+            {
+                name: "Core skills",
+                modules: [
+                    { key: "sql", name: "SQL", links: [link("SQLBolt interactive lessons", "https://sqlbolt.com/"), link("PostgreSQL tutorial", "https://www.postgresql.org/docs/current/tutorial.html")] },
+                    { key: "statistics", name: "Statistics", links: [link("Khan Academy: statistics and probability", "https://www.khanacademy.org/math/statistics-probability")] },
+                    { key: "excel-powerbi", name: "Excel and Power BI", links: [link("Microsoft Learn: Power BI training", "https://learn.microsoft.com/en-us/training/powerplatform/power-bi"), link("Excel help and learning", "https://support.microsoft.com/en-us/excel")] },
+                    { key: "python", name: "Python for data", links: [link("pandas: getting started", "https://pandas.pydata.org/docs/getting_started/index.html")] },
+                ],
+            },
+        ],
+        tests: [
+            {
+                key: "accenture-mock", name: "Accenture mock test", minutes: 45,
+                about: "45 questions in the four MCQ sections. The split and time are an estimate from the papers.",
+                sections: [["common-apps", 7], ["pseudocode", 10], ["networking-cloud", 14], ["computer-science", 14]],
+            },
+            {
+                key: "analyst-core", name: "Data analyst core test", minutes: 20,
+                sections: [["sql", 8], ["statistics", 5], ["excel-powerbi", 4], ["python", 3]],
+            },
+        ],
+        projects: [
+            "Sales dashboard: clean a retail dataset, model it in Power BI, and answer five business questions on one page.",
+            "Customer churn study: explore with pandas, compare groups with a significance test, and write what the company should do.",
+            "SQL case study: design tables for a food delivery app, load sample data, and write ten reports including a ranking with window functions.",
+        ],
+    },
+    {
+        key: "embedded",
+        name: "Embedded Systems Engineer",
+        blurb: "Eight modules from C to RTOS and embedded Linux, with code-reading questions, interview answers and a project each.",
+        groups: [
+            {
+                name: "Modules, in study order",
+                modules: [
+                    { key: "c", name: "Embedded C", links: [link("C reference", "https://en.cppreference.com/w/c")], project: "Write a ring buffer and a command parser in C, with tests you can run on a PC." },
+                    { key: "electronics", name: "Electronics basics", links: [link("SparkFun tutorials", "https://learn.sparkfun.com/tutorials")], project: "Drive a 12 V relay from a 3.3 V pin with a transistor, and justify every component value." },
+                    { key: "microcontrollers", name: "Microcontrollers and memory", links: [link("Arm developer documentation", "https://developer.arm.com/documentation")], project: "Blink an LED by writing registers directly, with your own startup code and linker script." },
+                    { key: "peripherals", name: "Peripherals and interrupts", links: [link("SparkFun: processor interrupts", "https://learn.sparkfun.com/tutorials/processor-interrupts-with-arduino"), link("Wokwi online simulator", "https://wokwi.com/")], project: "Debounced button, PWM dimming and a UART console using timer and interrupts, with no delay() calls." },
+                    { key: "protocols", name: "Communication protocols", links: [link("NXP I2C specification (UM10204)", "https://www.nxp.com/docs/en/user-guide/UM10204.pdf"), link("SparkFun: I2C", "https://learn.sparkfun.com/tutorials/i2c"), link("SparkFun: SPI", "https://learn.sparkfun.com/tutorials/serial-peripheral-interface-spi")], project: "Read a sensor over I2C from its datasheet and log it over UART, handling a missing device cleanly." },
+                    { key: "rtos", name: "RTOS", links: [link("FreeRTOS documentation", "https://docs.freertos.org/")], project: "Sensor, display and logger tasks in FreeRTOS joined by queues, with a mutex on the shared bus." },
+                    { key: "linux", name: "Embedded Linux", links: [link("Bootlin training material", "https://bootlin.com/training/embedded-linux/"), link("Linux driver API", "https://kernel.org/doc/html/latest/driver-api/index.html")], project: "Build a minimal Linux image for a board or QEMU and add a small character driver." },
+                    { key: "debugging", name: "Debugging and testing", links: [link("GDB documentation", "https://sourceware.org/gdb/documentation/")], project: "Cause a HardFault or segmentation fault on purpose and write up how you traced it." },
+                ],
+            },
+        ],
+        tests: [
+            {
+                key: "embedded-written", name: "Embedded written test", minutes: 30,
+                about: "30 questions across all eight modules.",
+                sections: [["c", 8], ["electronics", 3], ["microcontrollers", 4], ["peripherals", 4], ["protocols", 4], ["rtos", 4], ["linux", 2], ["debugging", 1]],
+            },
+        ],
+    },
+];
+
+module.exports = { TRACKS };

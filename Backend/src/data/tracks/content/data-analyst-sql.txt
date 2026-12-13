@@ -1,0 +1,83 @@
+@Q Filtering
+Which clause filters groups after aggregation?
+- WHERE
++ HAVING
+- ORDER BY
+- LIMIT
+= WHERE filters rows before grouping; HAVING filters the groups.
+
+@Q NULL
+How do you find rows where email is missing?
+- WHERE email = NULL
++ WHERE email IS NULL
+- WHERE email == ''
+- WHERE NOT email
+= Nothing equals NULL, not even NULL.
+
+@Q Counting
+A table has 5 rows and 2 of them have NULL in phone. What does COUNT(phone) return?
+- 5
++ 3
+- 2
+- NULL
+= COUNT(column) ignores NULLs; COUNT(*) counts rows.
+
+@Q Joins
+A has 4 customers and B has their orders. One customer has no order, one has two, two have one each. How many rows does A LEFT JOIN B return?
+- 4
++ 5
+- 3
+- 6
+= 1 (NULL order) + 2 + 1 + 1.
+
+@Q Duplicates
+What is the difference between UNION and UNION ALL?
++ UNION removes duplicate rows; UNION ALL keeps them
+- UNION ALL removes duplicates; UNION keeps them
+- UNION joins columns; UNION ALL joins rows
+- There is none
+= UNION ALL is also faster.
+
+@Q Window functions
+Salaries are 100, 90, 90, 80. What does RANK() give them, highest first?
+- 1, 2, 3, 4
++ 1, 2, 2, 4
+- 1, 2, 2, 3
+- 1, 1, 2, 3
+= DENSE_RANK would give 1, 2, 2, 3 and ROW_NUMBER 1, 2, 3, 4.
+
+@Q Keys
+What does a foreign key do?
++ Requires values to match a key in another table
+- Makes a column unique in its own table
+- Speeds up every query
+- Encrypts the column
+= It keeps relationships consistent.
+
+@Q Order of execution
+Which is logically processed first?
+- SELECT
+- ORDER BY
++ FROM
+- HAVING
+= FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY.
+
+@Q Indexes
+What is the cost of adding an index?
++ Extra storage and slower inserts and updates
+- Slower reads on the indexed column
+- Loss of data
+- No cost at all
+= The index must be maintained on every write.
+
+@Q Second highest
+How would you find the second highest salary?
+= SELECT MAX(salary) FROM emp WHERE salary < (SELECT MAX(salary) FROM emp); or rank with DENSE_RANK() in a subquery and keep rank 2, which also generalises to the nth highest and per department with PARTITION BY.
+
+@Q Joins
+Explain inner, left, right and full outer joins.
+= Inner keeps only matching rows. Left keeps all rows of the left table, with NULLs where there is no match. Right does the same for the right table. Full outer keeps all rows of both.
+
+@Q Duplicates
+How do you find and remove duplicate rows?
+= Find them with GROUP BY the identifying columns and HAVING COUNT(*) > 1. Remove them by numbering rows with ROW_NUMBER() OVER (PARTITION BY those columns ORDER BY id) and deleting where the number is above 1.

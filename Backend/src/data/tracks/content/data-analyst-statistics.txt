@@ -1,0 +1,75 @@
+@Q Averages
+Salaries are mostly around 6 lakh with a few above 50 lakh. Which measure describes a typical salary best?
+- Mean
++ Median
+- Range
+- Variance
+= The median is not pulled by extreme values.
+
+@Q Spread
+What is the standard deviation of 4, 4, 4, 4?
++ 0
+- 1
+- 4
+- 16
+= There is no spread.
+
+@Q p-value
+An A/B test gives p = 0.03 at a 0.05 significance level. What is the right reading?
++ If there were no real difference, a result this extreme would be uncommon, so we reject the null hypothesis
+- There is a 3% chance the null hypothesis is true
+- There is a 97% chance the new version is better
+- The effect is large
+= A p-value says nothing about the size of an effect.
+
+@Q Errors
+What is a type I error?
++ Rejecting a null hypothesis that is true
+- Failing to reject a false null hypothesis
+- Using the wrong sample size
+- A calculation mistake
+= A false positive. The other one is type II.
+
+@Q Correlation
+Ice cream sales and drowning rise together. What explains it best?
+- Ice cream causes drowning
+- Drowning causes ice cream sales
++ A third factor, hot weather, drives both
+- The correlation must be a calculation error
+= Correlation does not show causation.
+
+@Q Normal distribution
+About what share of a normal distribution lies within one standard deviation of the mean?
+- 50%
++ 68%
+- 95%
+- 99.7%
+= 68, 95 and 99.7 percent for one, two and three.
+
+@Q Probability
+Two fair coins are tossed. What is the probability of at least one head?
+- 1/4
+- 1/2
++ 3/4
+- 1
+= Only TT has no head.
+
+@Q Sampling
+What happens to the standard error of the mean when the sample size is four times larger?
++ It halves
+- It quarters
+- It doubles
+- It stays the same
+= It falls with the square root of n.
+
+@Q Outliers
+How would you find and treat outliers?
+= Look at box plots and distributions, use the 1.5 x IQR rule or z-scores, then ask why each one exists. Fix errors, keep genuine values, and consider a median or log scale. Report what you removed and whether the conclusion changes.
+
+@Q Hypothesis test
+Explain how you would test whether a new page increases sign-ups.
+= State the null hypothesis of no difference, pick the metric and significance level, work out the sample size for the smallest effect worth having, split users at random, run for full weeks, compare conversion rates with a two-proportion test and report the effect with a confidence interval.
+
+@Q Missing data
+How do you handle missing values?
+= First ask why they are missing. Dropping rows is safe only if they are few and random. Otherwise fill with median or a group value, or keep a "missing" category, and check that the choice does not change the result.

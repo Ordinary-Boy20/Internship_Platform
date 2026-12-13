@@ -30,6 +30,10 @@ const PREP_TOPICS_BY_TRACK = {
         "Computer networks",
         "Object-oriented programming",
         "Embedded systems",
+        "SQL",
+        "Statistics",
+        "Data analysis",
+        "Excel and BI",
     ],
     hr: [
         "Introduction",

@@ -1,0 +1,83 @@
+@Q Architecture
+What is the main feature of a Harvard architecture?
++ Separate paths for instructions and data
+- A single bus for instructions and data
+- No registers
+- Code can only run from RAM
+= Separate buses let an instruction fetch and a data access happen together.
+
+@Q Cortex-M
+In an Arm Cortex-M, what does the vector table hold first?
++ The initial stack pointer value, then the reset handler address
+- The reset handler address, then the initial stack pointer value
+- The main function address only
+- The interrupt priorities
+= The hardware loads the stack pointer from the first word and jumps to the reset handler in the second.
+
+@Q Memory
+Which memory keeps the program when power is removed?
+- SRAM
++ Flash
+- Cache
+- CPU registers
+= Flash is non-volatile.
+
+@Q Startup
+What happens between reset and main()?
+- main is called directly by the hardware
++ Startup code copies .data to RAM, clears .bss, sets up the system and calls main
+- The operating system loads main from disk
+- The compiler runs on the chip
+= The C runtime has to prepare memory before C code can rely on it.
+
+@Q Registers
+How do peripherals usually appear to a Cortex-M processor?
+- Through special I/O instructions
++ As registers at fixed memory addresses
+- Only through the operating system
+- As files
+= This is memory-mapped I/O.
+
+@Q Clocks
+A GPIO port register reads as zero and writes have no effect on an STM32. What is the most likely cause?
++ The port's peripheral clock has not been enabled
+- The flash is full
+- The stack has overflowed
+- The watchdog is disabled
+= Peripherals are clock-gated to save power.
+
+@Q Watchdog
+What does a watchdog timer do?
++ Resets the system if the software stops refreshing it in time
+- Measures the CPU temperature
+- Schedules tasks by priority
+- Protects flash from being read
+= It recovers from hangs.
+
+@Q Low power
+Which choice usually saves the most power in a battery sensor that reads once a minute?
+- Running a delay loop between readings
++ Sleeping in a deep low-power mode and waking by timer
+- Lowering the ADC resolution
+- Using a faster UART
+= A delay loop keeps the CPU fully on.
+
+@Q DMA
+What is DMA used for?
++ Moving data between memory and peripherals without the CPU copying each item
+- Allocating memory at run time
+- Protecting memory from stack overflow
+- Compressing data in flash
+= The CPU is free, or can sleep, during the transfer.
+
+@Q Microcontroller and microprocessor
+What is the difference between a microcontroller and a microprocessor?
+= A microcontroller has CPU, flash, RAM and peripherals on one chip and suits dedicated control at low cost and power. A microprocessor is mainly the CPU with an MMU and needs external memory; it runs rich operating systems such as Linux.
+
+@Q Memory
+Explain the stack and the heap, and what a stack overflow does on a microcontroller.
+= The stack holds return addresses, saved registers and local variables, and grows and shrinks with calls. The heap holds memory requested at run time. With no memory protection, an overflow silently overwrites globals or heap and causes faults far from the cause. Measure usage, fill the stack with a pattern, and avoid large locals and deep recursion.
+
+@Q Bootloader
+What does a bootloader do, and how do you make a firmware update safe?
+= It runs first, decides whether to update or start the application, and writes new firmware received over UART, USB or a network. To be safe, verify a checksum or signature, keep the old image until the new one is confirmed, and recover if power fails midway.

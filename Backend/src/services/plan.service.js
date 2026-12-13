@@ -293,4 +293,4 @@ async function deletePlanService(user, id) {
     return { deleted: true };
 }
 
-module.exports = { createPlanService, listPlansService, getPlanService, toggleTaskService, updatePlanService, deletePlanService, MAX_PLANS };
+module.exports = { createPlanService, listPlansService, getPlanService, toggleTaskService, updatePlanService, deletePlanService, projectQuestions, MAX_PLANS };

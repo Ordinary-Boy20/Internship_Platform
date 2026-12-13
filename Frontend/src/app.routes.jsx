@@ -4,6 +4,9 @@ import Register from "./features/auth/pages/Register"
 import ProtectedRoute from "./features/auth/ProtectedRoute"
 import StudentDashboard from "./features/internship/pages/studentDashboard"
 import Prep from "./features/prep/pages/Prep.page"
+import Tracks from "./features/tracks/pages/Tracks.page"
+import TrackModule from "./features/tracks/pages/TrackModule.page"
+import TrackTest from "./features/tracks/pages/TrackTest.page"
 import Mock from "./features/prep/pages/Mock.page"
 import StoryBank from "./features/prep/pages/StoryBank.page"
 import JobPrep from "./features/prep/pages/JobPrep.page"
@@ -81,6 +84,18 @@ export const router = createBrowserRouter([
             {
                 path: "/student/prep",
                 element: <ProtectedRoute role="student"><Prep /></ProtectedRoute>
+            },
+            {
+                path: "/student/tracks",
+                element: <ProtectedRoute role="student"><Tracks /></ProtectedRoute>
+            },
+            {
+                path: "/student/tracks/test/:id",
+                element: <ProtectedRoute role="student"><TrackTest /></ProtectedRoute>
+            },
+            {
+                path: "/student/tracks/:track/:module",
+                element: <ProtectedRoute role="student"><TrackModule /></ProtectedRoute>
             },
             {
                 path: "/student/mock",

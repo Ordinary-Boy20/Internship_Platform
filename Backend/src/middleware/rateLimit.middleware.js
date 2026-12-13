@@ -21,4 +21,7 @@ const renderLimiter = limiter(60, 400, "Too many resume previews. Try again in a
 // Each AI call spends the shared free quota, so keep it modest per network
 const aiLimiter = limiter(60, 60, "Too many AI requests. Try again in an hour.");
 
-module.exports = { loginLimiter, registerLimiter, uploadLimiter, renderLimiter, aiLimiter };
+// Practice answers and SQL runs: a whole class may share one campus address
+const queryLimiter = limiter(15, 600, "Too many requests. Wait a few minutes and try again.");
+
+module.exports = { loginLimiter, registerLimiter, uploadLimiter, renderLimiter, aiLimiter, queryLimiter };
