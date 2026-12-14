@@ -54,6 +54,16 @@ const TRACKS = [
         blurb: "Eight modules from C to RTOS and embedded Linux, with code-reading questions, interview answers and a project each.",
         groups: [
             {
+                name: "STM32 course for the Nucleo-F446RE",
+                about: "Register-level lessons from the first blink to FreeRTOS, about 12 weeks. Each has a task for your board.",
+                modules: [
+                    { key: "stm32", name: "STM32: basics to job ready", links: [
+                        link("Register programming playlist (ControllersTech, English)", "https://www.youtube.com/playlist?list=PLfIJKC1ud8ghc4eFhI84z_3p3Ap2MCMV-"),
+                        link("STM32F446 reference manual RM0390 (ST)", "https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"),
+                    ] },
+                ],
+            },
+            {
                 name: "Modules, in study order",
                 modules: [
                     { key: "c", name: "Embedded C", links: [link("C reference", "https://en.cppreference.com/w/c")], project: "Write a ring buffer and a command parser in C, with tests you can run on a PC." },

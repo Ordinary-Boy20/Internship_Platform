@@ -7,6 +7,7 @@ import Prep from "./features/prep/pages/Prep.page"
 import Tracks from "./features/tracks/pages/Tracks.page"
 import TrackModule from "./features/tracks/pages/TrackModule.page"
 import TrackTest from "./features/tracks/pages/TrackTest.page"
+import Roadmap from "./features/tracks/pages/Roadmap.page"
 import Mock from "./features/prep/pages/Mock.page"
 import StoryBank from "./features/prep/pages/StoryBank.page"
 import JobPrep from "./features/prep/pages/JobPrep.page"
@@ -92,6 +93,10 @@ export const router = createBrowserRouter([
             {
                 path: "/student/tracks/test/:id",
                 element: <ProtectedRoute role="student"><TrackTest /></ProtectedRoute>
+            },
+            {
+                path: "/student/tracks/:track/roadmap",
+                element: <ProtectedRoute role="student"><Roadmap /></ProtectedRoute>
             },
             {
                 path: "/student/tracks/:track/:module",

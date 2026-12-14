@@ -13,4 +13,16 @@ const ITEMS = TRACKS.flatMap((track) => track.groups.flatMap((g) => g.modules).f
         : [];
 }));
 
-module.exports = { TRACKS, ITEMS };
+// Lessons exist section by section: lessons/<track>-<module>.js
+const lessonsFor = (track, module) => {
+    const file = path.join(__dirname, "lessons", `${track}-${module}.js`);
+    return fs.existsSync(file) ? require(file) : [];
+};
+
+// A mentor roadmap is optional per track: roadmaps/<track>.js
+const roadmapFor = (track) => {
+    const file = path.join(__dirname, "roadmaps", `${track}.js`);
+    return TRACKS.some((t) => t.key === track) && fs.existsSync(file) ? require(file) : null;
+};
+
+module.exports = { TRACKS, ITEMS, lessonsFor, roadmapFor };

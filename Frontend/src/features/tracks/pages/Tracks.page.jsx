@@ -60,6 +60,13 @@ const Tracks = () => {
             <p>{track.blurb}</p>
             {error && <p className="alert alert--error" role="alert">{error}</p>}
 
+            {track.roadmap && (
+                <Link className="track-module track-start-here" to={`/student/tracks/${track.key}/roadmap`}>
+                    <strong>Start here: your mentor roadmap →</strong>
+                    <span className="prep-meta">What to learn in what order, what to build, and how to know you are ready.</span>
+                </Link>
+            )}
+
             {track.groups.map((group) => (
                 <section className="prep-card" key={group.name}>
                     <div>

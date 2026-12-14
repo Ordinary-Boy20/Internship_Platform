@@ -207,3 +207,27 @@ How do you set, clear, toggle and test bit n of a register?
 @Q Buffers
 How would you build a ring buffer between a UART interrupt and the main loop?
 = A fixed array with a head index written only by the interrupt and a tail index written only by the main loop, both volatile. Empty when head equals tail; full when the next head equals tail. With a power-of-two size the index wraps with a mask. With a single producer and consumer it needs no lock.
+
+@Q Function pointers
+What does `int (*op)(int, int);` declare?
++ A pointer to a function that takes two ints and returns an int
+- A function that returns a pointer to an int
+- An array of two function pointers
+- A pointer to an array of two ints
+= The brackets bind * to op. Without them it would be a function returning int *.
+
+@Q Function pointers
+Why does a driver accept a callback from the application?
+= So the driver can report an event without knowing anything about the application. The same driver can then be reused, and the application chooses what happens. A callback run from an interrupt must be short.
+
+@Q Build and linker
+Which job is done by the linker?
+- Expanding #define and #include
+- Turning C into assembly
++ Joining object files and placing code and data in memory
+- Copying .data into RAM at power up
+= The last one is done by the startup code, using addresses the linker provides.
+
+@Q Build and linker
+What happens between reset and the first line of main?
+= The processor loads the stack pointer and reset handler from the vector table. Startup code copies .data from flash to RAM, zeroes .bss, often sets up the clock, then calls main.

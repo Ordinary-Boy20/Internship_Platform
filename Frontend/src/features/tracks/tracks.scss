@@ -51,3 +51,30 @@ button.track-option { cursor: pointer; &:hover { border-color: #2453a6; } }
   div { aspect-ratio: 1; display: grid; place-items: center; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; }
   .is-trail { background: #e8eef8; }
   .is-me { background: #2453a6; color: #fff; } }
+.track-lesson { display: grid; gap: 12px; align-content: start; min-width: 0;
+  > * { min-width: 0; }
+  h2 { font-size: 1.2rem; }
+  h3 { font-size: 1rem; margin-top: 6px; }
+  figure { margin: 0; display: grid; gap: 6px; }
+  iframe { width: 100%; max-width: 640px; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; background: #0f172a; }
+  figcaption { font-size: 0.82rem; color: #64748b; a { color: #2453a6; } }
+  dl { display: grid; gap: 10px; }
+  dt { font-weight: 600; font-size: 0.93rem; }
+  dd { margin: 2px 0 0; line-height: 1.55; font-size: 0.93rem; }
+  ul { margin-left: 18px; display: grid; gap: 6px; line-height: 1.5; font-size: 0.93rem; }
+  summary { cursor: pointer; color: #2453a6; font-weight: 600; font-size: 0.9rem; margin-bottom: 8px; } }
+.track-start-here { border-color: #2453a6; background: #eff6ff; }
+.track-stage { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; border: 0; background: none; padding: 0; text-align: left; font: inherit; cursor: pointer; color: #1e293b;
+  span { display: grid; gap: 2px; } }
+.track-stage__body { display: grid; gap: 8px; line-height: 1.5;
+  h3 { font-size: 0.95rem; margin-top: 6px; } }
+.track-ticks { list-style: none; display: grid; gap: 8px;
+  li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  label { display: flex; gap: 10px; align-items: baseline; cursor: pointer; }
+  a { color: #2453a6; font-weight: 600; font-size: 0.86rem; } }
+.prep-card .track-table td, .prep-card .track-table th { white-space: normal; vertical-align: top; }
+.track-lesson ol { margin-left: 18px; display: grid; gap: 6px; line-height: 1.5; font-size: 0.93rem; }
+.track-nav-item { display: grid; gap: 4px;
+  > strong { font-size: 0.8rem; color: #2453a6; padding: 10px 8px 2px; } }
+.track-answer { white-space: pre-wrap; line-height: 1.55; }
+.track-done { display: flex; gap: 10px; align-items: baseline; font-weight: 600; cursor: pointer; }

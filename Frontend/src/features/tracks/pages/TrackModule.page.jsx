@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { getTrackModuleAPI } from "../services/tracks.api";
 import { getErrorMessage } from "../../services/api";
 import QuestionText from "../components/QuestionText";
+import Lessons from "../components/Lessons";
 import McqItem from "../components/McqItem";
 import RevealItem from "../components/RevealItem";
 import SqlItem from "../components/SqlItem";
@@ -23,6 +24,8 @@ const listLabel = (item) => {
 const Module = ({ track, module }) => {
     const [data, setData] = useState(null);
     const [index, setIndex] = useState(0);
+    const [tab, setTab] = useState("lessons");
+    const [lessonIndex, setLessonIndex] = useState(null);
     const [error, setError] = useState("");
 
     useEffect(() => {
@@ -31,6 +34,8 @@ const Module = ({ track, module }) => {
                 setData(next);
                 // Carry on from the first question not tried yet
                 const first = next.items.findIndex((i) => i.correct === null);
+                const lesson = next.lessons.findIndex((l) => !next.lessonsDone.includes(l.id));
+                setLessonIndex(lesson < 0 ? 0 : lesson);
                 setIndex(first < 0 ? 0 : first);
             })
             .catch((err) => setError(getErrorMessage(err, "Could not load this section")));
@@ -49,6 +54,16 @@ const Module = ({ track, module }) => {
     const item = items[index];
     const View = item && VIEWS[item.kind];
     const done = items.filter((i) => i.correct).length;
+    const hasLessons = data.lessons.length > 0;
+    const showQuestions = !hasLessons || tab === "questions";
+
+    const practise = (topics) => {
+        const match = (i) => topics.includes(i.topic);
+        const untried = items.findIndex((i) => match(i) && i.correct === null);
+        setIndex(untried >= 0 ? untried : Math.max(0, items.findIndex(match)));
+        setTab("questions");
+        window.scrollTo(0, 0);
+    };
 
     const marked = (correct) => setData((d) => ({ ...d, items: d.items.map((i) => (i.key === item.key ? { ...i, correct } : i)) }));
 
@@ -82,7 +97,20 @@ const Module = ({ track, module }) => {
 
             {info.type !== "games" && !item && <p className="muted">The questions for this section have not been loaded yet.</p>}
 
-            {item && (
+            {hasLessons && (
+                <div className="prep-chips">
+                    <button type="button" className={`prep-chip ${showQuestions ? "" : "is-on"}`} onClick={() => setTab("lessons")}>Lessons ({data.lessons.length})</button>
+                    <button type="button" className={`prep-chip ${showQuestions ? "is-on" : ""}`} onClick={() => setTab("questions")}>Questions ({items.length})</button>
+                </div>
+            )}
+
+            {!showQuestions && <Lessons
+                    track={track} module={module} lessons={data.lessons} items={items} done={data.lessonsDone} doubtHelper={data.doubtHelper}
+                    index={lessonIndex} setIndex={setLessonIndex} onPractise={practise}
+                    onDone={(lessonsDone) => setData((d) => ({ ...d, lessonsDone }))}
+                />}
+
+            {showQuestions && item && (
                 <div className="prep-layout">
                     <nav className="prep-list" aria-label="Questions">
                         {items.map((q, i) => (
