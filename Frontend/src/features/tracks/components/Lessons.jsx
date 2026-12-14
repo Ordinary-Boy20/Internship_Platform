@@ -117,7 +117,7 @@ const Lessons = ({ track, module, lessons, items, done, doubtHelper, index, setI
                     ))}
                 </dl>
 
-                <h3>{lesson.tasks ? "Code" : "Worked example"}</h3>
+                <h3>{lesson.example.title || (lesson.tasks ? "Code" : "Worked example")}</h3>
                 <pre className="track-solution"><code>{lesson.example.code}</code></pre>
                 {lesson.example.output && (
                     <>
@@ -137,7 +137,7 @@ const Lessons = ({ track, module, lessons, items, done, doubtHelper, index, setI
                     </>
                 )}
 
-                <h3>{lesson.tasks ? "If it does not work" : "Common mistakes"}</h3>
+                <h3>{lesson.tasks && !lesson.example.title ? "If it does not work" : "Common mistakes"}</h3>
                 <ul>{lesson.mistakes.map((m) => <li key={m}>{m}</li>)}</ul>
 
                 <h3>An interviewer may ask</h3>
