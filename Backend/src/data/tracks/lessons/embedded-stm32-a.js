@@ -6,8 +6,9 @@ module.exports = [
         points: [
             ["The board", "NUCLEO-F446RE: an STM32F446 (ARM Cortex-M4) plus an ST-LINK debugger on the same board. One USB Mini-B cable powers it, programs it and carries serial data."],
             ["On it already", "LED LD2 on pin PA5, blue button B1 on pin PC13 (reads 0 when pressed), black button is reset."],
-            ["Tool", "STM32CubeIDE: editor, compiler and debugger together."],
-            ["Project", "File > New > STM32 Project, pick NUCLEO-F446RE (or the chip STM32F446RETx), then choose the Empty targeted project. Replace main.c with the code below. Menus differ between versions: if yours has no New STM32 Project entry, create the project in STM32CubeMX for the STM32CubeIDE toolchain."],
+            ["Tool", "STM32CubeIDE: editor, compiler and debugger together. Install version 1.19.0: these lessons follow its menus, and 2.0 removed the built-in CubeMX tool."],
+            ["Workspace", "Keep it in a short local folder such as C:\\stm32, not inside OneDrive."],
+            ["Project", "File > New > STM32 Project, pick NUCLEO-F446RE (or the chip STM32F446RETx), then choose the Empty targeted project. Replace main.c with the code below. On version 2.x, create an STM32CubeIDE Empty Project instead."],
         ],
         code: code([
             "#include <stdint.h>",
