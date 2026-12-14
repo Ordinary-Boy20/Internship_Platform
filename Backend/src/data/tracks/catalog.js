@@ -54,6 +54,16 @@ const TRACKS = [
         blurb: "Eight modules from C to RTOS and embedded Linux, with code-reading questions, interview answers and a project each.",
         groups: [
             {
+                name: "STM32 course for the Nucleo-F446RE",
+                about: "Register-level lessons from the first blink to FreeRTOS, about 12 weeks. Each has a task for your board.",
+                modules: [
+                    { key: "stm32", name: "STM32: basics to job ready", links: [
+                        link("Register programming playlist (ControllersTech, English)", "https://www.youtube.com/playlist?list=PLfIJKC1ud8ghc4eFhI84z_3p3Ap2MCMV-"),
+                        link("STM32F446 reference manual RM0390 (ST)", "https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"),
+                    ] },
+                ],
+            },
+            {
                 name: "Modules, in study order",
                 modules: [
                     { key: "c", name: "Embedded C", links: [link("C reference", "https://en.cppreference.com/w/c")], project: "Write a ring buffer and a command parser in C, with tests you can run on a PC." },
@@ -74,6 +84,25 @@ const TRACKS = [
                 sections: [["c", 8], ["electronics", 3], ["microcontrollers", 4], ["peripherals", 4], ["protocols", 4], ["rtos", 4], ["linux", 2], ["debugging", 1]],
             },
         ],
+    },
+    {
+        key: "electrical",
+        name: "Core Electrical",
+        blurb: "The electrical subjects asked in core company tests and interviews, taught with worked examples. Network theory is the first one.",
+        groups: [
+            {
+                name: "Subjects",
+                modules: [{ key: "network-theory", name: "Network theory" }],
+            },
+        ],
+        tests: [
+            {
+                key: "network-written", name: "Network theory test", minutes: 25,
+                about: "15 questions from the subject.",
+                sections: [["network-theory", 15]],
+            },
+        ],
+        projects: [],
     },
 ];
 

@@ -1,0 +1,147 @@
+@Q STM32 basics
+On a NUCLEO-F446RE, which pin drives the on-board LED LD2?
++ PA5
+- PC13
+- PA0
+- PB3
+= LD2 is on PA5. The blue button is on PC13.
+
+@Q Registers
+You write to a GPIO port and nothing happens. What did you most likely forget?
++ To enable the port's clock in RCC
+- To declare the pin const
+- To configure the PLL
+- To include stdio.h
+= Every peripheral is unclocked after reset.
+
+@Q GPIO
+Which write sets PA5 without reading the port first?
+- GPIOA_ODR |= (1u << 5);
++ GPIOA_BSRR = (1u << 5);
+- GPIOA_MODER = (1u << 5);
+- GPIOA_BSRR = (1u << 21);
+= BSRR bits 0 to 15 set pins; bits 16 to 31 reset them. Bit 21 resets pin 5.
+
+@Q GPIO
+What is the difference between push-pull and open-drain outputs?
+= Push-pull drives the pin both high and low. Open drain only pulls low and relies on a pull-up for high, which lets several devices share a wire, as in I2C.
+
+@Q Debugging STM32
+What does a watchpoint do?
++ Stops the program when a chosen variable or address is accessed
+- Stops after a fixed time
+- Resets the chip if the program hangs
+- Prints a variable over UART
+= It is the quickest way to find what is overwriting a variable.
+
+@Q Clocks
+Why must flash wait states be set before raising the system clock?
+= Flash memory is slower than the core. Without enough wait states the processor reads wrong instructions and usually crashes.
+
+@Q SysTick
+With a 16 MHz clock, which SysTick reload value gives a 1 ms tick?
+- 16000
++ 15999
+- 1599
+- 999
+= The counter counts from the reload value down to zero, which is reload + 1 cycles.
+
+@Q Interrupts
+Why must an interrupt flag be cleared in the handler?
+= While it stays set the interrupt is still pending, so the processor enters the handler again as soon as it leaves and main never runs.
+
+@Q Interrupts
+On Cortex-M, which interrupt priority value is the most urgent?
++ The lowest number
+- The highest number
+- All are equal
+- The one enabled first
+= A smaller priority number pre-empts a larger one.
+
+@Q Timers
+A timer has a 16 MHz clock, PSC = 15999 and ARR = 999. How often does it update?
+- Every 1 ms
++ Every 1 s
+- Every 10 ms
+- Every 16 s
+= 16 MHz / 16000 = 1 kHz, and 1000 counts is one second.
+
+@Q PWM
+With ARR = 999 and CCR1 = 250 in PWM mode 1, what is the duty cycle?
++ 25 %
+- 75 %
+- 2.5 %
+- 50 %
+= The output is high for 250 of 1000 counts.
+
+@Q ADC
+A 12-bit ADC with a 3.3 V reference reads 2048. What is the input voltage, roughly?
+- 0.8 V
++ 1.65 V
+- 2.05 V
+- 3.3 V
+= 2048 is half of the 4096 steps.
+
+@Q UART
+How many bits are sent for one byte in 8N1 format?
+- 8
+- 9
++ 10
+- 11
+= One start bit, eight data bits and one stop bit, so 115200 baud carries at most 11520 bytes a second.
+
+@Q UART
+Why use a ring buffer with the receive interrupt?
+= Bytes can arrive while main is busy. The handler stores them quickly and main processes them later, so none are lost until the buffer is full.
+
+@Q I2C
+Why does I2C need pull-up resistors?
+= The lines are open drain: devices can only pull them low. The resistors bring them back high, which also lets several devices share the bus safely.
+
+@Q SPI
+How does an SPI master select one of several devices?
++ By pulling that device's chip select line low
+- By sending a 7-bit address
+- By changing the baud rate
+- By using a different clock mode
+= SPI has no addresses; each device needs its own select line.
+
+@Q DMA
+What is the main benefit of DMA?
++ Data moves while the CPU does other work
+- It makes the bus faster than the clock
+- It removes the need for any setup
+- It checks data for errors
+= The CPU only sets up the transfer and handles its completion.
+
+@Q Driver design
+Why should a driver return a status instead of waiting for ever?
+= Hardware can be missing or stuck. With timeouts and status codes the application can retry, report the fault or continue, instead of freezing.
+
+@Q Watchdog and low power
+Why is refreshing the watchdog from a timer interrupt a bad idea?
+= The interrupt keeps firing even when the main program is stuck, so the watchdog never resets the broken system.
+
+@Q CAN
+Two nodes start sending at once with IDs 0x100 and 0x200. Which one wins?
++ 0x100
+- 0x200
+- Neither, both are destroyed
+- The node that was powered first
+= A dominant 0 overrides a recessive 1, so the lower identifier continues.
+
+@Q FreeRTOS
+Which task runs under the FreeRTOS scheduler?
++ The highest-priority task that is ready
+- The task created first
+- Each task in turn regardless of priority
+- The task with the largest stack
+= Equal highest priorities share time.
+
+@Q FreeRTOS
+What is priority inversion, and how is it reduced?
+= A high-priority task waits for a mutex held by a low-priority task, which a middle task keeps from running. Priority inheritance raises the holder while the high task waits.
+
+@Q Interview readiness
+How would you explain one of your projects in two minutes?
+= State the problem and your part, draw the blocks and data flow, give one real number you measured, describe one bug and how you found it, and say what you would improve.

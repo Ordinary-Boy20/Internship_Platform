@@ -44,7 +44,7 @@ const Tracks = () => {
             <header className="prep-header">
                 <div>
                     <h1>Career tracks</h1>
-                    <p className="muted">Pick a job, work through its sections, then take the timed test.</p>
+                    <p className="muted">Pick a job or a subject group, work through its sections, then take the timed test.</p>
                 </div>
                 <div className="prep-header__links">
                     <Link className="prep-story-link" to="/student/prep">Practice by question</Link>
@@ -59,6 +59,13 @@ const Tracks = () => {
             </div>
             <p>{track.blurb}</p>
             {error && <p className="alert alert--error" role="alert">{error}</p>}
+
+            {track.roadmap && (
+                <Link className="track-module track-start-here" to={`/student/tracks/${track.key}/roadmap`}>
+                    <strong>Start here: your mentor roadmap →</strong>
+                    <span className="prep-meta">What to learn in what order, what to build, and how to know you are ready.</span>
+                </Link>
+            )}
 
             {track.groups.map((group) => (
                 <section className="prep-card" key={group.name}>

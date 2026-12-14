@@ -73,3 +73,47 @@ What is switch bounce and how do you deal with it?
 @Q Flyback diode
 Why is a diode placed across a relay or motor coil?
 = An inductor resists a change of current. Switching it off produces a large reverse voltage that can destroy the transistor. The diode gives the current a path until it dies away.
+
+@Q Voltage divider
+Two 10 kilohm resistors divide 3.3 V. A 10 kilohm load is connected from the middle to ground. What is the middle voltage now?
+- 1.65 V
++ 1.10 V
+- 2.20 V
+- 0.55 V
+= The lower resistor and the load make 5 kilohms: 3.3 x 5 / 15.
+
+@Q Power
+A linear regulator turns 12 V into 3.3 V at 200 mA. About how much power does it turn into heat?
++ 1.74 W
+- 0.66 W
+- 0.34 W
+- 2.4 W
+= (12 - 3.3) x 0.2.
+
+@Q Power
+When would you use a switching regulator instead of an LDO?
+= When the voltage drop or the current is large and efficiency or heat matters. An LDO is chosen for small drops, low noise and few parts.
+
+@Q Measurement
+How is a multimeter connected to measure current?
++ In series, by breaking the circuit
+- In parallel with the load
+- Across the supply
+- Between the signal and ground with power off
+= In current mode the meter is nearly a short circuit, so connecting it across a supply is dangerous.
+
+@Q Datasheets
+What do the absolute maximum ratings mean?
+- The values to design for
+- The typical operating values
++ Limits that may damage the part if exceeded
+- The values guaranteed after calibration
+= Design within the recommended operating conditions.
+
+@Q Datasheets
+Where do you look up the bits of an STM32 peripheral register?
++ The reference manual
+- The chip datasheet
+- The board user manual
+- The compiler manual
+= The datasheet covers pins and electrical limits; the reference manual covers registers.
