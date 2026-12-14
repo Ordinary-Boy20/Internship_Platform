@@ -44,7 +44,7 @@ const Tracks = () => {
             <header className="prep-header">
                 <div>
                     <h1>Career tracks</h1>
-                    <p className="muted">Pick a job, work through its sections, then take the timed test.</p>
+                    <p className="muted">Pick a job or a subject group, work through its sections, then take the timed test.</p>
                 </div>
                 <div className="prep-header__links">
                     <Link className="prep-story-link" to="/student/prep">Practice by question</Link>

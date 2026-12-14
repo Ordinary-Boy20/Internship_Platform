@@ -85,6 +85,25 @@ const TRACKS = [
             },
         ],
     },
+    {
+        key: "electrical",
+        name: "Core Electrical",
+        blurb: "The electrical subjects asked in core company tests and interviews, taught with worked examples. Network theory is the first one.",
+        groups: [
+            {
+                name: "Subjects",
+                modules: [{ key: "network-theory", name: "Network theory" }],
+            },
+        ],
+        tests: [
+            {
+                key: "network-written", name: "Network theory test", minutes: 25,
+                about: "15 questions from the subject.",
+                sections: [["network-theory", 15]],
+            },
+        ],
+        projects: [],
+    },
 ];
 
 module.exports = { TRACKS };
