@@ -1,0 +1,42 @@
+@Q Solar PV
+What happens to a panel's voltage as it gets hotter?
++ It falls
+- It rises
+- It stays the same
+- It becomes AC
+= This lowers the available power.
+@Q MPPT
+At the maximum power point, what is dP/dV?
++ Zero
+- Maximum
+- Negative infinity
+- Equal to the current
+= It is the top of the power curve.
+@Q Wind energy
+Wind power is proportional to which power of wind speed?
++ Third
+- First
+- Second
+- Fourth
+= P = 0.5 rho A v^3 Cp.
+@Q Grid integration
+What is anti-islanding protection for?
++ Disconnecting the inverter when the grid is dead
+- Raising output at night
+- Cooling the panels
+- Charging the grid
+= It protects line workers and equipment.
+@Q Energy storage
+How much energy does a 24 V, 50 Ah battery hold?
++ 1.2 kWh
+- 74 Wh
+- 120 kWh
+- 2.4 kWh
+= 24 x 50 Wh.
+@Q Plant factors
+A 2 kW plant makes 3504 kWh in a year. What is its capacity factor?
++ 20 %
+- 40 %
+- 17.5 %
+- 10 %
+= 3504 / (2 x 8760).

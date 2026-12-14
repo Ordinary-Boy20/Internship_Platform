@@ -1,0 +1,76 @@
+@L arch8085 | 8085 architecture | 8085 architecture
+v -Q99XiiKfXg | Introduction to the 8085 | Neso Academy | English | 21
+v zVkh04xLTA4 | Pin diagram of the 8085 (part 1) | Neso Academy | English | 21
+- Size: 8-bit data, 16-bit address, so 64 KB of memory.
+- Registers: A, B, C, D, E, H, L, the flags, a stack pointer and a program counter.
+- Multiplexed bus: AD0 to AD7 carry the low address first and then data; ALE latches the address.
+- Flags: Sign, zero, auxiliary carry, parity and carry.
+> address lines 16  ->  2^16 = 65536 locations = 64 KB
+> ALE high: AD0-AD7 hold the address
+> ALE low:  AD0-AD7 carry data
+t How many address lines are needed for 16 KB?
+e 14.
+m Thinking the data and low address lines are separate pins.
+a Why is the address and data bus multiplexed?
+@L instructions | Instructions and addressing modes | Addressing modes
+v RyMT7GznQUo | Addressing modes of the 8085 | Neso Academy | English | 11
+- Immediate: The data is in the instruction: MVI A, 25H.
+- Register: MOV A, B.
+- Direct: The address is in the instruction: LDA 2050H.
+- Register indirect: A register pair holds the address: MOV A, M uses HL.
+- Implied: The operand is understood: CMA.
+> MVI A, 25H    ; A = 25
+> MVI B, 37H    ; B = 37
+> ADD B         ; A = 5C
+> STA 2050H     ; store at 2050
+t What is in A after MVI A, F0H then ADI 20H, and is carry set?
+e A = 10H, carry set.
+m Reading hexadecimal sums as decimal.
+a Give one instruction for each addressing mode.
+@L interrupts8085 | Stack, subroutines and interrupts | Interrupts
+- Stack: Grows downwards; PUSH and POP move register pairs.
+- CALL and RET: CALL saves the return address on the stack.
+- Priority: TRAP, RST 7.5, RST 6.5, RST 5.5, INTR.
+- Masking: TRAP cannot be masked.
+- Vectors: RST n.5 jumps to n.5 x 8; TRAP to 0024H.
+> RST 5.5 -> 5.5 x 8 = 44 = 002CH
+> RST 6.5 -> 0034H
+> RST 7.5 -> 003CH
+t Which interrupt is served if RST 6.5 and RST 5.5 arrive together?
+e RST 6.5.
+m Popping registers in the same order they were pushed.
+a What happens when an interrupt is accepted?
+@L arch8086 | 8086 architecture | 8086 architecture
+v W1DMmuunJZU | Architecture of the 8086 | Gate Smashers | Hindi | 18
+- Size: 16-bit data, 20-bit address, so 1 MB.
+- Two units: The bus interface unit fetches into a 6-byte queue while the execution unit works.
+- Segments: CS, DS, SS and ES.
+- Physical address: segment x 16 + offset.
+> CS = 2000H, IP = 0035H
+> physical = 20000H + 0035H = 20035H
+t Find the physical address for DS = 1234H and offset 0010H.
+e 12350H.
+m Adding segment and offset without shifting the segment.
+a What is pipelining in the 8086?
+@L interfacing | Memory, ports and peripheral chips | Interfacing
+- Memory mapped I/O: A device is addressed like memory, using memory instructions.
+- I/O mapped: Separate 256-port space, reached with IN and OUT on the 8085.
+- 8255: Three 8-bit programmable ports.
+- Decoding: High address lines select which chip responds.
+> 2 KB chip needs 11 address lines (A0 to A10)
+> the remaining A11 to A15 form the chip select
+t How many 2 KB chips make 8 KB?
+e 4.
+m Letting two chips respond to the same address.
+a Compare memory mapped and I/O mapped I/O.
+@L micro-vs | Microprocessor, microcontroller and 8051 | Microcontrollers
+- Microprocessor: A CPU only; memory and peripherals are outside.
+- Microcontroller: CPU, memory and peripherals on one chip.
+- 8051: 8-bit, 4 KB ROM, 128 bytes RAM, two timers, four ports, one serial port.
+- Harvard and von Neumann: Separate or shared paths for program and data.
+> Washing machine: microcontroller (cheap, self contained)
+> Laptop: microprocessor (performance, lots of external memory)
+t Name three peripherals inside your STM32F446.
+e For example timers, ADC and USART.
+m Treating the two words as the same thing.
+a When would you choose a microcontroller over a microprocessor?

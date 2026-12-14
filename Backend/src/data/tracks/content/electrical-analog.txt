@@ -1,0 +1,42 @@
+@Q Diodes
+What is the average output of a full wave rectifier with peak Vm?
++ 2 Vm / pi
+- Vm / pi
+- Vm / 2
+- Vm
+= Twice the half wave value.
+@Q Transistor biasing
+In which region must a BJT operate to amplify?
++ Active
+- Cut-off
+- Saturation
+- Breakdown
+= Collector current then follows base current.
+@Q Op-amp
+An inverting amplifier has Rin 2k and Rf 20k. What is its gain?
++ -10
+- +11
+- -0.1
+- +10
+= -Rf / Rin.
+@Q Op-amp circuits
+What gives a Schmitt trigger its hysteresis?
++ Positive feedback
+- Negative feedback
+- A diode at the input
+- A large capacitor
+= The threshold moves when the output switches.
+@Q MOSFET
+How is a MOSFET controlled?
++ By gate voltage
+- By gate current
+- By drain temperature
+- By source current only
+= The gate is insulated.
+@Q Amplifiers
+An op-amp with a 2 MHz gain bandwidth product runs at gain 20. What is its bandwidth?
++ 100 kHz
+- 40 MHz
+- 2 MHz
+- 20 kHz
+= 2 MHz / 20.

@@ -1,0 +1,42 @@
+@Q Transformer
+When is a transformer's efficiency maximum?
++ When copper loss equals core loss
+- At no load
+- When core loss is zero
+- Always at full load
+= Differentiating the efficiency gives this condition.
+@Q DC machine
+How is a DC motor run above its rated speed?
++ By weakening the field
+- By adding armature resistance
+- By raising the field current
+- By lowering armature voltage
+= Speed is inversely proportional to flux.
+@Q Induction motor
+A 4 pole, 50 Hz motor runs at 1455 rpm. What is its slip?
++ 3 %
+- 4.5 %
+- 1.5 %
+- 45 %
+= (1500 - 1455) / 1500.
+@Q Synchronous machine
+An over-excited synchronous motor behaves like what?
++ A capacitor: it supplies reactive power
+- An inductor
+- A resistor
+- An open circuit
+= It is used for power factor correction.
+@Q Special motors
+Why is a single-phase induction motor not self starting?
++ Its field pulsates instead of rotating
+- It has no rotor
+- It uses DC
+- Its slip is zero at rest
+= An auxiliary winding creates a phase shift for starting.
+@Q Efficiency
+A motor gives 4 kW and loses 1 kW. What is its efficiency?
++ 80 %
+- 75 %
+- 25 %
+- 125 %
+= 4 / 5.

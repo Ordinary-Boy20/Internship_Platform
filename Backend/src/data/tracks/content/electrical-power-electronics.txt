@@ -1,0 +1,42 @@
+@Q Power devices
+How is a conducting SCR turned off?
++ By reducing its current below the holding current
+- By removing the gate pulse
+- By raising the gate voltage
+- By increasing the load
+= The gate loses control after turn on.
+@Q Rectifiers
+At what firing angle does a full converter give zero average output with continuous current?
++ 90 degrees
+- 0 degrees
+- 180 degrees
+- 45 degrees
+= cos 90 = 0.
+@Q DC-DC converters
+A boost converter has 10 V input and D = 0.5. What is the ideal output?
++ 20 V
+- 5 V
+- 15 V
+- 40 V
+= Vin / (1 - D).
+@Q Inverters
+Why is dead time used in an inverter leg?
++ To stop both switches conducting together
+- To raise the output voltage
+- To reduce the DC input
+- To change the frequency
+= It prevents shoot-through.
+@Q AC converters
+What does a cycloconverter do?
++ Converts AC directly to AC of a lower frequency
+- Converts DC to AC
+- Converts AC to DC
+- Steps DC up
+= No DC link is used.
+@Q Drives
+In V/f control, what is kept roughly constant?
++ Air gap flux
+- Speed
+- Slip frequency of zero
+- Current at all loads
+= Flux is proportional to V/f.

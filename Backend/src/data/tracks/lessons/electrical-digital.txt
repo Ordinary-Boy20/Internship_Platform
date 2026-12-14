@@ -1,0 +1,67 @@
+@L numbers | Number systems | Number systems
+- Bases: Binary, octal, decimal, hexadecimal; four bits make one hex digit.
+- Two's complement: Invert and add 1. n bits hold -2^(n-1) to 2^(n-1) - 1.
+- Overflow: Two numbers of one sign giving the other sign.
+- Gray code: One bit changes between neighbours.
+> 45 = 101101 = 2D hex
+> -5 in 8 bits: 00000101 -> 11111010 + 1 = 11111011
+t Write 200 in hex.
+e C8.
+m Forgetting the sign range of two's complement.
+a Why is two's complement used?
+@L gates | Gates and Boolean algebra | Logic gates
+v xDARFvArIpc | Logic gates (part 1) | Neso Academy | English | 16
+v WW-NPtIzHwk | Introduction to Boolean algebra | Neso Academy | English | 18
+- Universal gates: NAND and NOR can build any logic.
+- De Morgan: (AB)' = A' + B' and (A+B)' = A' B'.
+- Absorption: A + AB = A.
+- XOR: True when inputs differ.
+> A B + A B' = A (B + B') = A
+t Simplify A + A' B.
+e A + B.
+m Applying De Morgan without changing the operator.
+a Why are NAND and NOR called universal?
+@L kmap | Karnaugh maps | Karnaugh map
+v FPrcIhqNPVo | Karnaugh map (part 1) | Neso Academy | English | 26
+- Layout: Cells in Gray code order, so neighbours differ in one variable.
+- Grouping: Groups of 1, 2, 4, 8; as large as possible; edges wrap.
+- Don't cares: Use them only when they enlarge a group.
+- Result: Each group gives one term.
+> F(A,B,C) = sum of minterms 1, 3, 5, 7
+> all have C = 1, so F = C
+t Simplify sum of minterms 0, 1, 2, 3 for three variables.
+e A'.
+m Making a group of three.
+a What is a hazard in combinational logic?
+@L combinational | Combinational circuits | Combinational circuits
+- Adder: Half adder sum A xor B, carry AB.
+- Multiplexer: 2^n inputs, n select lines.
+- Decoder: n inputs, 2^n outputs.
+- Delay: Ripple carry is slow; look-ahead computes carries in parallel.
+> 8 to 1 multiplexer needs 3 select lines
+t How many select lines for 32 to 1?
+e 5.
+m Confusing a multiplexer with a decoder.
+a Design a full adder from two half adders.
+@L flipflops | Flip-flops, counters and registers | Sequential circuits
+v HZg7fNu-l24 | Introduction to the SR flip-flop | Neso Academy | English | 8
+v j6krFp511HA | Introduction to the JK flip-flop | Neso Academy | English | 8
+- Latch and flip-flop: Level triggered and edge triggered.
+- JK: With J = K = 1 it toggles.
+- Counters: n flip-flops count up to 2^n states.
+- Timing: Data must be stable for setup time before and hold time after the clock edge.
+> mod-10 counter needs 4 flip-flops (2^3 = 8 is too few)
+t How many flip-flops for a mod-100 counter?
+e 7.
+m Ignoring setup and hold, which causes metastability.
+a Difference between synchronous and asynchronous counters?
+@L converters-logic | Memory and data converters | Memory
+- RAM and ROM: Volatile and non-volatile.
+- SRAM and DRAM: Fast and costly against dense and refreshed.
+- DAC: Binary weighted or R-2R.
+- ADC types: Flash fastest; SAR common in microcontrollers; sigma-delta most precise.
+> 4-bit DAC, 5 V reference: step = 5 / 16 = 0.3125 V
+t How many comparators does a 4-bit flash ADC need?
+e 15.
+m Calling EEPROM volatile.
+a Which ADC does your STM32 use, and how does it work?

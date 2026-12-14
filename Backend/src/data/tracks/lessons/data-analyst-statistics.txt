@@ -1,0 +1,58 @@
+@L centre | Averages, spread and outliers | Averages; Spread; Outliers
+v LZzq1zSL1bs | Complete statistics for data science | Krish Naik | Language not checked | 328
+- Mean, median, mode: The median resists extreme values.
+- Variance and SD: Average squared distance from the mean, and its square root.
+- IQR: Q3 - Q1; points beyond 1.5 IQR from the quartiles are flagged.
+- Outlier: Investigate before removing.
+> data 2, 4, 4, 5, 100
+> mean 23, median 4, mode 4
+t Which average would you report for salaries, and why?
+e The median, because a few very large salaries pull the mean up.
+m Deleting outliers only because they are inconvenient.
+a When is the median better than the mean?
+@L probability | Probability and the normal distribution | Probability; Normal distribution
+- Rules: P(A or B) = P(A) + P(B) - P(A and B).
+- Conditional: P(A given B) = P(A and B) / P(B).
+- Normal: About 68 % within 1 SD, 95 % within 2, 99.7 % within 3.
+- z score: (value - mean) / SD.
+> mean 50, SD 10, value 70
+> z = 2: about 2.3 % of values are higher
+t Find the z score of 35 with the same mean and SD.
+e -1.5.
+m Assuming every dataset is normal.
+a What is a z score used for?
+@L sampling | Sampling and missing data | Sampling; Missing data
+- Population and sample: The whole group and the part you measure.
+- Random and stratified: Stratified keeps the share of each group.
+- Bias: A sample that does not represent the population.
+- Missing data: Drop, fill with median or mode, or model; say which.
+> 70 % of users are on mobile, 30 % on desktop
+> stratified sample of 200 -> 140 mobile, 60 desktop
+t Split a sample of 500 the same way.
+e 350 and 150.
+m Filling missing values without asking why they are missing.
+a How do you handle missing values?
+@L testing-h | Hypothesis tests, p-values and errors | Hypothesis test; p-value; Errors
+v pZ1d32ar_iY | What is hypothesis testing | Krish Naik Hindi | Hindi | 14
+v 7234-lDesHI | Hypothesis testing using the z test | Krish Naik Hindi | Hindi | 26
+- Null hypothesis: No effect or no difference.
+- p-value: The chance of data this extreme if the null is true.
+- Decision: Reject when p is below the chosen level, often 0.05.
+- Type I and II: A false alarm, and a missed effect.
+> new page conversion 5.6 % against old 5.0 %, p = 0.20
+> not enough evidence to call the new page better
+t Say what p = 0.01 would mean here.
+e A difference this large would be unlikely if the pages were equal.
+m Reading the p-value as the probability that the null is true.
+a Explain a p-value to a manager.
+@L correlation | Correlation and causation | Correlation
+- r: Ranges from -1 to 1; measures straight line association.
+- Zero r: There can still be a curved relationship.
+- Cause: Needs an experiment or strong reasoning; a third factor may drive both.
+- Plot first: Always look at the scatter plot.
+> ice cream sales and drowning rise together
+> the hidden factor is hot weather
+t Give another example with a hidden factor.
+e For example shoe size and reading ability in children: age.
+m Claiming a cause from a correlation.
+a Does correlation imply causation?

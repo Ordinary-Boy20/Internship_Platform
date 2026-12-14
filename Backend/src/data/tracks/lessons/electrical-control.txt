@@ -1,0 +1,72 @@
+@L transfer | Transfer functions and block diagrams | Transfer function
+v AvaZ_E-nFTk | Introduction to transfer function | Neso Academy | English | 6
+v WOeMqgyJK-A | Transfer function of a closed loop system | Neso Academy | English | 10
+- Definition: Output over input in the s domain, with zero initial conditions.
+- Series and parallel: Blocks in series multiply; in parallel they add.
+- Negative feedback: T = G / (1 + G H).
+- Why feedback: Less sensitive to parameter changes and disturbances.
+> G = 10, H = 0.4
+> T = 10 / (1 + 4) = 2
+t Find T for G = 100 and H = 1.
+e 0.99.
+m Using 1 - GH for negative feedback.
+a Compare open loop and closed loop control.
+@L time-response | Time response of second order systems | Time response
+- Standard form: wn^2 / (s^2 + 2 z wn s + wn^2).
+- Damping: z < 1 oscillates, z = 1 is critically damped, z > 1 is sluggish.
+- Overshoot: 100 e^(-pi z / sqrt(1 - z^2)) percent.
+- Settling time (2 %): 4 / (z wn).
+> z = 0.5, wn = 4 rad/s
+> overshoot = 16.3 %
+> settling time = 4 / 2 = 2 s
+t Find wn and z for 25 / (s^2 + 6s + 25).
+e wn = 5, z = 0.6.
+m Using these formulas for a system that is not second order.
+a How do damping ratio and overshoot relate?
+@L errors | Steady state error | Steady state error
+- Type: Number of poles of the open loop at the origin.
+- Step input: error = 1 / (1 + Kp).
+- Ramp input: error = 1 / Kv for type 1.
+- Integrator: Removes step error but reduces stability margin.
+> G = 9 / (s + 1), unity feedback, unit step
+> Kp = 9, error = 1 / 10 = 0.1
+t Find the ramp error of G = 20 / (s (s + 4)).
+e 0.2 (Kv = 5).
+m Computing error for an unstable loop.
+a Why does integral action remove steady state error?
+@L routh | Routh-Hurwitz stability | Routh Hurwitz
+v cyannwIgg1E | Routh-Hurwitz criteria | Neso Academy | English | 30
+- Need: All coefficients of the characteristic equation present and of one sign.
+- Table: Sign changes in the first column count right half plane roots.
+- Third order: s^3 + a s^2 + b s + c is stable when a b > c and all positive.
+- Gain limit: Solve the condition for K.
+> s^3 + 6 s^2 + 11 s + K = 0
+> stable when 6 x 11 > K > 0, so 0 < K < 66
+t Is s^3 + 2 s^2 + 3 s + 10 = 0 stable?
+e No: 2 x 3 = 6 is less than 10.
+m Declaring stability only because coefficients are positive.
+a What does a row of zeros in the Routh table indicate?
+@L rootlocus-bode | Root locus and Bode plots | Frequency response
+v CRvVDoQJjYI | The root locus method: introduction | Brian Douglas | English | 13
+v _eh1conN6YM | Bode plots: introduction | Brian Douglas | English | 13
+- Root locus: Path of closed loop poles as gain goes from 0 to infinity; from poles to zeros.
+- Bode: Gain in dB and phase against log frequency.
+- A pole: Adds -20 dB per decade above its corner and up to -90 degrees.
+- Margins: Gain and phase margins should both be positive.
+> G = 1 / (1 + s/10)
+> corner 10 rad/s: gain -3 dB, phase -45 degrees there
+t What is the slope well above the corners for two poles?
+e -40 dB per decade.
+m Reading gain margin at the gain crossover instead of the phase crossover.
+a What do phase margin and gain margin tell you?
+@L pid | PID and compensators | Controllers
+- P: Faster response, leaves an error.
+- I: Removes error, adds lag.
+- D: Adds damping, amplifies noise.
+- Lead and lag: Lead improves transient response; lag improves steady state accuracy.
+> u(t) = Kp e + Ki integral(e) + Kd de/dt
+> overshoot too high -> raise Kd or lower Kp
+t Which term would you add to remove a constant offset?
+e Integral.
+m Using derivative action on a noisy signal without filtering.
+a Explain each term of a PID controller with an example.

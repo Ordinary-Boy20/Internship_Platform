@@ -1,0 +1,42 @@
+@Q Per unit
+What is the base impedance for 100 MVA and 132 kV?
++ 174.24 ohm
+- 1.32 ohm
+- 17.4 ohm
+- 1742 ohm
+= 132^2 / 100.
+@Q Transmission lines
+When does the Ferranti effect appear?
++ On long lines at no load or light load
+- On short lines at full load
+- Only in DC lines
+- Only during faults
+= Charging current through the line inductance raises the voltage.
+@Q Load flow
+Which quantities are specified at a PV bus?
++ Active power and voltage magnitude
+- Active and reactive power
+- Voltage and angle
+- Reactive power and angle
+= Generator buses hold voltage.
+@Q Faults
+Which fault occurs most often on overhead lines?
++ Single line to ground
+- Three phase
+- Line to line
+- Double line to ground
+= Insulator flashover to earth is the usual cause.
+@Q Stability
+The equal area criterion is used to judge what?
++ Transient stability
+- Voltage drop
+- Corona loss
+- Load factor
+= It compares accelerating and decelerating energy.
+@Q Voltage and frequency
+A shunt capacitor bank on a bus does what?
++ Raises the voltage by supplying reactive power
+- Lowers the voltage
+- Raises the frequency
+- Reduces active load
+= It supports lagging loads locally.

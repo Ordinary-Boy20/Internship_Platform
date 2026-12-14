@@ -59,4 +59,48 @@ function parseItems(source, { track, module, shuffle = false }) {
     return items;
 }
 
-module.exports = { parseItems, hash };
+
+
+// Lessons can be plain text too, so they are easy to read and correct:
+//
+//   @L id | Title | Topic; Topic      a new lesson; the topics are question topics
+//   v videoId | title | channel | language | minutes
+//   - Term: explanation               a key point
+//   > a line of the worked example    (">" alone is a blank line)
+//   t a task      e what to expect from the tasks
+//   m a common mistake                a the interview question
+//   h Heading for the example         "Worked example" if left out
+function parseLessons(source) {
+    return source.replace(/\r\n/g, "\n").split(/^@L /m).slice(1).map((block) => {
+        const [head, ...lines] = block.split("\n");
+        const [id, title, topics] = head.split("|").map((part) => part.trim());
+        const lesson = { id, title, topics: (topics || "").split(";").map((t) => t.trim()).filter(Boolean), videos: [], points: [], tasks: [], mistakes: [], expect: "", ask: "" };
+        const worked = [];
+        let heading = "Worked example";
+
+        for (const line of lines) {
+            const mark = line.slice(0, 1);
+            const text = line.slice(2);
+            if (mark === ">") worked.push(text);
+            else if (mark === "v") {
+                const [videoId, name, channel, language, minutes] = text.split("|").map((part) => part.trim());
+                lesson.videos.push({ id: videoId, title: name, channel, language, minutes: Number(minutes) });
+            } else if (mark === "-") {
+                const at = text.indexOf(": ");
+                lesson.points.push([text.slice(0, at), text.slice(at + 2)]);
+            } else if (mark === "t") lesson.tasks.push(text);
+            else if (mark === "e") lesson.expect = text;
+            else if (mark === "m") lesson.mistakes.push(text);
+            else if (mark === "a") lesson.ask = text;
+            else if (mark === "h") heading = text;
+            else if (line.trim()) throw new Error(`Lesson ${id}: cannot read "${line}"`);
+        }
+
+        if (!id || !title || !lesson.topics.length || !lesson.points.length || !lesson.ask) throw new Error(`Lesson ${id || title} is incomplete`);
+        lesson.example = { title: heading, code: worked.join("\n") };
+        if (!lesson.tasks.length) delete lesson.tasks;
+        return lesson;
+    });
+}
+
+module.exports = { parseItems, hash, parseLessons };

@@ -1,0 +1,42 @@
+@Q Errors
+A 200 V voltmeter with 1 % full scale accuracy reads 50 V. What is the possible error in the reading?
++ 4 %
+- 1 %
+- 0.5 %
+- 2 %
+= 2 V out of 50 V.
+@Q Instruments
+Which instrument reads RMS on AC and also works on DC?
++ Moving iron
+- PMMC
+- Galvanometer of PMMC type
+- Megger
+= Its torque depends on current squared.
+@Q Bridges
+Which bridge is used to measure capacitance and dielectric loss?
++ Schering
+- Maxwell
+- Kelvin
+- Wheatstone
+= Common for insulation testing.
+@Q Power measurement
+In the two wattmeter method both read equally. What is the power factor?
++ Unity
+- 0.5
+- Zero
+- 0.866
+= W1 - W2 = 0, so phi = 0.
+@Q Transducers
+Which is a passive transducer?
++ Strain gauge
+- Thermocouple
+- Piezoelectric crystal
+- Photovoltaic cell
+= It needs an external supply; the others generate a voltage.
+@Q Digital instruments
+What is the largest count of a 3 1/2 digit display?
++ 1999
+- 999
+- 3500
+- 9999
+= The half digit shows only 0 or 1.

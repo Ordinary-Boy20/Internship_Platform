@@ -1,0 +1,53 @@
+@L references | References and conditional totals | References; Conditional totals
+h Formulas
+- Relative: A1 changes when copied.
+- Absolute: $A$1 does not change.
+- SUMIFS: Adds with conditions.
+- COUNTIFS and AVERAGEIFS: The same idea for counts and averages.
+> =B2*$F$1
+> =SUMIFS(C:C, A:A, "North", B:B, ">=1000")
+t Copy the first formula down three rows and write what each row contains.
+e =B3*$F$1, =B4*$F$1, =B5*$F$1.
+m Forgetting $ on the cell that holds a rate.
+a Difference between relative and absolute references?
+@L lookups | Lookups and cleaning | Lookups; Cleaning
+v LOYR98Ys8aI | How to use VLOOKUP | Satish Dhawale | Hindi | 42
+h Formulas
+- VLOOKUP: Looks right only; use FALSE for an exact match.
+- XLOOKUP or INDEX MATCH: Look in either direction.
+- Cleaning: TRIM, Remove Duplicates, Text to Columns, data validation.
+- Power Query: Records cleaning steps so they repeat.
+> =VLOOKUP(E2, A:C, 3, FALSE)
+> =XLOOKUP(E2, A:A, C:C, "not found")
+> =TRIM(PROPER(A2))
+t Clean a list of names with stray spaces and mixed capitals.
+e Every name in one consistent form.
+m Leaving out FALSE and getting a near match.
+a Why is INDEX MATCH or XLOOKUP preferred over VLOOKUP?
+@L pivot | Pivot tables and charts | Pivot tables; Charts
+v XcZT9BIYErI | Excel pivot and VLOOKUP | Gyaandigitalbox | Hindi | 15
+h Choosing a chart
+- Pivot table: Summarises by dragging fields to rows, columns and values.
+- Bar: Compare categories.
+- Line: Change over time.
+- Scatter and histogram: Relationship, and distribution.
+> sales by region    -> bar chart
+> sales by month     -> line chart
+> price vs quantity  -> scatter
+t Build a pivot of sales by region and month from any dataset.
+e A grid with regions in rows and months in columns.
+m Using a pie chart with many slices.
+a How do you choose a chart?
+@L model | Data model, DAX and dashboards | Data model; DAX; Dashboard
+v T0geCaVBXXE | Power BI DAX tutorial | Rishabh Mishra | Hindi | 27
+h DAX
+- Star schema: A fact table in the middle, dimension tables around it.
+- Measure: Calculated when the report runs, following the filters.
+- Calculated column: Stored row by row.
+- Dashboard: Answer a few questions; most important top left.
+> Total Sales = SUM(Sales[Amount])
+> North Sales = CALCULATE([Total Sales], Region[Name] = "North")
+t Build a one page report answering three questions about a sales dataset.
+e Cards for totals, one trend and one comparison.
+m Using a calculated column where a measure is needed.
+a Difference between a measure and a calculated column?

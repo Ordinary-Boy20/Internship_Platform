@@ -1,0 +1,42 @@
+@Q Signals
+What is the average power of 4 sin(t)?
++ 8
+- 4
+- 16
+- 2
+= For a sinusoid the average power is A^2 / 2.
+@Q Systems
+Which system is linear and time invariant?
++ y(n) = x(n) + x(n-2)
+- y(n) = x(n)^2
+- y(n) = n x(n)
+- y(n) = x(n) + 1
+= The others fail superposition or depend on n.
+@Q Convolution
+Sequences of length 4 and 6 are convolved. How long is the result?
++ 9
+- 10
+- 24
+- 6
+= 4 + 6 - 1.
+@Q Fourier analysis
+Convolution in the time domain corresponds to what in the frequency domain?
++ Multiplication
+- Addition
+- Convolution
+- Differentiation
+= This is why filtering is analysed with spectra.
+@Q Laplace transform
+A causal system has poles at -2 and +1. What is it?
++ Unstable
+- Stable
+- Marginally stable
+- Not causal
+= One pole is in the right half plane.
+@Q Z-transform
+For a causal discrete system to be stable, where must the poles lie?
++ Inside the unit circle
+- In the left half plane
+- On the real axis
+- Outside the unit circle
+= Then every term of the impulse response decays.

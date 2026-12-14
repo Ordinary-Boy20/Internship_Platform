@@ -1,0 +1,42 @@
+@Q 8085 architecture
+How much memory can the 8085 address?
++ 64 KB
+- 1 MB
+- 256 bytes
+- 16 KB
+= It has 16 address lines.
+@Q Addressing modes
+What is the addressing mode of MVI A, 05H?
++ Immediate
+- Direct
+- Register
+- Implied
+= The data is part of the instruction.
+@Q Interrupts
+Which 8085 interrupt cannot be masked?
++ TRAP
+- INTR
+- RST 7.5
+- RST 5.5
+= TRAP is non-maskable and has the highest priority.
+@Q 8086 architecture
+How is an 8086 physical address formed?
++ Segment multiplied by 16 plus offset
+- Segment plus offset
+- Offset multiplied by 16 plus segment
+- Segment multiplied by offset
+= This gives 20 bits from two 16-bit values.
+@Q Interfacing
+Which chip provides three programmable parallel ports?
++ 8255
+- 8253
+- 8259
+- 8251
+= 8253 is a timer, 8259 an interrupt controller, 8251 a serial interface.
+@Q Microcontrollers
+What distinguishes a microcontroller from a microprocessor?
++ Memory and peripherals are on the same chip
+- It has no ALU
+- It cannot be programmed
+- It is always 32-bit
+= That makes it suited to embedded products.

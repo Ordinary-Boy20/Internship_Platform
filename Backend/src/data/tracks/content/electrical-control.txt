@@ -1,0 +1,42 @@
+@Q Transfer function
+With forward gain 5 and unity negative feedback, what is the closed loop gain?
++ 5/6
+- 5
+- 5/4
+- 1/5
+= G / (1 + G).
+@Q Time response
+What damping gives the fastest response without overshoot?
++ z = 1
+- z = 0
+- z = 0.2
+- z = 5
+= Critical damping.
+@Q Steady state error
+A type 1 system has what steady state error for a step input?
++ Zero
+- Infinite
+- 1 / Kv
+- 1
+= The integrator drives it to zero, if stable.
+@Q Routh Hurwitz
+Sign changes in the first column of the Routh table count what?
++ Roots in the right half plane
+- Roots in the left half plane
+- Zeros of the system
+- Poles at infinity
+= Each change marks one unstable root.
+@Q Frequency response
+What slope does one simple pole add to a Bode magnitude plot?
++ -20 dB per decade
+- +20 dB per decade
+- -40 dB per decade
+- -6 dB per decade
+= Equivalent to about -6 dB per octave.
+@Q Controllers
+Which action mainly removes steady state error?
++ Integral
+- Derivative
+- Proportional
+- None
+= It keeps acting while any error remains.

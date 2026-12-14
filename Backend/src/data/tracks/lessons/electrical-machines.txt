@@ -1,0 +1,68 @@
+@L transformer | Transformer | Transformer
+- EMF equation: E = 4.44 f N flux_max.
+- Ratio: V1/V2 = N1/N2 = I2/I1 for an ideal transformer.
+- Losses: Core loss is nearly constant; copper loss goes as load squared.
+- Tests: Open circuit gives core loss; short circuit gives copper loss.
+- Maximum efficiency: When copper loss equals core loss.
+> Core loss 100 W, full load copper loss 400 W
+> maximum efficiency at load fraction sqrt(100/400) = 0.5
+t Find the copper loss of this transformer at 75 % load.
+e 225 W.
+m Scaling core loss with load.
+a Why is a transformer rated in kVA and not kW?
+@L dc-machine | DC machines | DC machine
+- EMF: E = k x flux x speed.
+- Torque: T = k x flux x Ia.
+- Motor equation: V = E + Ia Ra.
+- Speed control: Armature voltage below rated speed, field weakening above.
+- Series motor: High starting torque; never run it without load.
+> V = 220 V, Ra = 0.5 ohm, Ia = 20 A
+> E = 220 - 20 x 0.5 = 210 V
+t Find the current at start with no starter.
+e 440 A.
+m Opening the field circuit of a running shunt motor.
+a Why does a DC motor need a starter?
+@L induction-motor | Three-phase induction motor | Induction motor
+- Rotating field: Synchronous speed Ns = 120 f / P.
+- Slip: s = (Ns - N) / Ns.
+- Rotor frequency: s f.
+- Torque: Maximum torque does not depend on rotor resistance; the slip where it occurs does.
+- Starting: Direct current is 5 to 7 times rated; star-delta or soft starters limit it.
+> 4 poles, 50 Hz: Ns = 1500 rpm
+> running at 1440 rpm: s = 0.04, rotor frequency 2 Hz
+t Find Ns for a 6 pole motor on 50 Hz.
+e 1000 rpm.
+m Expecting an induction motor to run at synchronous speed.
+a Why can an induction motor never reach synchronous speed?
+@L synchronous | Synchronous machines | Synchronous machine
+v hCiscklUvds | Alternator working explained | Electro Secret | Hindi | 4
+- Speed: Exactly synchronous.
+- Excitation: Over-excited delivers reactive power; under-excited absorbs it.
+- V curves: Armature current against field current; minimum at unity power factor.
+- Paralleling: Match voltage, frequency, phase sequence and phase angle.
+> 2 pole alternator, 50 Hz -> 3000 rpm
+t Name the four conditions for connecting an alternator to the grid.
+e Voltage, frequency, phase sequence and phase.
+m Expecting a synchronous motor to start by itself.
+a What is a synchronous condenser?
+@L single-phase | Single-phase and special motors | Special motors
+- No self start: One winding gives a pulsating field, not a rotating one.
+- Starting: Split phase, capacitor start, capacitor run, shaded pole.
+- BLDC: Permanent magnet rotor, electronically switched stator.
+- Stepper: Moves a fixed angle per pulse.
+> Stepper with 1.8 degree step: 360 / 1.8 = 200 steps per revolution
+t How many steps turn it 90 degrees?
+e 50.
+m Running a capacitor-start motor with its start winding left connected.
+a How does a ceiling fan start?
+@L efficiency | Efficiency and cooling | Efficiency
+- Efficiency: output / (output + losses).
+- Losses: Copper, core, mechanical and stray.
+- Temperature: Sets how much load a machine can carry.
+- Duty: Continuous, short time or intermittent ratings differ.
+> 10 kW output, 1.1 kW losses
+> efficiency = 10 / 11.1 = 90.1 %
+t Find the input power of a 5 kW motor that is 80 % efficient.
+e 6.25 kW.
+m Dividing losses by output to get efficiency.
+a Which losses depend on load and which do not?

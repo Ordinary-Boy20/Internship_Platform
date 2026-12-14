@@ -1,0 +1,42 @@
+@Q Number systems
+What is the 8-bit two's complement of 1?
++ 11111111 represents -1
+- 10000001 represents -1
+- 00000001 represents -1
+- 11111110 represents -1
+= Invert 00000001 and add 1.
+@Q Logic gates
+By De Morgan's law, (A + B)' equals what?
++ A' B'
+- A' + B'
+- A B
+- (AB)'
+= Break the bar and change the operator.
+@Q Karnaugh map
+Which group size is not allowed in a K-map?
++ 6
+- 2
+- 4
+- 8
+= Sizes are powers of two.
+@Q Combinational circuits
+How many outputs has a 3 to 8 decoder active at one time?
++ One
+- Three
+- Eight
+- None
+= It selects one line.
+@Q Sequential circuits
+What does a JK flip-flop do when J = K = 1?
++ Toggles
+- Resets
+- Sets
+- Holds
+= It inverts on each clock.
+@Q Memory
+Which memory needs refreshing?
++ DRAM
+- SRAM
+- Flash
+- ROM
+= Its charge leaks away.

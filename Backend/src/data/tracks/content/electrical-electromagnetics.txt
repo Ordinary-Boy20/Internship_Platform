@@ -1,0 +1,42 @@
+@Q Electrostatics
+What is the electric field inside a charged conductor in equilibrium?
++ Zero
+- Maximum at the centre
+- Equal to the surface field
+- Infinite
+= Free charges move until the internal field cancels.
+@Q Capacitance
+A capacitor's plate distance is doubled. What happens to its capacitance?
++ It halves
+- It doubles
+- It stays the same
+- It becomes four times
+= C = e A / d.
+@Q Magnetic fields
+How does the field of a long straight wire vary with distance r?
++ As 1/r
+- As 1/r^2
+- It is constant
+- As r
+= H = I / (2 pi r).
+@Q Electromagnetic induction
+What does Lenz's law express?
++ Conservation of energy: the induced current opposes the change
+- Conservation of charge
+- Ohm's law for coils
+- That flux is always zero
+= If it aided the change, energy would appear from nothing.
+@Q Maxwell equations
+Which term did Maxwell add to Ampere's law?
++ Displacement current
+- Conduction current
+- Magnetic charge
+- Eddy current
+= It is the time rate of change of D.
+@Q Waves and lines
+What is the VSWR of a perfectly matched line?
++ 1
+- 0
+- Infinite
+- 2
+= No reflection means no standing wave.

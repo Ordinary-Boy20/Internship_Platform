@@ -1,0 +1,75 @@
+@L electrostatics | Coulomb, Gauss and potential | Electrostatics
+v l3VOsNq3kEE | Coulomb's law | Engineering Funda | English | 13
+v qerz-Z-OQiI | Gauss's law for electric fields | Engineering Funda | English | 12
+- Coulomb: F = q1 q2 / (4 pi e0 r^2). 1/(4 pi e0) is about 9 x 10^9.
+- Gauss: The flux of D out of a closed surface equals the charge inside.
+- Potential: E = -grad V. Field lines are perpendicular to equipotentials.
+- Conductors: Inside a conductor in equilibrium E is zero and the whole body is at one potential.
+> Two charges of 1 uC, 1 m apart
+> F = 9e9 x 1e-6 x 1e-6 / 1^2 = 9 mN, repulsive
+t Find the field 0.5 m from a 2 nC point charge.
+e About 72 V/m.
+m Forgetting that force and field are vectors.
+a State Gauss's law and give a case where it makes a calculation easy.
+@L capacitance | Capacitance and dielectrics | Capacitance
+- Parallel plates: C = e A / d.
+- Dielectric: Raises capacitance by the relative permittivity.
+- Energy: W = C V^2 / 2, stored in the field.
+- Breakdown: Every insulator has a maximum field it can stand.
+> A = 0.01 m^2, d = 1 mm, air
+> C = 8.854e-12 x 0.01 / 0.001 = 88.5 pF
+> at 100 V: W = 0.5 x 88.5e-12 x 10^4 = 0.44 uJ
+t The gap is filled with a material of relative permittivity 4. Find C.
+e About 354 pF.
+m Halving d and expecting C to halve.
+a Why does a dielectric increase capacitance?
+@L magnetostatics | Magnetic fields and forces | Magnetic fields
+- Ampere: The line integral of H around a closed path equals the current enclosed.
+- Long wire: H = I / (2 pi r).
+- Force: F = B I L sin(theta) on a conductor.
+- Flux density: B = u H. Flux through any closed surface is zero.
+> 10 A in a long wire, r = 5 cm
+> H = 10 / (2 pi x 0.05) = 31.8 A/m
+> B = 4 pi e-7 x 31.8 = 40 uT
+t Find the force on 0.5 m of wire carrying 4 A across a 0.2 T field.
+e 0.4 N.
+m Using the angle with the wrong reference: theta is between current and field.
+a Why is there no isolated magnetic pole?
+@L induction | Faraday, Lenz and inductance | Electromagnetic induction
+- Faraday: emf = -N d(flux)/dt.
+- Lenz: The induced current opposes the change that causes it.
+- Inductance: L = N flux / I, and energy stored is L I^2 / 2.
+- Motional emf: e = B l v for a conductor moving across a field.
+> 200 turns, flux changes by 3 mWb in 0.1 s
+> emf = 200 x 0.003 / 0.1 = 6 V
+t A 0.5 m rod moves at 4 m/s across 0.8 T. Find the emf.
+e 1.6 V.
+m Ignoring the number of turns.
+a Explain how a transformer works using Faraday's law.
+@L maxwell | Maxwell's equations | Maxwell equations
+v dk2WEWsOEHo | Maxwell equations: integral and differential forms | Engineering Funda | English | 10
+- Gauss (electric): div D = charge density.
+- Gauss (magnetic): div B = 0.
+- Faraday: curl E = -dB/dt.
+- Ampere and Maxwell: curl H = J + dD/dt. The second term is the displacement current.
+- Why it matters: A changing E makes H and a changing B makes E, so waves travel.
+> Capacitor being charged at 1 A:
+> no charge crosses the gap, yet the changing field between
+> the plates gives a displacement current of 1 A
+t Say which equation shows that a changing magnetic field creates an electric field.
+e Faraday's law.
+m Leaving out displacement current for time varying fields.
+a What did Maxwell add to Ampere's law, and why was it needed?
+@L waves | Waves and transmission lines | Waves and lines
+v yezmCNGTVYU | Transmission lines: an introduction | TheSiGuy | English | 10
+- Speed: c = 1 / sqrt(u e), 3 x 10^8 m/s in free space. Wavelength = c / f.
+- Characteristic impedance: For a lossless line Z0 = sqrt(L/C).
+- Reflection: coefficient = (ZL - Z0) / (ZL + Z0).
+- VSWR: (1 + |g|) / (1 - |g|). A matched load gives 1.
+> Z0 = 50 ohm, load 100 ohm
+> g = 50 / 150 = 0.333
+> VSWR = 1.333 / 0.667 = 2
+t Find the reflection coefficient for a short circuit at the end of the line.
+e -1.
+m Treating a long line at high frequency as an ordinary wire.
+a When does a wire have to be treated as a transmission line?

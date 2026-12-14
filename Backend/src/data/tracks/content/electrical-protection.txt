@@ -1,0 +1,42 @@
+@Q Protection basics
+What does selectivity mean?
++ Only the faulty section is disconnected
+- The relay trips as slowly as possible
+- Every breaker trips together
+- Faults are ignored at night
+= The healthy system keeps running.
+@Q Circuit breakers
+Which device must be opened only when no current flows?
++ Isolator
+- Vacuum breaker
+- SF6 breaker
+- MCB
+= It has no arc quenching.
+@Q Relays
+Which relay measures the impedance up to the fault?
++ Distance relay
+- Earth fault relay
+- Buchholz relay
+- Thermal relay
+= It uses the ratio V/I.
+@Q Differential protection
+Which harmonic is used to restrain tripping on transformer inrush?
++ Second
+- Third
+- Fifth
+- Seventh
+= Inrush current is rich in the second harmonic.
+@Q CT and PT
+What must never be done to an energised CT secondary?
++ Open it
+- Short it
+- Earth it
+- Connect an ammeter
+= All the primary current then magnetises the core.
+@Q Earthing
+What is a lightning arrester for?
++ Diverting over-voltage surges to earth
+- Limiting load current
+- Correcting power factor
+- Measuring voltage
+= It conducts only during a surge.

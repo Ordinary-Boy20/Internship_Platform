@@ -1,0 +1,85 @@
+@L signals | Signals and their types | Signals
+v s8rsR_TStaA | Introduction to signals and systems | Neso Academy | English | 10
+v Gj9pDC_OBQU | Periodic and non-periodic signals | Neso Academy | English | 12
+- Continuous and discrete: A continuous signal is defined at every instant; a discrete one only at integer sample numbers.
+- Even and odd: Even means x(-t) = x(t); odd means x(-t) = -x(t). Any signal is the sum of an even and an odd part.
+- Periodic: It repeats after a period T. A sum of sinusoids is periodic only if the ratios of their periods are rational.
+- Energy and power: An energy signal has finite total energy; a power signal has finite average power. A periodic signal is a power signal.
+> x(t) = 3 cos(100 pi t)
+> angular frequency w = 100 pi rad/s, so f = 50 Hz and T = 20 ms
+> average power = A^2 / 2 = 9 / 2 = 4.5
+t Find the period of cos(4 pi t) + cos(6 pi t).
+e 1 s (periods 0.5 s and 0.333 s).
+m Assuming any sum of periodic signals is periodic.
+a What is the difference between an energy signal and a power signal?
+@L systems | System properties | Systems
+v Y8iFJVmSQIk | Linear time-invariant systems | Neso Academy | English | 7
+- Linear: The response to a sum of inputs is the sum of the responses, and scaling the input scales the output.
+- Time invariant: Delaying the input only delays the output.
+- Causal: The output depends on present and past inputs only.
+- Stable: Every bounded input gives a bounded output.
+> y(n) = x(n) - x(n-1)   linear, time invariant, causal, stable
+> y(n) = n x(n)          linear, but not time invariant and not stable
+> y(t) = x(t + 1)        not causal
+> y(t) = x(t)^2          not linear
+t Classify y(n) = x(n) + 2 on linearity and time invariance.
+e Not linear (zero input gives 2), time invariant.
+m Calling a system linear without checking that zero input gives zero output.
+a Why are LTI systems so important in engineering?
+@L convolution | Impulse response and convolution | Convolution
+v -oNqg6JH0eI | Impulse response and convolution | Neso Academy | English | 10
+v A6qR7UhLvng | Discrete time convolution | Neso Academy | English | 15
+- Impulse response: The output h when the input is a single impulse. It describes an LTI system completely.
+- Convolution: y(n) = sum over k of x(k) h(n - k).
+- Length: Sequences of length N and M give a result of length N + M - 1.
+- Stability and causality: Stable if the sum of |h| is finite; causal if h is zero for negative time.
+> x = {1, 2, 3},  h = {1, 1}
+> y = {1, 1+2, 2+3, 3} = {1, 3, 5, 3}
+> length = 3 + 2 - 1 = 4
+t Convolve {1, 1, 1} with {1, 1, 1}.
+e {1, 2, 3, 2, 1}.
+m Forgetting to flip one sequence before sliding it.
+a What does the impulse response tell you about a system?
+@L fourier | Fourier series and transform | Fourier analysis
+v 9R3-0-Xg_Ro | Introduction to Fourier series | Neso Academy | English | 23
+v rCw-FVegWJA | Introduction to the Fourier transform | Neso Academy | English | 8
+- Series: A periodic signal is a sum of sinusoids at multiples of its fundamental frequency.
+- Transform: A non-periodic signal has a continuous spectrum.
+- Key property: Convolution in time is multiplication in frequency.
+- Symmetry: An odd square wave with half-wave symmetry contains only odd sine harmonics.
+> Square wave of amplitude A:
+> x(t) = (4A / pi) [ sin wt + (1/3) sin 3wt + (1/5) sin 5wt + ... ]
+> With A = 1: fundamental 1.273, third harmonic 0.424
+t Find the amplitude of the fifth harmonic for A = 1.
+e 0.255.
+m Looking for even harmonics in a half-wave symmetric signal.
+a Why does an inverter output need filtering, in terms of harmonics?
+@L laplace | Laplace transform and poles | Laplace transform
+v LyOQVvPVIuE | Region of convergence and its properties | Neso Academy | English | 11
+- Definition: X(s) is the integral of x(t) e^(-st) from 0 for causal signals.
+- Common pairs: step 1/s; e^(-at) 1/(s+a); ramp 1/s^2.
+- Transfer function: H(s) = Y(s) / X(s) with zero initial conditions.
+- Stability: A causal system is stable when all poles lie in the left half plane.
+- Final value theorem: The final value is the limit of s X(s) as s goes to 0, only if the system settles.
+> H(s) = 10 / (s + 5), unit step input
+> Y(s) = 10 / (s (s + 5)) = 2/s - 2/(s + 5)
+> y(t) = 2 (1 - e^(-5t))
+> final value 2, time constant 0.2 s
+t Find the final value of the step response of 6 / (s^2 + 5s + 3).
+e 2.
+m Using the final value theorem on an unstable system.
+a What do the poles of a transfer function tell you?
+@L sampling-z | Sampling and the z-transform | Z-transform
+v mJgVOV9jRZU | Introduction to the z-transform | Neso Academy | English | 13
+v iQaFDpiNOlA | Sampling theorem | Neso Academy | English | 20
+- Sampling: Sample faster than twice the highest frequency, or the spectrum overlaps.
+- Z-transform: X(z) is the sum of x(n) z^(-n). It is the discrete partner of Laplace.
+- Delay: z^(-1) means one sample of delay.
+- Stability: A causal system is stable when its poles lie inside the unit circle.
+> y(n) = 0.5 y(n-1) + x(n)
+> H(z) = 1 / (1 - 0.5 z^-1),  pole at z = 0.5: stable
+> step response: 1, 1.5, 1.75, 1.875 ... settles at 2
+t Where is the pole of y(n) = 1.2 y(n-1) + x(n), and is it stable?
+e z = 1.2, unstable.
+m Applying the left half plane rule to z-domain poles.
+a How would you design a simple digital low-pass filter?
