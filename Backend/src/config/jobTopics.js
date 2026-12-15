@@ -11,12 +11,16 @@ const JOB_TOPIC_TERMS = {
     "Measurement": ["measurement", "instrumentation", "metering", "energy meter", "calibration", "sensor", "sensors", "ct", "pt"],
     "Renewables and grid": ["renewable", "renewables", "solar", "pv", "photovoltaic", "wind", "battery", "energy storage", "bess", "ev charging", "microgrid", "smart grid"],
     "Data structures": ["data structures", "arrays", "linked list", "trees", "hash", "graphs", "stack", "queue"],
-    "Algorithms": ["algorithms", "algorithm", "problem solving", "dsa", "dynamic programming", "complexity", "competitive programming", "sorting"],
-    "DBMS": ["dbms", "database", "databases", "sql", "mysql", "postgresql", "mongodb", "nosql", "normalization"],
-    "Operating systems": ["operating system", "operating systems", "linux", "kernel", "threads", "multithreading", "concurrency", "rtos"],
-    "Computer networks": ["networking", "networks", "tcp", "tcp/ip", "http", "protocols", "5g", "lte", "wireless", "modem", "ethernet"],
+    "Algorithms": ["algorithms", "algorithm", "problem solving", "problem-solving", "dsa", "dynamic programming", "complexity", "competitive programming", "sorting", "coding", "programming", "programming fundamentals"],
+    "DBMS": ["dbms", "rdbms", "database", "databases", "mongodb", "nosql", "normalization"],
+    "Operating systems": ["operating system", "operating systems", "linux", "unix", "kernel", "threads", "multithreading", "concurrency", "rtos", "yocto", "buildroot"],
+    "Computer networks": ["networking", "networks", "tcp", "tcp/ip", "http", "protocols", "5g", "lte", "wireless", "modem", "ethernet", "cloud", "aws", "azure", "dns", "api", "apis"],
     "Object-oriented programming": ["oop", "object oriented", "object-oriented", "java", "c++", "design patterns", "classes"],
-    "Embedded systems": ["embedded", "embedded c", "microcontroller", "microcontrollers", "firmware", "arm", "uart", "spi", "i2c", "arduino", "stm32", "device driver", "drivers"],
+    "Embedded systems": ["embedded", "embedded c", "microcontroller", "microcontrollers", "mcu", "mcus", "firmware", "arm", "cortex", "cortex-m", "uart", "spi", "i2c", "can bus", "arduino", "stm32", "freertos", "rtos", "bare metal", "bootloader", "device driver", "drivers"],
+    "SQL": ["sql", "mysql", "postgresql", "postgres", "t-sql", "queries", "query", "joins", "window functions", "oracle", "bigquery", "snowflake"],
+    "Statistics": ["statistics", "statistical", "hypothesis", "hypothesis testing", "a/b test", "a/b tests", "a/b testing", "regression", "probability", "confidence interval", "p-value", "forecasting"],
+    "Data analysis": ["data analysis", "data analyst", "data analytics", "analytics", "data cleaning", "data wrangling", "eda", "python", "pandas", "numpy", "insights", "data visualization", "data visualisation", "reporting", "kpi", "kpis", "machine learning"],
+    "Excel and BI": ["excel", "ms excel", "advanced excel", "power bi", "powerbi", "tableau", "looker", "dashboard", "dashboards", "pivot", "pivot tables", "vlookup", "xlookup", "business intelligence", "bi tools", "dax", "power query"],
 };
 
 const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

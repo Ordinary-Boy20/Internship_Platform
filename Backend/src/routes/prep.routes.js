@@ -4,7 +4,7 @@ const { experienceUpload } = require("../middleware/experienceUpload.middleware"
 const { uploadLimiter, renderLimiter, aiLimiter } = require("../middleware/rateLimit.middleware");
 const { authMiddleware, roleMiddleware } = require("../middleware/auth.middleware");
 const {
-    getCompany, listQuestions, submitAttempt, listAttempts, getProgress, getCatalog,
+    getCompany, getCompanyInsights, buildCompanyInsights, listQuestions, submitAttempt, listAttempts, getProgress, getCatalog,
     createMockSession, listMockSessions, getMockSession, finishMockSession, answerMockTurn,
     listStories, createStory, updateStory, deleteStory, jobMatch,
     startAptitudeTest, submitAptitudeTest, getAptitudeTest, listAptitudeTests,
@@ -17,6 +17,9 @@ const student = [authMiddleware, roleMiddleware("student")];
 
 router.get("/catalog", ...student, getCatalog);
 router.get("/companies/:slug", ...student, getCompany);
+// Company research from public posts (Reddit, web search), saved for 30 days
+router.get("/company-insights", ...student, getCompanyInsights);
+router.post("/company-insights", ...student, aiLimiter, buildCompanyInsights);
 router.get("/questions", ...student, listQuestions);
 router.post("/questions/:id/attempts", ...student, submitAttempt);
 router.get("/attempts", ...student, listAttempts);
