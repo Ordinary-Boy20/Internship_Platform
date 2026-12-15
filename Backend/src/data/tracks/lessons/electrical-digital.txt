@@ -1,4 +1,6 @@
 @L numbers | Number systems | Number systems
+v w7ZLvYAi6pY | Binary number system | Neso Academy | English | 8
+v AHQwhdz3tlg | Decimal to binary and binary to decimal conversion | Neso Academy | English | 16
 - Bases: Binary, octal, decimal, hexadecimal; four bits make one hex digit.
 - Two's complement: Invert and add 1. n bits hold -2^(n-1) to 2^(n-1) - 1.
 - Overflow: Two numbers of one sign giving the other sign.
@@ -34,6 +36,8 @@ e A'.
 m Making a group of three.
 a What is a hazard in combinational logic?
 @L combinational | Combinational circuits | Combinational circuits
+v FKvnmxte98A | Introduction to multiplexers | Neso Academy | English | 12
+v feBvhLFQEDk | Introduction to encoders and decoders | Neso Academy | English | 7
 - Adder: Half adder sum A xor B, carry AB.
 - Multiplexer: 2^n inputs, n select lines.
 - Decoder: n inputs, 2^n outputs.
@@ -56,6 +60,8 @@ e 7.
 m Ignoring setup and hold, which causes metastability.
 a Difference between synchronous and asynchronous counters?
 @L converters-logic | Memory and data converters | Memory
+v PujjqfUhtNo | Introduction to memory | Neso Academy | English | 8
+v h_kAcVuJEm0 | Introduction to primary memory | Neso Academy | English | 18
 - RAM and ROM: Volatile and non-volatile.
 - SRAM and DRAM: Fast and costly against dense and refreshed.
 - DAC: Binary weighted or R-2R.

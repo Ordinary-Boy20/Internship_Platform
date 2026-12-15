@@ -28,6 +28,8 @@ e A = 10H, carry set.
 m Reading hexadecimal sums as decimal.
 a Give one instruction for each addressing mode.
 @L interrupts8085 | Stack, subroutines and interrupts | Interrupts
+v UFbNHjTPRfI | 8085 interrupts | Bharat Acharya Education | Hindi | 7
+v CexDTGC6G2k | Stack in the 8085: PUSH and POP | Engineering Funda | English | 19
 - Stack: Grows downwards; PUSH and POP move register pairs.
 - CALL and RET: CALL saves the return address on the stack.
 - Priority: TRAP, RST 7.5, RST 6.5, RST 5.5, INTR.
@@ -53,6 +55,8 @@ e 12350H.
 m Adding segment and offset without shifting the segment.
 a What is pipelining in the 8086?
 @L interfacing | Memory, ports and peripheral chips | Interfacing
+v PP-zAUCohlg | Memory interfacing in 8085 | Aasaan padhaai | Language not checked | 42
+v sa8QCHIGZM8 | Memory interfacing with the 8085: solved problems | Engineering Funda | English | 17
 - Memory mapped I/O: A device is addressed like memory, using memory instructions.
 - I/O mapped: Separate 256-port space, reached with IN and OUT on the 8085.
 - 8255: Three 8-bit programmable ports.
@@ -64,6 +68,8 @@ e 4.
 m Letting two chips respond to the same address.
 a Compare memory mapped and I/O mapped I/O.
 @L micro-vs | Microprocessor, microcontroller and 8051 | Microcontrollers
+v -UANh2GlnrY | Microprocessor vs microcontroller | 5 Minutes Engineering | Hindi | 7
+v yEsfF0KCa5E | Introduction to the 8051 microcontroller | 5 Minutes Engineering | Hindi | 10
 - Microprocessor: A CPU only; memory and peripherals are outside.
 - Microcontroller: CPU, memory and peripherals on one chip.
 - 8051: 8-bit, 4 KB ROM, 128 bytes RAM, two timers, four ports, one serial port.

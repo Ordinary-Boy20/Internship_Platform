@@ -40,3 +40,83 @@ A 2 kW plant makes 3504 kWh in a year. What is its capacity factor?
 - 17.5 %
 - 10 %
 = 3504 / (2 x 8760).
+@Q Solar PV
+A solar panel's current is roughly proportional to which quantity?
++ Irradiance
+- Temperature
+- Wind speed
+- Load resistance
+= More light creates more charge carriers. Temperature mostly changes the voltage.
+@Q Solar PV
+What are the standard test conditions for a panel rating?
++ 1000 W per square metre and 25 degrees C cell temperature
+- 800 W per square metre and 45 degrees C
+- 1000 W per square metre and 45 degrees C
+- 500 W per square metre and 25 degrees C
+= A panel in the field is usually hotter and gets less light, so it gives less than its rating.
+@Q MPPT
+Why is a DC-DC converter used for maximum power point tracking?
++ It changes the load the panel sees, whatever the battery or grid voltage
+- It increases the sunlight
+- It cools the panel
+- It stores the energy
+= The converter's duty ratio sets the operating point of the panel.
+@Q MPPT
+In perturb and observe, the voltage is increased and the power falls. What does the algorithm do next?
++ Decreases the voltage
+- Increases the voltage again
+- Stops
+- Increases the current limit
+= The operating point is on the far side of the peak, so it moves back.
+@Q Wind energy
+The wind speed doubles. By what factor does the power in the wind change?
++ 8
+- 2
+- 4
+- 16
+= The power goes with the cube of the speed.
+@Q Wind energy
+What is the Betz limit?
++ About 59 % of the power in the wind
+- 100 % of the power in the wind
+- 85 % of the power in the wind
+- 40 % of the power in the wind
+= No turbine can extract more than 16/27 of the wind's kinetic power.
+@Q Grid integration
+What is a problem of a large share of solar and wind in a grid?
++ Variable output and less rotating inertia
+- Higher short-circuit current
+- Too much inertia
+- A constant output
+= They depend on weather, and inverters do not add the mechanical inertia of a generator.
+@Q Grid integration
+To what must a grid-connected inverter synchronise?
++ The voltage, frequency and phase of the grid
+- The temperature of the panels
+- The speed of the wind
+- The battery voltage
+= A phase locked loop tracks the grid so that the inverter injects current in step with it.
+@Q Energy storage
+A 12 V, 100 Ah battery supplies a 120 W load. How long does it last, ignoring losses?
++ 10 hours
+- 1 hour
+- 100 hours
+- 12 hours
+= The energy is 12 x 100 = 1200 Wh, and 1200 / 120 = 10 h.
+@Q Energy storage
+What does the depth of discharge of a battery mean?
++ The fraction of its capacity that has been used
+- The voltage of the battery
+- The number of cycles it has had
+- The temperature rise
+= A shallower cycle usually gives the battery a longer life.
+@Q Plant factors
+A 100 MW plant generates 438 000 MWh in a year. What is its capacity factor?
++ 50 %
+- 100 %
+- 25 %
+- 5 %
+= The most it could generate is 100 x 8760 = 876 000 MWh, and 438 000 / 876 000 = 0.5.
+@Q Plant factors
+What is the difference between the capacity factor and the availability of a plant?
+= Capacity factor is the energy actually produced divided by what the plant would give running at full capacity all year. Availability is the fraction of time the plant is able to run. A solar plant can be available every day, but its capacity factor is low because it only produces in daylight at partial power.

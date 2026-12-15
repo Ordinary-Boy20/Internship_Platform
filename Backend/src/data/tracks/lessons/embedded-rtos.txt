@@ -1,0 +1,78 @@
+@L why-rtos | Why an RTOS, and what real time means | Why an RTOS; Real time
+v F321087yYy4 | Introduction to RTOS, part 1: what is a real-time operating system | DigiKey | English | 12
+v dCk3L-GQKkk | FreeRTOS explained like a kid | Code To Win | English | 7
+h Is it schedulable
+- Super loop: One endless loop plus interrupts. Simple, and often enough for a small product.
+- RTOS: Several tasks with priorities, so activities with different timing needs stay separate. It costs RAM, complexity and new bugs such as races and deadlock.
+- Real time: About guaranteed timing, not speed. In a hard real-time system missing a deadline is a failure.
+- Use one when: There are several activities with different deadlines, or blocking work such as a communication stack.
+> task A: every 5 ms,   runs 1 ms   load 1/5   = 0.20
+> task B: every 20 ms,  runs 4 ms   load 4/20  = 0.20
+> task C: every 100 ms, runs 10 ms  load 10/100 = 0.10
+> total load = 0.50
+> rate monotonic limit for 3 tasks = 3 x (2^(1/3) - 1) = 0.78
+> 0.50 is below 0.78, so a fixed priority scheduler can meet every deadline
+t List the activities of your last project with their period and run time and calculate the load.
+e A total well below 1.0 means an RTOS can handle it; close to 1.0 means trouble.
+m Thinking an RTOS makes the code faster. It adds overhead and gives you control over order.
+a When is an RTOS worth using over a super loop?
+@L tasks | Tasks, scheduling and delays | Scheduling; Task states; Context switch; Delays
+v 95yUbClyf3E | Introduction to RTOS, part 3: task scheduling | DigiKey | English | 11
+v 10_uLg4ZyDo | STM32 FreeRTOS preemptive scheduling explained | Hardware_Programming | English | 13
+h A blinking task
+- States: Running, ready (waiting for the CPU), blocked (waiting for time or an event) and suspended.
+- Preemption: A higher priority task that becomes ready runs at once. Tasks of equal priority share time in turns.
+- Delay: vTaskDelay blocks the task so others run. A busy loop keeps the CPU and starves them.
+- Context switch: The kernel saves the registers and stack pointer of the running task, picks the highest priority ready task and restores its registers. On a Cortex-M this runs in the PendSV exception.
+> void blink(void *arg) {
+>     for (;;) { HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin); vTaskDelay(pdMS_TO_TICKS(500)); }
+> }
+> xTaskCreate(blink, "blink", 128, NULL, 1, NULL);
+> vTaskStartScheduler();
+>
+> tick 1 kHz: 500 ms = 500 ticks;  stack of 128 words = 512 bytes
+t Create a second task that prints a counter every second and give it a lower and then a higher priority than the first.
+e Both run; changing priorities only matters when both are ready together.
+m Calling vTaskDelay in one task and a busy loop in another, so the busy one blocks lower priority tasks.
+a What happens during a context switch?
+@L sync | Mutexes, semaphores and priority inversion | Mutex and semaphore; Priority inversion; Deadlock
+v C2xKhxROmhA | Introduction to RTOS, part 11: priority inversion | DigiKey | English | 13
+v 8yEbN7pESJQ | FreeRTOS mutex: priority inversion and priority inheritance | Embedded DeepDive | English | 20
+h Guarding a shared bus
+- Mutex: Guards a shared resource. It has an owner, so priority inheritance is possible.
+- Semaphore: Signals an event, for example from an interrupt to a task. It has no owner.
+- Priority inversion: A high priority task waits for a low one that holds a mutex, while a medium task keeps the low one from running.
+- Deadlock: Two tasks each hold one mutex and wait for the other. Always take mutexes in the same order.
+> L = low priority 1, M = medium 2, H = high 3
+>   L takes the mutex
+>   H becomes ready and asks for the mutex, so H blocks
+>   M becomes ready and runs, so L cannot finish: H waits for M
+>   with priority inheritance L runs at priority 3 until it releases the mutex
+>
+> xSemaphoreTake(i2c_mutex, portMAX_DELAY);
+> read_sensor();
+> xSemaphoreGive(i2c_mutex);
+t Draw the timeline of three tasks with and without priority inheritance.
+e Without it the high task waits for the medium task; with it only for the low task's short section.
+m Using a mutex from an interrupt handler, which may not block.
+a Explain priority inversion with an example and how it is fixed.
+@L queues | Queues, interrupts and stack sizing | Queues; From an interrupt; Stack sizing
+v U0jZi1AIjQ8 | FreeRTOS interrupt management: binary semaphore | Mohamed A M-Hassan | English | 5
+v w9UnrHldmX0 | STM32 FreeRTOS complete course | ControllersTech | English | 147
+h From a UART interrupt to a task
+- Queue: The normal way to pass data between tasks. It copies the data and can block the receiver until something arrives.
+- From an interrupt: Use the FromISR functions, which never block. Ask for a switch at the end if a higher priority task woke up.
+- Interrupt priority: An interrupt that calls FromISR functions must not be more urgent than configMAX_SYSCALL_INTERRUPT_PRIORITY.
+- Stack size: Start generous, read the high water mark with uxTaskGetStackHighWaterMark and enable stack overflow checking.
+> void USART2_IRQHandler(void) {
+>     BaseType_t woken = pdFALSE;
+>     uint8_t b = (uint8_t)USART2->DR;
+>     xQueueSendFromISR(rx_queue, &b, &woken);
+>     portYIELD_FROM_ISR(woken);
+> }
+> // task
+> xQueueReceive(rx_queue, &b, portMAX_DELAY);
+t Print the high water mark of each task after a minute of running and shrink the stacks that use far less than they have.
+e Each task shows how many words were never used.
+m Calling xQueueSend instead of xQueueSendFromISR inside the interrupt handler.
+a How do you choose and check a task's stack size?

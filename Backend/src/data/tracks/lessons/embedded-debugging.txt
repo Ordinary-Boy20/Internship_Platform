@@ -1,4 +1,6 @@
 @L swd | SWD, JTAG and the debugger | Debug interfaces
+v n1rRU37EKro | Debugging embedded like a pro: JTAG and SWD | Embedded-hardware | English | 12
+v wt8uwz7eJDE | Debug an STM32 with SWD and ST-LINK in STM32CubeIDE | MarcoMotaElectronics | English | 3
 h Tools
 - SWD: Two wires (SWDIO, SWCLK) to program and debug a Cortex-M.
 - JTAG: Older, more wires, can chain devices.
@@ -28,6 +30,7 @@ e The address falls inside the function that used the bad pointer.
 m Restarting the board before reading the fault registers.
 a Your board ends up in HardFault_Handler. What do you do?
 @L resets | Random resets and Heisenbugs | Random resets; Heisenbugs
+v -fOUppraH0c | Find out why your STM32 reset | void loop Robotech & Automation | English | 7
 h Checklist
 - Reset cause: Read RCC_CSR first.
 - Power: A dip during motor or radio start causes brown-out.
@@ -41,6 +44,8 @@ e A line such as "reset: watchdog" after you force one.
 m Adding delays until the bug hides, and calling it fixed.
 a A device resets once a day in the field. How do you investigate?
 @L testing | Testing firmware and using instruments | Testing; Tools
+v kcpHuuEt1xs | Embedded unit testing | Quantum Leaps | English | 24
+v V2BpFw2_-08 | Firmware testing: a practical strategy from unit to HIL | Test Systems | English | 4
 h Code
 - Host tests: Compile logic on the PC and test it there.
 - Hardware abstraction: Pass register access in, so it can be faked.

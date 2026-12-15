@@ -1,4 +1,6 @@
 @L transformer | Transformer | Transformer
+v wccZlXhyhhg | Single phase transformer in one shot | Pradeep Giri Academy Live | Language not checked | 19
+v MeCj31t7jFM | How electrical transformers work | Electro Secret | English | 4
 - EMF equation: E = 4.44 f N flux_max.
 - Ratio: V1/V2 = N1/N2 = I2/I1 for an ideal transformer.
 - Losses: Core loss is nearly constant; copper loss goes as load squared.
@@ -11,6 +13,8 @@ e 225 W.
 m Scaling core loss with load.
 a Why is a transformer rated in kVA and not kW?
 @L dc-machine | DC machines | DC machine
+v BgH_43YiwJo | EMF and torque equations of DC machines | EduNeev Solutions | Language not checked | 12
+v Jfg4egSEu0U | EMF equation of a DC machine | Engineers ki Pathshala by Umesh Dhande | Language not checked | 28
 - EMF: E = k x flux x speed.
 - Torque: T = k x flux x Ia.
 - Motor equation: V = E + Ia Ra.
@@ -23,6 +27,8 @@ e 440 A.
 m Opening the field circuit of a running shunt motor.
 a Why does a DC motor need a starter?
 @L induction-motor | Three-phase induction motor | Induction motor
+v EKuDko6d3iA | Torque slip characteristics of a three phase induction motor | Electrical Yaar | Hindi | 9
+v 3t0M9OWKEa4 | Torque slip characteristics of induction motor | Kreatryx GATE | Language not checked | 23
 - Rotating field: Synchronous speed Ns = 120 f / P.
 - Slip: s = (Ns - N) / Ns.
 - Rotor frequency: s f.
@@ -46,6 +52,8 @@ e Voltage, frequency, phase sequence and phase.
 m Expecting a synchronous motor to start by itself.
 a What is a synchronous condenser?
 @L single-phase | Single-phase and special motors | Special motors
+v wuV2u6b_D7k | Why single phase motors cannot start without a capacitor | Zenthral Code | English | 16
+v WnQh-J0rRYg | Single phase induction motor: capacitor start and run | Electro Academy | English | 8
 - No self start: One winding gives a pulsating field, not a rotating one.
 - Starting: Split phase, capacitor start, capacitor run, shaded pole.
 - BLDC: Permanent magnet rotor, electronically switched stator.
@@ -56,6 +64,8 @@ e 50.
 m Running a capacitor-start motor with its start winding left connected.
 a How does a ceiling fan start?
 @L efficiency | Efficiency and cooling | Efficiency
+v 2ZPd8336nIs | All day efficiency, transformers series | TechInsight | Hindi | 19
+v hrSDHi3hRU8 | Types of transformer loss | Electrical Dost | Language not checked | 8
 - Efficiency: output / (output + losses).
 - Losses: Copper, core, mechanical and stray.
 - Temperature: Sets how much load a machine can carry.

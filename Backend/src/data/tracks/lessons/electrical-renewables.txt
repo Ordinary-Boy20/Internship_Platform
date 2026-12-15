@@ -11,6 +11,8 @@ e 400 V.
 m Expecting a hot panel to give more power.
 a What is a bypass diode for?
 @L mppt | Maximum power point tracking | MPPT
+v ydzfQXpY4L0 | Maximum power point tracking | Engineers Ka Adda | Language not checked | 8
+v iVXzCD3zGEo | What is MPPT | EE wala | Language not checked | 10
 - Need: The best operating voltage moves with light and temperature.
 - Perturb and observe: Step the voltage and keep the direction that raises power.
 - Incremental conductance: Uses dP/dV = 0.
@@ -33,6 +35,8 @@ e Four times.
 m Treating power as proportional to wind speed.
 a Why is there a Betz limit?
 @L grid | Grid connection | Grid integration
+v NIcWGeHfqbM | How a solar grid tie inverter synchronises with the grid | Electrical Engineering by Sajid Sayyad | Language not checked | 4
+v L-1IsMyFEgI | Synchronization of inverters with the grid | GREET | English | 55
 - Inverter: Synchronises with grid voltage and frequency.
 - Anti-islanding: Stops feeding a dead grid, to protect workers.
 - Variability: Needs forecasting, reserves and storage.
@@ -43,6 +47,8 @@ e So that lines believed dead are not energised.
 m Assuming a grid-tied system powers the house in a blackout.
 a What is islanding?
 @L storage | Batteries and storage | Energy storage
+v zphURkyhD-c | BESS components explained | Gaurav J - TheElectricalGuy | English | 7
+v YhDIp_Bjk-I | Battery energy storage system explained | Circuit Masterclass | English | 6
 - Capacity: Ampere hours; energy = V x Ah.
 - C rate: 1C discharges in about an hour.
 - Types: Lead acid cheap; lithium ion lighter and longer lived.
@@ -53,6 +59,8 @@ e About 5 h.
 m Discharging lead acid fully every day.
 a Why does a lithium pack need a BMS?
 @L economics | Plant factors and economics | Plant factors
+v CeVFXs6mnUU | Load factor, diversity factor, plant capacity factor, utilization factor | Electrical Minus | Language not checked | 18
+v -dIKlQlvgug | Load factor and power plant factors | TechInsight | Hindi | 23
 - Capacity factor: Energy produced / (rated power x hours).
 - Solar in India: Capacity factor commonly around 20 %.
 - LCOE: Lifetime cost per unit of energy.

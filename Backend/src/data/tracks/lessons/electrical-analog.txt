@@ -25,6 +25,8 @@ e 4 V.
 m Assuming beta is a precise number.
 a Why is voltage divider bias used?
 @L opamp | Operational amplifiers | Op-amp
+v kiiA6WTCQn0 | Introduction to operational amplifier: ideal op-amp | ALL ABOUT ELECTRONICS | English | 13
+v zyryXbH6a5E | Operational amplifier basics and equivalent circuit | Engineering Funda | English | 14
 - Ideal: Infinite gain and input resistance, zero output resistance.
 - With negative feedback: The two inputs are at the same voltage and draw no current.
 - Inverting: gain = -Rf / Rin.
@@ -35,6 +37,8 @@ e 1; it buffers a weak source.
 m Applying the virtual short without negative feedback.
 a State the two golden rules of an ideal op-amp.
 @L opamp-uses | Comparators, filters and oscillators | Op-amp circuits
+v goWVuZYoAQw | Comparator using op-amp | Engineering Funda | English | 13
+v jHSHIwIpBKc | Active filter using an op-amp | Engineering Funda | Hindi | 12
 - Comparator: Open loop; output swings to a rail.
 - Schmitt trigger: Positive feedback gives two thresholds and rejects noise.
 - Integrator: Capacitor in the feedback path.
@@ -57,6 +61,7 @@ e 1 mA.
 m Mixing up saturation in BJTs and in MOSFETs.
 a Compare BJT and MOSFET.
 @L power-amp | Amplifier properties | Amplifiers
+v QV8LiH6XVaM | Class AB power amplifier | R K Classes | Hindi | 17
 - Bandwidth: Range within 3 dB of mid gain.
 - Gain bandwidth product: Roughly constant for an op-amp.
 - Negative feedback: Lowers gain, widens bandwidth, reduces distortion.

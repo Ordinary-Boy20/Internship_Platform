@@ -45,6 +45,8 @@ e The DC supply is short circuited.
 m Forgetting dead time.
 a What is modulation index?
 @L ac-controllers | AC controllers and cycloconverters | AC converters
+v pKBGSPvybyc | Single phase AC voltage controller | ElectroTech CC | Hindi | 24
+v o7-YaKZhcO8 | Cycloconverter: fixed to variable frequency converter | ElectroTech CC | Language not checked | 18
 - AC voltage controller: Changes RMS voltage at the same frequency, as in a fan regulator.
 - Cycloconverter: AC to lower frequency AC directly.
 - TRIAC: Conducts both ways.
@@ -55,6 +57,8 @@ e No.
 m Using a phase controller on a load that needs a clean sine wave.
 a How does an electronic fan regulator work?
 @L drives | Electric drives and applications | Drives
+v 0TPjJBl3GCQ | Voltage source fed induction motor drive | Mathspedia | Language not checked | 9
+v 8Xd7sjbFjLg | AC drives and DC drives difference | Electrical Dost | Hindi | 8
 - V/f control: Keeps flux constant in an induction motor below rated speed.
 - Regeneration: Braking energy returns to the supply or a battery.
 - Uses: Solar inverters, EV traction, UPS, chargers.

@@ -14,6 +14,8 @@ e The query returns Meena; ordered: Meena, Asha, then Ravi and John.
 m Writing = 'IT%' instead of LIKE 'IT%'.
 a Difference between a primary key and a foreign key?
 @L group | Aggregation and the order of execution | Counting; Order of execution
+v SvJLXj05cow | Group By and Having Clause in SQL | Rishabh Mishra | Hindi | 11
+v wP2giPPgwqI | How an SQL query executes: order of execution | Gate Smashers | Language not checked | 7
 h SQL
 - COUNT: COUNT(*) counts rows; COUNT(column) skips NULLs.
 - GROUP BY: One result row per group.
@@ -45,6 +47,8 @@ e LEFT JOIN returns Asha IT and Ravi none; INNER JOIN drops Ravi.
 m Putting a condition on the right table in WHERE, which turns a LEFT JOIN into an inner one.
 a Explain the types of join with an example.
 @L dupes | Duplicates and the second highest | Duplicates; Second highest
+v ZI1EExQ_3uA | SQL interview questions: 2nd highest salary | eduKaksha Tech | Hindi | 5
+v Hfwg9M02478 | Top 10 SQL interview questions: joins, second highest salary, duplicates | Aditya - AI, ML & Data Jobs | Hindi | 11
 h SQL
 - Find duplicates: GROUP BY the column and keep COUNT(*) > 1.
 - DISTINCT: Removes repeated rows from a result.

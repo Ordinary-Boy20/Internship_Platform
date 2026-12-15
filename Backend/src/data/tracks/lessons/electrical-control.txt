@@ -12,6 +12,8 @@ e 0.99.
 m Using 1 - GH for negative feedback.
 a Compare open loop and closed loop control.
 @L time-response | Time response of second order systems | Time response
+v virn3Nnwb3A | Step response of a system | Neso Academy | English | 11
+v Euly5rHtex4 | System response characteristics | Neso Academy | English | 8
 - Standard form: wn^2 / (s^2 + 2 z wn s + wn^2).
 - Damping: z < 1 oscillates, z = 1 is critically damped, z > 1 is sluggish.
 - Overshoot: 100 e^(-pi z / sqrt(1 - z^2)) percent.
@@ -24,6 +26,8 @@ e wn = 5, z = 0.6.
 m Using these formulas for a system that is not second order.
 a How do damping ratio and overshoot relate?
 @L errors | Steady state error | Steady state error
+v IRdDcSO_fQw | Types of systems | Neso Academy | English | 8
+v pVks8mbE_5w | Steady state error explained | Engineering Funda | English | 11
 - Type: Number of poles of the open loop at the origin.
 - Step input: error = 1 / (1 + Kp).
 - Ramp input: error = 1 / Kv for type 1.
@@ -60,6 +64,10 @@ e -40 dB per decade.
 m Reading gain margin at the gain crossover instead of the phase crossover.
 a What do phase margin and gain margin tell you?
 @L pid | PID and compensators | Controllers
+v R8ldRXmqhMo | Proportional integral derivative PID controller | TutorialsPoint | English | 11
+v UR0hOmjaHp0 | PID control: a brief introduction | Brian Douglas | English | 8
+v xLhvil5sDcU | What are lead lag compensators | Brian Douglas | English | 11
+v d-iPshIZS_I | Lag lead compensator | TutorialsPoint | English | 10
 - P: Faster response, leaves an error.
 - I: Removes error, adds lag.
 - D: Adds damping, amplifies noise.

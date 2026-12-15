@@ -1,4 +1,6 @@
 @L basics-prot | Purpose of protection | Protection basics
+v 4PsKaXHxaDk | Principle of relay and zone of protection | ENGINEERS GROUP : SEMESTER (POLYTECHNIC) | Language not checked | 21
+v DiHJ9ehpbNg | Protective relay basics | Eaton | English | 10
 - Aim: Disconnect the faulty part quickly and keep the rest running.
 - Qualities: Selectivity, speed, sensitivity, reliability.
 - Zones: Overlapping, so no part is unprotected.
@@ -9,6 +11,8 @@ e So that no point is left without protection.
 m Confusing the relay (decides) with the breaker (interrupts).
 a What are the essential qualities of a protection system?
 @L breakers | Circuit breakers, fuses and arcs | Circuit breakers
+v EravmFJe8KA | SF6 circuit breaker working principle | Satyajit Mistry | Hindi | 3
+v tBl5ihpAxJ4 | How a circuit breaker works inside: arc, RRRV, vacuum and SF6 | Electrical MCQs Hub | English | 11
 - Arc: Forms when contacts part; must be cooled and deionised.
 - Types: Air, oil, SF6, vacuum.
 - Ratings: Breaking current, making current, short time current.
@@ -55,6 +59,8 @@ e 31.5 kV.
 m Fusing a CT secondary.
 a Why must a CT secondary never be left open?
 @L surge | Earthing and surge protection | Earthing
+v D5TGaUMwtMY | Lightning arrester, substation series | TechInsight | Hindi | 11
+v ZaNGx42a74o | Lightning protection, substation series | TechInsight | Hindi | 7
 - System earthing: Gives a path so faults can be detected.
 - Equipment earthing: Keeps metal bodies at a safe potential.
 - Lightning arrester: Diverts surges to earth near the equipment.

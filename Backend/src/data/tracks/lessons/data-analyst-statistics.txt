@@ -11,6 +11,7 @@ e The median, because a few very large salaries pull the mean up.
 m Deleting outliers only because they are inconvenient.
 a When is the median better than the mean?
 @L probability | Probability and the normal distribution | Probability; Normal distribution
+v 2CGvLkj-V4Q | Normal distribution explained | 5 Minutes Engineering | Hindi | 9
 - Rules: P(A or B) = P(A) + P(B) - P(A and B).
 - Conditional: P(A given B) = P(A and B) / P(B).
 - Normal: About 68 % within 1 SD, 95 % within 2, 99.7 % within 3.
@@ -22,6 +23,8 @@ e -1.5.
 m Assuming every dataset is normal.
 a What is a z score used for?
 @L sampling | Sampling and missing data | Sampling; Missing data
+v McmUZOdXsR8 | Handling missing values using pandas | 5 Minutes Engineering | Hindi | 12
+v KfC7VfDfn8I | How to deal with missing values in a dataset | Gate Smashers | Language not checked | 9
 - Population and sample: The whole group and the part you measure.
 - Random and stratified: Stratified keeps the share of each group.
 - Bias: A sample that does not represent the population.
@@ -46,6 +49,8 @@ e A difference this large would be unlikely if the pages were equal.
 m Reading the p-value as the probability that the null is true.
 a Explain a p-value to a manager.
 @L correlation | Correlation and causation | Correlation
+v L5pAob9FbVA | Correlation, covariance and causation | Tech Classes | Language not checked | 9
+v 1KuQJzL9XEE | Correlation vs causation | Management Tutorials | Language not checked | 5
 - r: Ranges from -1 to 1; measures straight line association.
 - Zero r: There can still be a curved relationship.
 - Cause: Needs an experiment or strong reasoning; a third factor may drive both.

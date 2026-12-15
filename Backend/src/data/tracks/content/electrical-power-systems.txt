@@ -40,3 +40,83 @@ A shunt capacitor bank on a bus does what?
 - Raises the frequency
 - Reduces active load
 = It supports lagging loads locally.
+@Q Per unit
+A 20 MVA transformer has 10 % reactance on its own rating. What is it on a 100 MVA base?
++ 50 %
+- 2 %
+- 10 %
+- 20 %
+= The per unit value scales with the base MVA: 10 % x 100 / 20.
+@Q Per unit
+What is a benefit of the per unit system?
++ The per unit impedance of a transformer is the same on either side
+- It removes the need for any base values
+- It makes all impedances equal
+- It makes fault currents smaller
+= The voltage levels cancel out, so the network can be drawn as one circuit.
+@Q Transmission lines
+Which parameter is usually neglected for a short transmission line?
++ The shunt capacitance
+- The series resistance
+- The series reactance
+- The load
+= At short lengths and moderate voltages the charging current is small.
+@Q Transmission lines
+A line has a surge impedance of 400 ohm and operates at 400 kV (line to line). What is its surge impedance loading?
++ 400 MW
+- 1000 MW
+- 160 MW
+- 40 MW
+= SIL = V^2 / Z0 = (400 000)^2 / 400 = 400 x 10^6 W.
+@Q Load flow
+Which quantities are specified at the slack bus?
++ Voltage magnitude and angle
+- Real and reactive power
+- Real power and voltage magnitude
+- Reactive power only
+= The slack bus supplies the losses, so its power is found at the end.
+@Q Load flow
+Which load flow method needs a Jacobian matrix?
++ Newton-Raphson
+- Gauss-Seidel
+- Both
+- Neither
+= Newton-Raphson linearises the equations at each step using the Jacobian.
+@Q Faults
+A 11 kV bus has a three-phase fault level of 100 MVA. What is the fault current?
++ 5.25 kA
+- 9.09 kA
+- 3.03 kA
+- 0.91 kA
+= I = MVA / (root 3 x kV) = 100 / (1.732 x 11).
+@Q Faults
+Which fault has a zero sequence current?
++ Single line to ground
+- Line to line
+- Balanced three-phase
+- None of them
+= A zero sequence current needs a path to ground, and only faults that involve ground provide one.
+@Q Stability
+A larger inertia constant H helps stability. Why?
++ The machine accelerates more slowly during a fault
+- The machine produces more power
+- The fault is cleared faster
+- The voltage is held higher
+= More stored kinetic energy means a smaller change of rotor angle in the same time.
+@Q Stability
+What does the swing equation relate?
++ Accelerating power to the acceleration of the rotor angle
+- Voltage to current
+- Reactive power to voltage
+- Speed to frequency
+= The surplus of mechanical over electrical power accelerates the rotor.
+@Q Voltage and frequency
+The frequency of a grid falls steadily. What does this show?
++ Generation is less than the load
+- Generation is more than the load
+- There is too much reactive power
+- The voltage is too high
+= Machines slow down when they supply more energy than they receive.
+@Q Voltage and frequency
+How is reactive power controlled in a power system?
+= Generators adjust their excitation with automatic voltage regulators. Shunt capacitors supply reactive power and shunt reactors absorb it. Synchronous condensers, SVC and STATCOM adjust it continuously, and on-load tap changers regulate the voltage ratio. Keeping reactive power local reduces losses and keeps the voltage in range.

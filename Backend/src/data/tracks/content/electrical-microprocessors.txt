@@ -40,3 +40,83 @@ What distinguishes a microcontroller from a microprocessor?
 - It cannot be programmed
 - It is always 32-bit
 = That makes it suited to embedded products.
+@Q 8085 architecture
+Which register pair acts as the memory pointer M in the 8085?
++ HL
+- BC
+- DE
+- SP
+= Instructions such as MOV A, M use the address in HL.
+@Q 8085 architecture
+What does the program counter of the 8085 hold?
++ The address of the next instruction
+- The current instruction
+- The result of the last operation
+- The top of the stack
+= It is incremented as bytes are fetched.
+@Q Addressing modes
+Which addressing mode does MOV A, B use?
++ Register
+- Immediate
+- Direct
+- Indirect
+= Both operands are in registers.
+@Q Addressing modes
+Which addressing mode does LDA 2050H use?
++ Direct
+- Immediate
+- Register indirect
+- Implied
+= The instruction contains the address of the data.
+@Q Interrupts
+What is the vector address of RST 7.5 in the 8085?
++ 003CH
+- 0024H
+- 002CH
+- 0034H
+= RST 5.5, 6.5 and 7.5 use 002CH, 0034H and 003CH. TRAP uses 0024H.
+@Q Interrupts
+Which 8085 interrupt is both edge and level sensitive?
++ TRAP
+- RST 7.5
+- RST 6.5
+- INTR
+= TRAP needs a rising edge that stays high until acknowledged.
+@Q 8086 architecture
+An 8086 segment register holds 2000H and the offset is 0150H. What is the physical address?
++ 20150H
+- 2150H
+- 22000H
+- 02150H
+= The segment is shifted left by four bits (20000H) and the offset is added.
+@Q 8086 architecture
+How many bytes does the 8086 prefetch queue hold?
++ 6
+- 4
+- 8
+- 16
+= The 8088 has a 4 byte queue.
+@Q Interfacing
+Which instructions access a port in isolated I/O?
++ IN and OUT
+- MOV
+- LDA and STA
+- PUSH and POP
+= In memory mapped I/O the ports are read and written with the ordinary memory instructions.
+@Q Interfacing
+Which mode of the 8255 gives simple input and output with no handshaking?
++ Mode 0
+- Mode 1
+- Mode 2
+- BSR mode
+= Mode 1 adds strobed handshaking and mode 2 is bidirectional.
+@Q Microcontrollers
+How much program memory can a classic 8051 address with its 16-bit program counter?
++ 64 KB
+- 4 KB
+- 1 MB
+- 16 KB
+= 2^16 = 65536 bytes.
+@Q Microcontrollers
+Compare the 8051 with an ARM Cortex-M microcontroller.
+= The 8051 is an 8-bit core, and the classic version needs 12 clock cycles per machine cycle, so it is slow, with a small address space and few peripherals. A Cortex-M is a 32-bit core that mostly executes an instruction per cycle at tens or hundreds of MHz, with a large linear address space, a nested interrupt controller, a rich set of peripherals and good C toolchain support. The 8051 survives in low-cost products and in teaching.

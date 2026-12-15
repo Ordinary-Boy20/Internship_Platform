@@ -40,3 +40,83 @@ What is the largest count of a 3 1/2 digit display?
 - 3500
 - 9999
 = The half digit shows only 0 or 1.
+@Q Errors
+A 100 ohm resistor (plus or minus 5 %) is in series with a 200 ohm resistor (plus or minus 5 %). What is the limiting error of the total?
++ 5 %
+- 10 %
+- 2.5 %
+- 7.5 %
+= The errors add as 5 + 10 = 15 ohm on 300 ohm, which is 5 %.
+@Q Errors
+Several readings are close to each other but far from the true value. What do they show?
++ High precision, poor accuracy
+- High accuracy, poor precision
+- High accuracy and precision
+- Random error only
+= Precision is repeatability. Accuracy is closeness to the true value, and a fixed offset (systematic error) spoils it.
+@Q Instruments
+A moving coil meter has a full scale current of 1 mA and a coil resistance of 50 ohm. What series resistance makes it read 10 V full scale?
++ 9950 ohm
+- 10 kilohm
+- 9 kilohm
+- 50 ohm
+= R = V / I - Rm = 10 / 0.001 - 50.
+@Q Instruments
+How is the range of an ammeter extended?
++ With a low resistance in parallel (a shunt)
+- With a high resistance in series
+- With a capacitor in parallel
+- With an inductor in series
+= The shunt carries most of the current, and the meter carries only its full scale current.
+@Q Bridges
+A Wheatstone bridge is balanced with P = 100 ohm, Q = 1000 ohm and R = 50 ohm, where P / Q = R / S. What is S?
++ 500 ohm
+- 5 ohm
+- 50 ohm
+- 5000 ohm
+= S = Q x R / P = 1000 x 50 / 100.
+@Q Bridges
+Which bridge measures inductance by comparing it with a standard capacitor?
++ Maxwell bridge
+- Schering bridge
+- Wien bridge
+- Kelvin bridge
+= Schering measures capacitance and loss, Wien is for frequency or capacitance, and Kelvin is for very low resistance.
+@Q Power measurement
+Two wattmeters in a balanced three-phase load read 3 kW and 1 kW. What is the power factor?
++ 0.756
+- 0.5
+- 0.866
+- 0.667
+= tan(phi) = root 3 x (3 - 1) / (3 + 1) = 0.866, so phi = 40.9 degrees and cos(phi) = 0.756.
+@Q Power measurement
+An energy meter disc turns 600 times per kWh. A 1 kW load runs for 6 minutes. How many turns?
++ 60
+- 6
+- 600
+- 100
+= 6 minutes at 1 kW is 0.1 kWh, and 0.1 x 600 = 60.
+@Q Transducers
+What does an LVDT measure directly?
++ Linear displacement
+- Temperature
+- Light intensity
+- Humidity
+= The core position changes the difference between two secondary voltages.
+@Q Transducers
+A strain gauge has a gauge factor of 2 and is strained by 0.001. What is the fractional change in its resistance?
++ 0.2 %
+- 2 %
+- 0.02 %
+- 0.5 %
+= The change in resistance divided by resistance is gauge factor x strain = 2 x 0.001.
+@Q Digital instruments
+A 12-bit ADC spans 0 to 4.096 V. What is one step?
++ 1 mV
+- 4 mV
+- 0.1 mV
+- 10 mV
+= 4.096 V / 4096 steps.
+@Q Digital instruments
+What is the difference between the resolution and the accuracy of a digital multimeter?
+= Resolution is the smallest change the display can show. Accuracy is how close the reading is to the true value, and it is given as a percentage of reading plus a number of counts. A meter with many digits can show tiny steps and still be inaccurate if it is not calibrated.

@@ -12,6 +12,8 @@ e About 72 V/m.
 m Forgetting that force and field are vectors.
 a State Gauss's law and give a case where it makes a calculation easy.
 @L capacitance | Capacitance and dielectrics | Capacitance
+v mGJ7o3aQ4do | Circuit elements: capacitor | Neso Academy | English | 7
+v rkntp3_cZl4 | Dielectrics in capacitors | Khan Academy | English | 6
 - Parallel plates: C = e A / d.
 - Dielectric: Raises capacitance by the relative permittivity.
 - Energy: W = C V^2 / 2, stored in the field.
@@ -24,6 +26,8 @@ e About 354 pF.
 m Halving d and expecting C to halve.
 a Why does a dielectric increase capacitance?
 @L magnetostatics | Magnetic fields and forces | Magnetic fields
+v CiGmxrzDAgA | Biot-Savart law for magnetic field intensity | Engineering Funda | English | 9
+v fK-FapfL_bk | Biot-Savart law for IES and GATE | EPOV CHANNEL | Language not checked | 20
 - Ampere: The line integral of H around a closed path equals the current enclosed.
 - Long wire: H = I / (2 pi r).
 - Force: F = B I L sin(theta) on a conductor.
@@ -36,6 +40,8 @@ e 0.4 N.
 m Using the angle with the wrong reference: theta is between current and field.
 a Why is there no isolated magnetic pole?
 @L induction | Faraday, Lenz and inductance | Electromagnetic induction
+v 1eJTz4RmMHc | Circuit elements: inductor | Neso Academy | English | 9
+v xxZenoBs2Pg | Lenz's law | Khan Academy | English | 6
 - Faraday: emf = -N d(flux)/dt.
 - Lenz: The induced current opposes the change that causes it.
 - Inductance: L = N flux / I, and energy stored is L I^2 / 2.

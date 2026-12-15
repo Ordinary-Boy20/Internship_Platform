@@ -1,4 +1,6 @@
 @L per-unit | Supply structure and per unit | Per unit
+v z_OuitzhBRg | Per unit system, part 1 | G Centrick GATE | Language not checked | 24
+v 3CIAl84z-Ac | Per unit analysis | GATE ACADEMY by Umesh Dhande | Language not checked | 28
 - Chain: Generation, step-up, transmission at high voltage, step-down, distribution.
 - Why high voltage: For the same power the current is lower, so I^2 R losses fall.
 - Per unit: actual value / base value. It removes transformer ratios from calculations.
@@ -11,6 +13,8 @@ e 0.4 pu.
 m Mixing bases from different parts of the system.
 a Why is power transmitted at high voltage?
 @L lines | Transmission line parameters | Transmission lines
+v cbYZQRT4SAg | Capacitance of a transmission line | TechInsight | Hindi | 32
+v sHitybIcxGE | Capacitance of a transmission line, parameters | Ekeeda | English | 21
 - Parameters: Resistance, inductance, capacitance and conductance, spread along the line.
 - Models: Short (below about 80 km) series only; medium (to 250 km) pi or T; long, distributed.
 - Ferranti effect: On a long lightly loaded line the receiving voltage exceeds the sending voltage.
@@ -22,6 +26,8 @@ e Medium (pi or T).
 m Ignoring capacitance on long lines.
 a What causes the Ferranti effect and how is it limited?
 @L load-flow | Load flow | Load flow
+v 5gWgmUWoeH4 | Load flow study: Gauss Seidel method | ELECTRICAL ENGINEERING CONCEPTS | English | 11
+v 4tQtVyWs69I | Load flow analysis: Gauss Seidel and Newton Raphson | GATE ACADEMY by Umesh Dhande | Language not checked | 70
 - Purpose: Find the voltage magnitude and angle at every bus, and the power flows.
 - Bus types: Slack (V, angle known), PV (P, V known), PQ (P, Q known).
 - Methods: Gauss-Seidel is simple; Newton-Raphson converges faster; fast decoupled is quicker per step.
@@ -46,6 +52,8 @@ e 400 MVA.
 m Including zero sequence in a line-line fault.
 a Which fault is most common and which is usually most severe?
 @L stability | Power system stability | Stability
+v mxrM2FMpUqo | The swing equation | Ekeeda | English | 16
+v G6_VtQq0J2c | Equal area criterion | Ekeeda | English | 14
 - Meaning: The ability to stay in synchronism after a disturbance.
 - Swing equation: M d2(delta)/dt2 = Pm - Pe.
 - Equal area criterion: The accelerating area must not exceed the decelerating area.
@@ -57,6 +65,8 @@ e 60 degrees.
 m Assuming steady state stability up to any angle.
 a How does quick fault clearing help stability?
 @L control-pf | Voltage, frequency and reactive power | Voltage and frequency
+v ubaTYzK-Tk0 | P-f and Q-V loops: real power frequency and reactive power voltage control | Simple n Easy Learning | English | 7
+v 47nR_IIDeLs | Load frequency control | Kreatryx GATE | Language not checked | 53
 - Frequency: Falls when load exceeds generation; governors respond.
 - Voltage: Mainly set by reactive power balance.
 - Devices: Shunt capacitors raise voltage; reactors lower it; STATCOM and SVC act fast.

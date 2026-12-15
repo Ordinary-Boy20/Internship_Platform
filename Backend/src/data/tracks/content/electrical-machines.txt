@@ -40,3 +40,83 @@ A motor gives 4 kW and loses 1 kW. What is its efficiency?
 - 25 %
 - 125 %
 = 4 / 5.
+@Q Transformer
+A 2200/220 V transformer has 1000 primary turns. How many secondary turns does it have?
++ 100
+- 10
+- 1000
+- 10000
+= The turns ratio equals the voltage ratio: 1000 x 220 / 2200.
+@Q Transformer
+Which loss does the open circuit test of a transformer measure?
++ Core (iron) loss
+- Full load copper loss
+- Friction loss
+- Stray load loss
+= At rated voltage and no load the current is small, so the input power is almost all core loss.
+@Q DC machine
+A 230 V DC shunt motor has an armature resistance of 0.5 ohm and takes 20 A in the armature. What is its back EMF?
++ 220 V
+- 230 V
+- 240 V
+- 210 V
+= Eb = V - Ia Ra = 230 - 20 x 0.5.
+@Q DC machine
+Which DC motor gives the highest starting torque?
++ Series motor
+- Shunt motor
+- Separately excited motor with weak field
+- Permanent magnet motor at no load
+= In a series motor the field current is the armature current, so torque grows with the square of the current.
+@Q Induction motor
+What is the synchronous speed of a 6 pole, 50 Hz machine?
++ 1000 rpm
+- 1500 rpm
+- 750 rpm
+- 3000 rpm
+= Ns = 120 f / P = 120 x 50 / 6.
+@Q Induction motor
+What is the slip of an induction motor at standstill?
++ 1
+- 0
+- 0.5
+- Infinity
+= Slip is (Ns - N) / Ns, which is 1 when N = 0.
+@Q Synchronous machine
+A 4 pole alternator is driven at 1500 rpm. What is the frequency of the output?
++ 50 Hz
+- 25 Hz
+- 100 Hz
+- 60 Hz
+= f = P N / 120 = 4 x 1500 / 120.
+@Q Synchronous machine
+What happens to a synchronous motor that is loaded beyond its pull-out torque?
++ It loses synchronism and stops
+- It runs faster
+- It runs as an induction motor
+- It supplies power to the grid
+= The rotor can no longer follow the rotating field and the machine stalls.
+@Q Special motors
+Which motor is typically used in a ceiling fan?
++ Capacitor run single-phase induction motor
+- Universal motor
+- Stepper motor
+- Series DC motor
+= It needs little starting torque and runs quietly and for long periods.
+@Q Special motors
+A universal motor can run on which supply?
++ AC or DC
+- AC only
+- DC only
+- Three-phase only
+= Reversing both the current in the armature and the field leaves the torque direction unchanged.
+@Q Efficiency
+A transformer has a core loss of 400 W and a full load copper loss of 900 W. At what fraction of full load is its efficiency highest?
++ 0.67
+- 0.44
+- 1.0
+- 0.5
+= Efficiency peaks when copper loss equals core loss: x^2 x 900 = 400, so x = 2/3.
+@Q Efficiency
+Why does a distribution transformer use a low-loss core, and what is all-day efficiency?
+= A distribution transformer is energised all day while its load changes, so its core loss is paid for 24 hours. A core of thin silicon steel laminations reduces eddy current and hysteresis loss. All-day efficiency is the energy delivered over 24 hours divided by the energy taken in, and it is a better measure than the efficiency at full load.

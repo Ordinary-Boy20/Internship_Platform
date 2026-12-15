@@ -40,3 +40,83 @@ In V/f control, what is kept roughly constant?
 - Slip frequency of zero
 - Current at all loads
 = Flux is proportional to V/f.
+@Q Power devices
+Which of these devices is controlled by voltage rather than current?
++ MOSFET
+- SCR
+- GTO
+- BJT
+= The insulated gate of a MOSFET needs almost no steady current.
+@Q Power devices
+What is the holding current of an SCR?
++ The least anode current that keeps it conducting
+- The gate current needed to turn it on
+- The current at which it breaks down
+- The leakage current when it is off
+= Below it the SCR turns off even if the gate is not driven.
+@Q Rectifiers
+A single-phase full wave diode rectifier has a peak input voltage of 325 V. What is its average output?
++ 207 V
+- 325 V
+- 103 V
+- 230 V
+= Vdc = 2 Vm / pi = 2 x 325 / 3.1416.
+@Q Rectifiers
+A single-phase full converter changes its firing angle from 0 to 60 degrees. What happens to the average output?
++ It halves
+- It doubles
+- It falls to 0.866 of its value
+- It does not change
+= Vdc is proportional to cos(alpha), and cos 60 degrees is 0.5.
+@Q DC-DC converters
+A buck converter has a 24 V input and a duty ratio of 0.25. What is the ideal output?
++ 6 V
+- 96 V
+- 12 V
+- 18 V
+= Vo = D x Vin.
+@Q DC-DC converters
+A buck-boost converter has 10 V in and D = 0.5. What is the ideal output?
++ 10 V with reversed polarity
+- 20 V
+- 5 V
+- 10 V with the same polarity
+= Vo = - Vin x D / (1 - D) = -10 V.
+@Q Inverters
+A single-phase full bridge inverter has a 100 V DC supply and a square wave output. What is the RMS output voltage?
++ 100 V
+- 70.7 V
+- 141 V
+- 200 V
+= The output swings between +100 V and -100 V, so its RMS value is 100 V.
+@Q Inverters
+Which harmonics are absent from the line voltage of a three-phase six-step inverter?
++ Triplen harmonics (3rd, 9th and so on)
+- 5th and 7th
+- 11th and 13th
+- All harmonics
+= Triplen harmonics are common to the three phases and cancel in the line voltage.
+@Q AC converters
+What is a TRIAC used for?
++ Controlling AC power in both half cycles
+- Converting AC to DC
+- Boosting a DC voltage
+- Storing energy
+= It conducts in both directions once triggered, as in a lamp dimmer.
+@Q AC converters
+What does increasing the delay angle do in an AC voltage controller?
++ It reduces the RMS output voltage
+- It increases the RMS output voltage
+- It changes the frequency
+- It does not change anything
+= The load is connected for a smaller part of each half cycle.
+@Q Drives
+How is a separately excited DC motor's speed controlled below base speed?
++ By changing the armature voltage
+- By weakening the field
+- By changing the supply frequency
+- By adding a flywheel
+= Above base speed, the field is weakened to keep the voltage within its rating.
+@Q Drives
+What is the advantage of a variable frequency drive on a pump?
+= The power needed by a pump falls with the cube of its speed, so slowing it down saves a large amount of energy compared with throttling a valve. The drive also gives a soft start, which limits the starting current and the stress on the pipes, and allows exact control of flow.

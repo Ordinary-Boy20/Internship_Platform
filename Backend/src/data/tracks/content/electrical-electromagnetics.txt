@@ -40,3 +40,83 @@ What is the VSWR of a perfectly matched line?
 - Infinite
 - 2
 = No reflection means no standing wave.
+@Q Electrostatics
+Two charges of 1 microcoulomb each are 1 m apart in air. What force acts between them?
++ 9 mN
+- 9 N
+- 0.9 mN
+- 90 mN
+= F = 9 x 10^9 x (10^-6 x 10^-6) / 1^2 = 9 x 10^-3 N.
+@Q Electrostatics
+On what does the electric flux through a closed surface depend, by Gauss's law?
++ The charge enclosed only
+- The charge outside as well
+- The shape of the surface
+- The area of the surface
+= The flux equals the enclosed charge divided by the permittivity, whatever the shape.
+@Q Capacitance
+A 4 microfarad and a 6 microfarad capacitor are in series. What is the equivalent capacitance?
++ 2.4 microfarad
+- 10 microfarad
+- 5 microfarad
+- 1.2 microfarad
+= (4 x 6) / (4 + 6) = 2.4.
+@Q Capacitance
+How much energy is stored in a 10 microfarad capacitor charged to 100 V?
++ 50 mJ
+- 5 mJ
+- 500 mJ
+- 100 mJ
+= 0.5 x 10^-5 x 100^2 = 0.05 J.
+@Q Magnetic fields
+A long straight wire carries 10 A. What is the magnetic flux density 5 cm away?
++ 40 microtesla
+- 4 microtesla
+- 400 microtesla
+- 80 microtesla
+= B = mu0 I / (2 pi r) = 2 x 10^-7 x 10 / 0.05 = 4 x 10^-5 T.
+@Q Magnetic fields
+A 2 m wire carries 5 A at right angles to a 0.2 T field. What is the force on it?
++ 2 N
+- 0.2 N
+- 20 N
+- 5 N
+= F = B I L = 0.2 x 5 x 2.
+@Q Electromagnetic induction
+A coil of 100 turns sees its flux change from 0 to 0.02 Wb in 0.1 s. What EMF is induced?
++ 20 V
+- 2 V
+- 200 V
+- 0.2 V
+= e = N x (change of flux) / time = 100 x 0.02 / 0.1.
+@Q Electromagnetic induction
+An inductor of 2 H has its current change by 3 A in 0.5 s. What EMF is induced?
++ 12 V
+- 3 V
+- 6 V
+- 1.5 V
+= e = L x di/dt = 2 x (3 / 0.5).
+@Q Maxwell equations
+Which of Maxwell's equations says that magnetic monopoles do not exist?
++ Divergence of B is zero
+- Divergence of D equals the charge density
+- Curl of E equals minus the rate of change of B
+- Curl of H equals J plus the rate of change of D
+= Magnetic field lines have no beginning or end.
+@Q Maxwell equations
+In free space, what is the speed of an electromagnetic wave in terms of mu0 and epsilon0?
++ 1 / square root of (mu0 epsilon0)
+- Square root of (mu0 epsilon0)
+- mu0 / epsilon0
+- 1 / (mu0 epsilon0)
+= This follows from Maxwell's equations and is about 3 x 10^8 m/s.
+@Q Waves and lines
+A 50 ohm lossless line ends in a 100 ohm load. What is the VSWR?
++ 2
+- 3
+- 1
+- 0.5
+= The reflection coefficient is (100 - 50) / (100 + 50) = 1/3, and VSWR = (1 + 1/3) / (1 - 1/3) = 2.
+@Q Waves and lines
+Why should a transmission line be matched to its load?
+= A mismatch reflects part of the wave back. The reflected wave forms standing waves, so voltage peaks can damage the line, less power reaches the load, and the source may be disturbed. For a 50 ohm line with a 100 ohm load the reflection coefficient is 1/3, so 1/9 of the power is reflected. Matching, for example with a quarter wave transformer or a stub, removes the reflection.

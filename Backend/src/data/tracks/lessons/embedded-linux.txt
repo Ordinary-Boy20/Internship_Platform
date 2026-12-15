@@ -28,6 +28,8 @@ e The sensor's I2C address, 0x76.
 m A compatible string that matches no driver: the device silently does nothing.
 a What problem did device trees solve?
 @L user-kernel | User space, kernel space and system calls | User and kernel space; Processes and threads
+v lhToWeuWWfw | System calls | Neso Academy | English | 13
+v FkIWDAtVIUM | How a Linux system call works | The Linux Foundation | English | 3
 h Code
 - Two levels: The kernel has full access; applications do not.
 - System call: The controlled way in: open, read, write, ioctl.
@@ -58,6 +60,8 @@ e Your message in the kernel log.
 m Dereferencing a user pointer directly in the kernel.
 a What happens from open() in an application to your driver?
 @L build | Cross compiling and build systems | Cross compilation; Build systems
+v Lut-oBMQL5M | Yocto vs Buildroot | Axceta: Practical IoT | English | 19
+v 9vsu67uMcko | Introduction to embedded Linux: Buildroot | DigiKey | English | 25
 h Commands
 - Cross compiler: Runs on your PC and produces code for the board.
 - Sysroot: The target's headers and libraries.
@@ -70,6 +74,8 @@ e A login prompt in the emulator.
 m Copying a PC binary to an ARM board.
 a When would you choose Yocto over Buildroot?
 @L vs-rtos | Linux or an RTOS | Linux and RTOS
+v F321087yYy4 | Introduction to RTOS, part 1 | DigiKey | English | 12
+v vZ7k21mr3Sk | Linux vs Android vs RTOS | Embien Technologies | English | 11
 h Choosing
 - Linux: Networking, filesystems and many drivers; needs an MMU and more memory.
 - RTOS: Small and predictable; suited to hard deadlines on microcontrollers.

@@ -1,0 +1,98 @@
+@L gpio | GPIO and debouncing | GPIO; Debouncing with timers
+v YQ5fkusMIMA | GPIO output mode: open drain configuration | Fastbit Embedded Brain Academy | English | 6
+v QbEWN9fBXs8 | GPIO input configuration: pull-up resistors and the IDR register | Equip Embedded | English | 21
+h Pins in code
+- Modes: Input, output, alternate function (a peripheral drives the pin) and analog.
+- Push-pull and open-drain: Push-pull drives both high and low. Open-drain only pulls low, so several devices can share a line with one pull-up resistor, as on I2C.
+- BSRR: Writing a bit sets or resets a pin in one step, without a read-modify-write that an interrupt could disturb.
+- Bounce: A mechanical switch flickers for a few milliseconds. Read it from a periodic timer and accept a new state only after several equal samples.
+> GPIOA->BSRR = (1u << 5);            // set PA5
+> GPIOA->BSRR = (1u << (5 + 16));     // reset PA5
+>
+> // called every 5 ms; button on PC13, pressed = low
+> static uint8_t count, stable;
+> uint8_t raw = (GPIOC->IDR & (1u << 13)) == 0;
+> if (raw == stable) count = 0;
+> else if (++count >= 4) { stable = raw; count = 0; }     // 4 x 5 ms = 20 ms
+t Count presses of the user button with and without the debounce and compare the numbers for 20 presses.
+e Without it the count is usually higher than 20; with it the count is 20.
+m Delaying 50 ms inside the button interrupt, which blocks everything else.
+a How do you debounce a button without blocking the CPU?
+@L interrupts | Interrupts, priorities and latency | Interrupt design; Interrupt priority; Interrupt latency; Polling and interrupts
+v bYdW-IPupI0 | Interrupts and the NVIC | STM32World | English | 13
+v F7JnKTlnM6E | NVIC: nested vectored interrupt controller | Embedded System Creations | English | 23
+h A short interrupt handler
+- ISR rule: Do the minimum. Clear the source, set a flag or put data in a buffer, and let the main code or a task do the rest.
+- Priority: On a Cortex-M a lower number is more urgent. An STM32 implements four bits, so there are 16 levels.
+- Latency: The time from the event to the first instruction of the handler. On a Cortex-M4 entry takes about 12 cycles when memory has no wait states.
+- Polling or interrupt: Polling suits a frequent event you must catch at once when the CPU has nothing else to do. Interrupts suit rare events.
+> volatile uint8_t pressed;
+> void EXTI15_10_IRQHandler(void) { EXTI->PR = (1u << 13); pressed = 1; }
+>
+> for (;;) { if (pressed) { pressed = 0; handle_button(); } }
+>
+> latency: 12 cycles / 180 MHz = 67 ns
+t Toggle a pin at the start of an ISR and measure the delay from the input edge on an oscilloscope or a logic analyser.
+e A delay of a fraction of a microsecond, longer when other interrupts or critical sections are active.
+m Forgetting to clear the interrupt flag, so the handler runs again and again.
+a What is interrupt latency and what increases it?
+@L shared | Sharing data safely with interrupts | Critical sections; Shared data
+v 6tIWFEzzx9I | How to use the volatile keyword in C | Jacob Sorber | English | 7
+v 9CDulx_ZBaA | What is the volatile keyword, and when to use it | Embedded_C_Interview_Ques | Hindi | 5
+h A ring buffer
+- volatile: Tells the compiler a value can change outside the code it is looking at, such as in an ISR.
+- Not atomic: A 32-bit counter on an 8-bit chip takes several instructions to read. A read-modify-write such as count++ can also be interrupted.
+- Critical section: Disable the interrupt for a very short time around the access, then restore the previous state.
+- Ring buffer: With one writer and one reader, the ISR changes only head and main changes only tail, so no lock is needed.
+> volatile uint8_t buf[8], head, tail;            // size is a power of two
+> // ISR
+> if (((head + 1) & 7) != tail) { buf[head] = byte; head = (head + 1) & 7; }
+> // main
+> if (tail != head) { b = buf[tail]; tail = (tail + 1) & 7; }
+>
+> torn read on an 8-bit chip: the counter goes 0x00FF to 0x0100
+>   main reads the low byte 0xFF, the ISR increments, main reads the high byte 0x01
+>   main sees 0x01FF = 511, a value the counter never had
+t Fill the buffer from a UART interrupt and print what main receives while you send 100 bytes in a burst.
+e All 100 bytes arrive in order, if the buffer is large enough.
+m Using a ring buffer from two writers, which breaks the one writer rule.
+a How do you safely share data between an ISR and the main loop?
+@L timers-pwm | Timers and PWM | Timers; PWM
+v 94gsG0nUDs4 | Timer prescaler, counter period and counter mode | Steppe School | English | 7
+v m_R7oI1l-ys | Timer programming using STM32 | Embedded System Creations | English | 15
+h The timer formulas
+- Prescaler and auto-reload: The prescaler divides the clock. The counter counts up to the auto-reload value and then overflows. Both registers hold the number minus one.
+- Overflow rate: f = timer clock / ((PSC + 1) x (ARR + 1)).
+- PWM: The output is high while the counter is below the compare value. Duty = CCR / (ARR + 1).
+- Average voltage: A 3.3 V signal with 25 % duty averages 0.825 V, which is how PWM dims an LED or sets a motor speed.
+> timer clock 16 MHz, PSC = 15999, ARR = 999
+>   16 000 000 / (16000 x 1000) = 1 Hz overflow
+>
+> PWM at 1 kHz: PSC = 15 gives 1 MHz, ARR = 999 gives 1000 counts
+>   CCR = 250 gives 25 % duty
+>
+> servo at 50 Hz: tick 1 MHz, ARR = 19999 gives 20 ms
+>   CCR = 1000 is 1 ms and CCR = 2000 is 2 ms
+t Make an LED fade by changing CCR from 0 to 999 and back every 2 ms.
+e A smooth fade; at 1 kHz the flicker is invisible.
+m Writing the wanted value into PSC or ARR without subtracting one, so the rate is slightly wrong.
+a A timer is clocked at 16 MHz with a prescaler register of 15999 and an auto-reload of 999. How often does it overflow?
+@L adc | Reading analog values with the ADC | ADC
+v MDnWdi4BCAo | STM32 ADC tutorial: single channel in polling mode | ControllersTech | English | 14
+v NekTA7rf-Rg | STM32 ADC with polling explained | Code To Win | English | 12
+h ADC arithmetic
+- Resolution: An n-bit ADC gives 2^n steps. One step is the reference voltage divided by 2^n.
+- Reference: A noisy or wrong reference makes every reading wrong.
+- Sampling time: A source with a high resistance needs a long sampling time, or the reading is too low.
+- Noise and aliasing: Average several readings, and sample at more than twice the highest signal frequency.
+> 12-bit, 3.3 V reference
+>   one step = 3.3 / 4096 = 0.806 mV
+>   LM35 gives 10 mV per degree; reading 310
+>   310 x 3.3 / 4096 = 0.2498 V = 25.0 C
+>
+> 8-bit, 5 V reference, reading 51
+>   51 / 255 x 5 = 1.0 V
+t Read a potentiometer, print the raw value and the voltage, and check the voltage with a multimeter.
+e The two agree within a few tens of millivolts.
+m Feeding more than the reference voltage, or a negative voltage, into an ADC pin.
+a An 8-bit ADC with a 5 V reference reads 51. What is the input voltage?

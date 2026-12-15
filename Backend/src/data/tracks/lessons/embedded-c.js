@@ -439,7 +439,7 @@ module.exports = [
         id: "linker",
         title: "From source to firmware: build, linker and startup",
         topics: ["Build and linker"],
-        videos: [],
+        videos: [video("B7oKdUvRhQQ", "Writing linker scripts and section placement", "Fastbit Embedded Brain Academy", "English", 38), video("MhOba73z-dQ", "How a microcontroller starts", "Artful Bytes", "English", 29)],
         points: [
             ["Four stages", "Preprocess (handle # lines), compile (C to assembly), assemble (to an object file), link (join object files and libraries)."],
             ["Symbols", "extern says a name is defined elsewhere. 'Undefined reference' means no object file defines it; 'multiple definition' means two do."],

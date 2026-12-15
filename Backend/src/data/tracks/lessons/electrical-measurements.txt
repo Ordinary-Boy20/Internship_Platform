@@ -1,4 +1,5 @@
 @L errors-m | Errors and accuracy | Errors
+v Xrr-kTRAFq4 | Error analysis in one shot, GATE | GATE Wallah (English) | English | 124
 - Accuracy and precision: Closeness to the truth, and repeatability.
 - Types: Gross, systematic and random errors.
 - Full scale error: Percentage of range, so it is worse at low readings.
@@ -10,6 +11,8 @@ e 2 %.
 m Reading a small value on a very large range.
 a Difference between accuracy and precision?
 @L instruments | PMMC and moving iron instruments | Instruments
+v Ygp42NpBElI | PMMC construction and working | Satyajit Mistry | Hindi | 6
+v bcRjiECWjBI | PMMC and moving iron instruments, GATE crash course | GATE Wallah CSE & DA | Language not checked | 109
 - PMMC: DC only; uniform scale; reads average.
 - Moving iron: AC or DC; square law scale; reads RMS.
 - Ammeter: A shunt extends range.
@@ -33,6 +36,8 @@ e Kelvin double bridge.
 m Ignoring lead resistance for small values.
 a Why is a null method accurate?
 @L power-m | Power and energy measurement | Power measurement
+v EwtD1BVKILM | One wattmeter method | Gautam Varde | Language not checked | 10
+v uS4ltXu3wQ8 | Wattmeter: working and connections | Prasant Decodes | Hindi | 7
 - Wattmeter: Current coil in series, pressure coil across.
 - Two wattmeter method: Total = W1 + W2 for three-wire loads.
 - Power factor: tan(phi) = 1.732 (W1 - W2) / (W1 + W2).
@@ -44,6 +49,8 @@ e 0.5.
 m Ignoring a negative reading at low power factor.
 a How many wattmeters are needed for a three-phase three-wire load?
 @L transducers | Sensors and transducers | Transducers
+v ZDJ5mEKSLYg | LVDT construction and working | Electronics for You | Hindi | 12
+v wvqmkbg5tPU | Strain gauge transducer | RAJLAXMI CLASSES | Language not checked | 6
 - Strain gauge: Resistance changes with strain; used in a bridge.
 - Temperature: RTD linear and accurate; thermocouple wide range; thermistor sensitive.
 - LVDT: Position, through induced voltage.
@@ -54,6 +61,7 @@ e A thermocouple.
 m Forgetting cold junction compensation.
 a Why is a strain gauge used in a bridge?
 @L digital-m | Digital instruments | Digital instruments
+v rgacCQJulEE | Introduction to digital voltmeters | Ekeeda | Language not checked | 36
 - DMM: An ADC with input ranging.
 - Resolution: A 3 1/2 digit display counts to 1999.
 - True RMS: Needed for distorted waveforms.

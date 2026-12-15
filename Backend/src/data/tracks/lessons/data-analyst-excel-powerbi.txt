@@ -1,4 +1,6 @@
 @L references | References and conditional totals | References; Conditional totals
+v HyGYM5Cd5dY | Absolute, relative and mixed cell reference | Knowledge Sharing | Hindi | 10
+v bnoWqjuuacI | COUNTIF, SUMIF and SUMIFS | XtraPaisa | Hindi | 5
 h Formulas
 - Relative: A1 changes when copied.
 - Absolute: $A$1 does not change.

@@ -1,0 +1,93 @@
+@L mcu-mpu | Microcontroller or microprocessor | Microcontroller and microprocessor; Architecture
+v -UANh2GlnrY | Microprocessor vs microcontroller | 5 Minutes Engineering | Hindi | 7
+v YiZy6vfgtHU | Von Neumann vs Harvard architecture | Engineering Funda | English | 10
+h Two chips compared
+- Microcontroller: CPU, flash, RAM and peripherals on one chip. Cheap, low power, made for dedicated control.
+- Microprocessor: Mostly the CPU. RAM and storage are separate parts, and an MMU lets it run Linux.
+- Von Neumann: One bus carries both instructions and data, so the two cannot be fetched together.
+- Harvard: Separate paths for instructions and data. Cortex-M cores fetch code and data over separate buses.
+> STM32F446RE (microcontroller)
+>   Cortex-M4 up to 180 MHz, 512 KB flash, 128 KB RAM, timers, UART, SPI, I2C, CAN, ADC, all on the chip
+>
+> Raspberry Pi 4 (microprocessor board)
+>   four 1.5 GHz Cortex-A72 cores; RAM, SD card and USB controller are separate parts
+t Open the datasheet of your STM32F446RE and write down its flash and RAM sizes.
+e 512 KB of flash and 128 KB of RAM.
+m Saying a microcontroller is "slower" in every way. It is built for small, predictable jobs, not for running a big operating system.
+a What is the difference between a microcontroller and a microprocessor?
+@L memory-map | The memory map and registers | Cortex-M; Memory; Registers
+v TPUQ-MjA3u4 | Registers and memory map: base address, offset and bits | Inside Embedded | English | 13
+h Finding a register
+- Memory map: Flash, RAM and peripherals share one address space. On an STM32, flash starts at 0x08000000, RAM at 0x20000000 and peripherals at 0x40000000.
+- Memory-mapped I/O: A peripheral register is read and written like a variable, at its fixed address.
+- Flash and RAM: Flash keeps the program with no power. RAM loses its contents. The stack and heap live in RAM.
+- Stack and heap: The stack holds return addresses and local variables. The heap is for memory requested at run time. With no memory protection, an overflow corrupts other data silently.
+> GPIOA base address        0x40020000
+> ODR offset                0x14
+> ODR address               0x40020000 + 0x14 = 0x40020014
+>
+> #define GPIOA_ODR (*(volatile uint32_t *)0x40020014)
+> GPIOA_ODR |= (1u << 5);      // turn on PA5, the LED on a Nucleo board
+t Find the address of GPIOA_ODR in the reference manual of your chip and compare it with the one above.
+e They match: base 0x40020000 plus offset 0x14.
+m Forgetting volatile, so the compiler removes repeated reads or writes of a register.
+a Explain the stack and the heap, and what a stack overflow does on a microcontroller.
+@L startup | Reset, startup code and the bootloader | Startup; Bootloader
+v MhOba73z-dQ | How a microcontroller starts | Artful Bytes | English | 29
+v VK3UJfqfQQI | CPU boot up and the vector table | inpyjama | English | 8
+v KoRvm8IxABU | Bootloader and safe firmware updates | Engr. Yaseen Baloch | English | 2
+h From reset to main
+- Vector table: The first word holds the initial stack pointer. The second holds the address of the reset handler.
+- Reset handler: Copies .data from flash to RAM, clears .bss, sets up the clock, then calls main().
+- Bootloader: A small program that runs first. It either starts the application or receives a new one over UART, USB or a network.
+- Safe update: Check a checksum or signature, keep the old image until the new one is confirmed, and survive a power cut halfway.
+> 0x08000000: 0x20020000      initial stack pointer = top of 128 KB RAM (0x20000000 + 0x20000)
+> 0x08000004: Reset_Handler   first code that runs
+>
+> // bootloader jumping to an application stored at 0x08008000
+> uint32_t sp = *(uint32_t *)0x08008000;
+> uint32_t reset = *(uint32_t *)0x08008004;
+> __set_MSP(sp);
+> ((void (*)(void))reset)();
+t Open the .map file of one of your projects and find the address of Reset_Handler.
+e It is a flash address near 0x08000000 plus a few hundred bytes, with the lowest bit set.
+m Forgetting to move the vector table of the application with SCB->VTOR when it does not start at the beginning of flash.
+a What does a bootloader do, and how do you make a firmware update safe?
+@L clocks-wdt | Clocks and the watchdog | Clocks; Watchdog
+v Xc8D_LKhBWk | The clock configuration | STM32World | English | 26
+v AelNsnpfbcM | Watchdog: IWDG vs WWDG with examples | ControllersTech | English | 17
+h Clock and watchdog numbers
+- Sources: HSI is the internal oscillator, about 16 MHz. HSE is an external crystal. A PLL multiplies the clock up to the maximum.
+- Clock gating: Every peripheral has its own clock enable bit in RCC. With it off, registers read as zero and writes do nothing.
+- Watchdog: A counter that resets the chip if the software does not refresh it in time. It recovers from hangs.
+- Refreshing: Refresh only when the whole system is healthy, never from a timer interrupt that keeps running while the main loop is stuck.
+> PLL: HSE 8 MHz, divider M = 8, multiplier N = 360, divider P = 2
+>   8 / 8 = 1 MHz,  x 360 = 360 MHz,  / 2 = 180 MHz
+>
+> Independent watchdog: 32 kHz clock, prescaler 32, reload 1000
+>   32000 / 32 = 1000 ticks per second, so it resets after 1000 ticks = 1 s
+>
+> RCC->AHB1ENR |= RCC_AHB1ENR_GPIOAEN;     // switch on the GPIOA clock first
+t Set the watchdog of one of your projects to 2 s, refresh it in the main loop and remove the refresh to see the reset.
+e The board restarts after about 2 s once the refresh is gone.
+m Using GPIO registers before enabling the peripheral clock.
+a What does a watchdog timer do, and how should it be refreshed?
+@L power-dma | Low power modes and DMA | Low power; DMA
+v sdvI_DCeATY | Low power modes in an STM32: sleep, stop and standby | Embedded Frontier | English | 11
+v M16l_ymlfcs | Introduction to direct memory access | Intermation | English | 21
+h Average current and DMA
+- Sleep: The CPU stops and the peripherals keep running. It wakes on any interrupt.
+- Stop and standby: Stop keeps RAM and stops most clocks. Standby loses RAM and uses the least current.
+- Waking: Use a timer such as the RTC, or a pin. A delay loop keeps the CPU fully on and wastes power.
+- DMA: A controller moves data between a peripheral and memory without the CPU copying each item. Circular mode refills a buffer again and again.
+> Sensor read once a minute: 10 mA for 20 ms, then 5 uA asleep
+>   average = (10 x 0.02 + 0.005 x 59.98) / 60 = 0.0083 mA = 8.3 uA
+>   a 220 mAh coin cell lasts 220 / 0.0083 = 26400 h, about 3 years
+>
+> ADC at 1 kHz into a 100-sample buffer
+>   without DMA: 1000 interrupts per second
+>   with DMA and an interrupt on every half buffer (50 samples): 20 per second
+t Calculate the average current of your own design from its active and sleep currents.
+e A weighted average that is close to the sleep current when the duty cycle is small.
+m Forgetting the current of the sensors and the regulator, which can be larger than the sleep current of the chip.
+a Which choice saves the most power in a battery sensor that reads once a minute?
