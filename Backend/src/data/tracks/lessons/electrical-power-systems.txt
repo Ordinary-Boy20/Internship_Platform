@@ -1,0 +1,78 @@
+@L per-unit | Supply structure and per unit | Per unit
+v z_OuitzhBRg | Per unit system, part 1 | G Centrick GATE | Language not checked | 24
+v 3CIAl84z-Ac | Per unit analysis | GATE ACADEMY by Umesh Dhande | Language not checked | 28
+- Chain: Generation, step-up, transmission at high voltage, step-down, distribution.
+- Why high voltage: For the same power the current is lower, so I^2 R losses fall.
+- Per unit: actual value / base value. It removes transformer ratios from calculations.
+- Base change: Znew = Zold x (MVAnew / MVAold) x (kVold / kVnew)^2.
+> Base 100 MVA, 220 kV
+> Zbase = kV^2 / MVA = 220^2 / 100 = 484 ohm
+> a 48.4 ohm line is 0.1 pu
+t Change 0.2 pu on 50 MVA to a 100 MVA base at the same voltage.
+e 0.4 pu.
+m Mixing bases from different parts of the system.
+a Why is power transmitted at high voltage?
+@L lines | Transmission line parameters | Transmission lines
+v cbYZQRT4SAg | Capacitance of a transmission line | TechInsight | Hindi | 32
+v sHitybIcxGE | Capacitance of a transmission line, parameters | Ekeeda | English | 21
+- Parameters: Resistance, inductance, capacitance and conductance, spread along the line.
+- Models: Short (below about 80 km) series only; medium (to 250 km) pi or T; long, distributed.
+- Ferranti effect: On a long lightly loaded line the receiving voltage exceeds the sending voltage.
+- Corona: Ionisation around conductors at high voltage; bundled conductors reduce it.
+> Voltage regulation = (V no load - V full load) / V full load
+> 11.5 kV at no load, 11 kV at full load -> 4.5 %
+t Name the line model for a 150 km line.
+e Medium (pi or T).
+m Ignoring capacitance on long lines.
+a What causes the Ferranti effect and how is it limited?
+@L load-flow | Load flow | Load flow
+v 5gWgmUWoeH4 | Load flow study: Gauss Seidel method | ELECTRICAL ENGINEERING CONCEPTS | English | 11
+v 4tQtVyWs69I | Load flow analysis: Gauss Seidel and Newton Raphson | GATE ACADEMY by Umesh Dhande | Language not checked | 70
+- Purpose: Find the voltage magnitude and angle at every bus, and the power flows.
+- Bus types: Slack (V, angle known), PV (P, V known), PQ (P, Q known).
+- Methods: Gauss-Seidel is simple; Newton-Raphson converges faster; fast decoupled is quicker per step.
+- Coupling: Active power depends mainly on angle, reactive power on voltage.
+> P = V1 V2 sin(delta) / X
+> V1 = V2 = 1 pu, X = 0.5 pu, delta = 30 degrees
+> P = 0.5 / 0.5 = 1 pu
+t What is the most power this line can carry?
+e 2 pu, at 90 degrees.
+m Treating the slack bus power as known before solving.
+a Why is a slack bus needed?
+@L faults | Faults and symmetrical components | Faults
+v lTmUqiX-Nyc | Symmetrical components explained | Electrical lectures | Language not checked | 4
+- Types: Three-phase (symmetrical), line-ground (most common), line-line, double line-ground.
+- Components: Positive, negative and zero sequence sets.
+- Zero sequence: Needs a path to earth.
+- Fault current: For a three-phase fault, E / Z of the positive sequence.
+> 100 MVA base, Thevenin reactance 0.2 pu
+> fault level = 100 / 0.2 = 500 MVA
+t Find the fault level for 0.25 pu on the same base.
+e 400 MVA.
+m Including zero sequence in a line-line fault.
+a Which fault is most common and which is usually most severe?
+@L stability | Power system stability | Stability
+v mxrM2FMpUqo | The swing equation | Ekeeda | English | 16
+v G6_VtQq0J2c | Equal area criterion | Ekeeda | English | 14
+- Meaning: The ability to stay in synchronism after a disturbance.
+- Swing equation: M d2(delta)/dt2 = Pm - Pe.
+- Equal area criterion: The accelerating area must not exceed the decelerating area.
+- Improvement: Faster fault clearing, series compensation, higher voltage.
+> Pe = Pmax sin(delta),  Pmax = 2 pu, Pm = 1 pu
+> operating angle = asin(0.5) = 30 degrees
+t Find the angle for Pm = 1.732 pu.
+e 60 degrees.
+m Assuming steady state stability up to any angle.
+a How does quick fault clearing help stability?
+@L control-pf | Voltage, frequency and reactive power | Voltage and frequency
+v ubaTYzK-Tk0 | P-f and Q-V loops: real power frequency and reactive power voltage control | Simple n Easy Learning | English | 7
+v 47nR_IIDeLs | Load frequency control | Kreatryx GATE | Language not checked | 53
+- Frequency: Falls when load exceeds generation; governors respond.
+- Voltage: Mainly set by reactive power balance.
+- Devices: Shunt capacitors raise voltage; reactors lower it; STATCOM and SVC act fast.
+- Droop: Sets how generators share a change in load.
+> 4 % droop, 50 Hz: a full load change shifts frequency by 2 Hz
+t What must happen to generation if frequency is rising?
+e It must be reduced.
+m Controlling voltage with active power.
+a How is grid frequency kept near 50 Hz?

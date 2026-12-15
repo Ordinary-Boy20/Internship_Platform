@@ -1,0 +1,35 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  content:
+    name: Content and frontend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            Backend/package-lock.json
+            Frontend/package-lock.json
+      - name: Install backend
+        working-directory: Backend
+        run: npm ci
+      - name: Check lessons, questions and roadmaps
+        working-directory: Backend
+        run: npm run check:content
+      - name: Install frontend
+        working-directory: Frontend
+        run: npm ci
+      - name: Lint frontend
+        working-directory: Frontend
+        run: npm run lint
+      - name: Build frontend
+        working-directory: Frontend
+        run: npm run build

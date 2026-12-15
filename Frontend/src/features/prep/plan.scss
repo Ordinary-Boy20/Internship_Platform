@@ -73,3 +73,9 @@
 .co-topics { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px;
   li { display: grid; gap: 2px; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 9px; } a { color: #2453a6; text-decoration: none; } }
 @media (max-width: 860px) { .co-columns { grid-template-columns: 1fr; } }
+
+.cr-form { display: grid; gap: 10px; label { display: grid; gap: 4px; font-weight: 600; } input { padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; } }
+.cr-chips { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 8px; li { background: #eef3fb; border-radius: 999px; padding: 4px 12px; font-size: 0.9rem; em { color: #64748b; font-style: normal; font-size: 0.8rem; } } }
+.cr-filter { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; button { padding: 5px 12px; } }
+.cr-src { display: inline-flex; gap: 4px; a { background: #e2e8f0; color: #1e3a8a; border-radius: 6px; padding: 0 6px; font-size: 0.78rem; text-decoration: none; &:hover { background: #cbd5e1; } } }
+.cr-sources { padding-left: 22px; margin: 0; li { margin-bottom: 4px; overflow-wrap: anywhere; } }

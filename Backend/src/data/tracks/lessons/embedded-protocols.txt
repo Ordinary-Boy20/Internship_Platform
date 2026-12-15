@@ -1,0 +1,99 @@
+@L uart | UART | UART; UART throughput
+v nTDAXs9jiGA | UART explained, part 1 | 5 Minutes Engineering | Hindi | 5
+v beJZ5J-Ged0 | UART protocol: data format, configuration, pros and cons | Engineering Funda | English | 10
+h Frames and speed
+- Asynchronous: There is no clock line. Both sides agree on a baud rate and on the frame format in advance.
+- Frame 8N1: One start bit, eight data bits, no parity, one stop bit. That is 10 bits for each byte.
+- Wiring: Cross the lines, so the TX of one side goes to the RX of the other, and join the grounds.
+- Errors: A baud rate that is off by more than a few percent gives framing errors and garbage.
+> 115200 baud, 8N1
+>   115200 / 10 = 11520 bytes per second
+>   a 64-byte message takes 64 / 11520 = 5.6 ms
+>
+> baud error with a 16 MHz clock and 16x oversampling
+>   divider = 16 000 000 / (16 x 115200) = 8.68, stored as 8 + 11/16 = 8.6875
+>   real baud = 16 000 000 / (16 x 8.6875) = 115108, an error of -0.08 %
+>
+> HAL_UART_Transmit(&huart2, (uint8_t *)"hello\r\n", 7, 100);
+t Send a line from your board to a serial terminal on the PC at 115200 baud, then change the terminal to 9600 and watch what appears.
+e Readable text at the matching speed, garbage at the wrong one.
+m Connecting RX to RX, or a 5 V UART directly to a 3.3 V pin.
+a Compare UART with SPI and I2C. How fast can 115200 baud transfer data?
+@L i2c | I2C | I2C; I2C acknowledge; I2C addressing; I2C debugging
+v j9yx8LOslng | I2C introduction: the protocol | Texas Instruments | English | 16
+v Ag60R0ZNyvk | I2C protocol: basics, interface, clock stretching | Engineering Funda | English | 14
+h One read, byte by byte
+- Wires: SDA and SCL only, both open-drain with pull-up resistors. Many devices share them.
+- Address: Seven bits, so 128 values, some reserved. The eighth bit of the first byte says write or read.
+- Acknowledge: After each byte the receiver holds SDA low during the ninth clock. A high line means not acknowledged.
+- Pull-ups: Too weak and the edges are slow; too strong and a device cannot pull the line low. Typical values are 2.2 k to 10 k.
+> read the chip ID of a BME280 sensor at address 0x76
+>   START, 0xEC (0x76 << 1, write), ACK, 0xD0 (register), ACK,
+>   repeated START, 0xED (read), ACK, data 0x60, NACK, STOP
+>
+> rise time of the line = 0.8473 x R x C = 0.8473 x 4700 x 100 pF = 398 ns
+> the limit for 100 kHz is 1000 ns, so 4.7 k is fine
+>
+> HAL_I2C_Mem_Read(&hi2c1, 0x76 << 1, 0xD0, 1, &id, 1, 100);
+t Write a bus scan that tries every address from 1 to 127 and prints those that answer.
+e Your sensor appears at its documented address.
+m Passing the 7-bit address to a function that expects it already shifted, or the other way round.
+a An I2C sensor does not respond. How do you find the fault?
+@L spi | SPI | SPI; SPI modes
+v DOuB2zvE18U | SPI protocol: basics, working, modes | Engineering Funda | English | 11
+v R_moFyqDONg | SPI: wires, slave select, CPOL/CPHA modes, transfer time | Finite State of Mind | English | 7
+h Four wires and four modes
+- Lines: SCLK, MOSI, MISO and one chip select for each slave. It is full duplex, since data goes both ways on every clock.
+- Speed: Several MHz and more, which suits displays, flash chips and fast sensors.
+- Modes: CPOL is the idle level of the clock. CPHA picks the clock edge that samples data. Master and slave must use the same mode.
+- Chip select: Pull it low for the whole transaction and release it afterwards.
+> mode 0: CPOL 0, CPHA 0      mode 1: CPOL 0, CPHA 1
+> mode 2: CPOL 1, CPHA 0      mode 3: CPOL 1, CPHA 1
+>
+> a 16-bit transfer at 8 MHz takes 16 / 8 000 000 = 2 us
+>
+> HAL_GPIO_WritePin(CS_GPIO_Port, CS_Pin, GPIO_PIN_RESET);
+> HAL_SPI_TransmitReceive(&hspi1, tx, rx, 2, 100);
+> HAL_GPIO_WritePin(CS_GPIO_Port, CS_Pin, GPIO_PIN_SET);
+t Connect MOSI to MISO with a wire and check that what you send comes back.
+e The received bytes equal the sent bytes.
+m Choosing the wrong mode, so the bytes arrive shifted or inverted.
+a What do CPOL and CPHA set in SPI?
+@L can | CAN bus | CAN; CAN physical layer
+v egS-FNndwME | How arbitration works in CAN | TechVedas .learn | English | 6
+v JZSCzRT9TTo | CAN bus: serial communication, how it works | Electronoobs | English | 11
+h Winning the bus
+- Differential pair: CANH and CANL, which makes the bus robust against noise in cars and factories.
+- Termination: A 120 ohm resistor at each end. With power off, you measure about 60 ohms between CANH and CANL.
+- Arbitration: When two nodes start together, the lower identifier wins, because a dominant bit (0) overrides a recessive bit (1). The winner continues with no loss.
+- Frame: Identifier, data of up to 8 bytes, a CRC and an acknowledge. Errors are detected and the frame is sent again.
+> node A sends id 0x123 = 001 0010 0011
+> node B sends id 0x120 = 001 0010 0000
+>   the bits are equal until the last two; A sends 1, B sends 0
+>   the bus shows 0, so A stops and B carries on
+>
+> a standard frame with 8 data bytes is 108 bits before bit stuffing
+>   at 500 kbit/s one bit is 2 us, so about 216 us
+t Draw the arbitration of three identifiers of your choice, bit by bit.
+e The lowest identifier survives to the end.
+m Missing one terminator, or using 120 ohms in the middle of the bus.
+a How does CAN decide which node wins when two nodes start transmitting together?
+@L choose-proto | Choosing a protocol and making your own reliable | Comparison; UART, SPI and I2C; Reliability
+h A frame you can trust
+- UART: Two wires, point to point, simple and slow. Good for consoles and modules.
+- SPI: Fast, full duplex, more pins. Good for displays, flash and fast sensors on the same board.
+- I2C: Two shared wires and addresses, slow, cheap in pins. Good for many small sensors.
+- CAN: Robust, multi-node, built-in arbitration and error checking. Good for vehicles and industry.
+- Your own protocol: A start marker, a length, a payload and a CRC. Acknowledge, retransmit after a timeout, and drop a partial frame after a gap.
+> frame:  0xAA | length | payload ... | CRC-8
+>
+> uint8_t crc8(const uint8_t *p, int n) {
+>     uint8_t crc = 0;
+>     while (n--) { crc ^= *p++; for (int i = 0; i < 8; i++) crc = (crc & 0x80) ? (crc << 1) ^ 0x07 : crc << 1; }
+>     return crc;
+> }
+> crc8("123456789", 9) = 0xF4
+t Add the frame and the CRC to your UART link, flip one bit by hand and check that the receiver rejects the frame.
+e The corrupted frame is dropped and the good ones are accepted.
+m Trusting the length field before checking the CRC, so a corrupted length makes the receiver wait for ever.
+a How do you make a serial protocol of your own reliable?

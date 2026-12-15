@@ -88,11 +88,35 @@ const TRACKS = [
     {
         key: "electrical",
         name: "Core Electrical",
-        blurb: "The electrical subjects asked in core company tests and interviews, taught with worked examples. Network theory is the first one.",
+        blurb: "The electrical subjects asked in core company tests and interviews, taught with worked examples, with a roadmap for GATE and public sector jobs.",
         groups: [
             {
-                name: "Subjects",
-                modules: [{ key: "network-theory", name: "Network theory" }],
+                name: "Foundations",
+                modules: [
+                    { key: "network-theory", name: "Network theory" },
+                    { key: "signals-systems", name: "Signals and systems" },
+                    { key: "electromagnetics", name: "Electromagnetics" },
+                    { key: "measurements", name: "Measurements" },
+                ],
+            },
+            {
+                name: "Power",
+                modules: [
+                    { key: "machines", name: "Electrical machines" },
+                    { key: "power-systems", name: "Power systems" },
+                    { key: "protection", name: "Protection and switchgear" },
+                    { key: "power-electronics", name: "Power electronics" },
+                    { key: "renewables", name: "Renewable energy and grid" },
+                ],
+            },
+            {
+                name: "Electronics and control",
+                modules: [
+                    { key: "analog", name: "Analog electronics" },
+                    { key: "digital", name: "Digital electronics" },
+                    { key: "microprocessors", name: "Microprocessors" },
+                    { key: "control", name: "Control systems" },
+                ],
             },
         ],
         tests: [
@@ -100,6 +124,11 @@ const TRACKS = [
                 key: "network-written", name: "Network theory test", minutes: 25,
                 about: "15 questions from the subject.",
                 sections: [["network-theory", 15]],
+            },
+            {
+                key: "core-mixed", name: "Core electrical mixed test", minutes: 45,
+                about: "39 questions, three from each subject.",
+                sections: [["network-theory", 3], ["signals-systems", 3], ["electromagnetics", 3], ["measurements", 3], ["machines", 3], ["power-systems", 3], ["protection", 3], ["power-electronics", 3], ["renewables", 3], ["analog", 3], ["digital", 3], ["microprocessors", 3], ["control", 3]],
             },
         ],
         projects: [],

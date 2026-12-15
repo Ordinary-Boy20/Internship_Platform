@@ -206,3 +206,13 @@ export const toggleTaskAPI = async (id, taskId, done) => (await api.patch(`/prep
 export const deletePlanAPI = async (id) => (await api.delete(`/prep/plans/${id}`)).data.data;
 
 export const getCompanyAPI = async (slug) => (await api.get(`/prep/companies/${slug}`)).data.data;
+
+export async function getCompanyInsightsAPI(company) {
+    const response = await api.get("/prep/company-insights", { params: { company } });
+    return response.data.data;
+}
+
+export async function buildCompanyInsightsAPI(company, refresh = false) {
+    const response = await api.post("/prep/company-insights", { company, refresh }, { timeout: 90000 });
+    return response.data.data;
+}

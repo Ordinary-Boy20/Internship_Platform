@@ -4,7 +4,7 @@ import axios from "axios";
 const api = axios.create({
     // A production build is served by the backend itself, so "/api" on the same site;
     // in development the backend runs separately on port 3000.
-    baseURL: import.meta.env.VITE_API_URL || (import.meta.env.PROD ? "/api" : "http://localhost:3000/api"),
+    baseURL: import.meta.env.VITE_API_URL || "/api",
     withCredentials: true
 });
 

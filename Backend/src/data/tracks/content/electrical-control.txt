@@ -1,0 +1,122 @@
+@Q Transfer function
+With forward gain 5 and unity negative feedback, what is the closed loop gain?
++ 5/6
+- 5
+- 5/4
+- 1/5
+= G / (1 + G).
+@Q Time response
+What damping gives the fastest response without overshoot?
++ z = 1
+- z = 0
+- z = 0.2
+- z = 5
+= Critical damping.
+@Q Steady state error
+A type 1 system has what steady state error for a step input?
++ Zero
+- Infinite
+- 1 / Kv
+- 1
+= The integrator drives it to zero, if stable.
+@Q Routh Hurwitz
+Sign changes in the first column of the Routh table count what?
++ Roots in the right half plane
+- Roots in the left half plane
+- Zeros of the system
+- Poles at infinity
+= Each change marks one unstable root.
+@Q Frequency response
+What slope does one simple pole add to a Bode magnitude plot?
++ -20 dB per decade
+- +20 dB per decade
+- -40 dB per decade
+- -6 dB per decade
+= Equivalent to about -6 dB per octave.
+@Q Controllers
+Which action mainly removes steady state error?
++ Integral
+- Derivative
+- Proportional
+- None
+= It keeps acting while any error remains.
+@Q Transfer function
+What are the poles of G(s) = 1 / ((s + 1)(s + 2))?
++ -1 and -2
+- 1 and 2
+- -1 and 2
+- 0 and -3
+= The poles are the roots of the denominator.
+@Q Transfer function
+An open loop G(s) = 10 / (s + 1) is used with unity negative feedback. What is the closed loop transfer function?
++ 10 / (s + 11)
+- 10 / (s + 9)
+- 1 / (s + 11)
+- 10 / (s + 1)
+= G / (1 + G) = 10 / (s + 1 + 10).
+@Q Time response
+A second order system has a natural frequency of 10 rad/s and a damping ratio of 0.5. What is its damped frequency?
++ 8.66 rad/s
+- 5 rad/s
+- 10 rad/s
+- 7.07 rad/s
+= wd = wn x root(1 - 0.25) = 10 x 0.866.
+@Q Time response
+What is the peak overshoot of a second order system with a damping ratio of 0.5?
++ About 16 %
+- About 5 %
+- About 30 %
+- About 50 %
+= exp(-pi x 0.5 / root(1 - 0.25)) = exp(-1.81) = 0.163.
+@Q Steady state error
+A type 1 system has Kv = 10. What is the steady state error for a unit ramp input?
++ 0.1
+- 0
+- 10
+- Infinity
+= The error is 1 / Kv.
+@Q Steady state error
+A type 0 system has Kp = 4. What is the steady state error for a unit step?
++ 0.2
+- 0.25
+- 0
+- 4
+= The error is 1 / (1 + Kp) = 1 / 5.
+@Q Routh Hurwitz
+Is the system with characteristic equation s^3 + 2s^2 + 3s + 1 = 0 stable?
++ Yes, all roots are in the left half plane
+- No, one root is in the right half plane
+- It is marginally stable
+- It cannot be told
+= The first column of the Routh table is 1, 2, 2.5 and 1, with no sign change.
+@Q Routh Hurwitz
+Is the system with characteristic equation s^3 + 3s + 2 = 0 stable?
++ No, because the s^2 coefficient is zero
+- Yes, all coefficients are positive
+- Yes, because it has three terms
+- It is always marginally stable
+= For stability all coefficients must be present and positive. A missing power means at least one root is not in the left half plane.
+@Q Frequency response
+At which frequency is the gain margin measured?
++ The phase crossover frequency, where the phase is -180 degrees
+- The gain crossover frequency
+- Zero frequency
+- The resonant peak
+= The gain margin is how much the gain can rise at that frequency before the loop becomes unstable.
+@Q Frequency response
+A system is G(s) = 100 / (s + 10). What is its DC gain in decibels?
++ 20 dB
+- 40 dB
+- 10 dB
+- 100 dB
+= At s = 0 the gain is 100 / 10 = 10, and 20 log10(10) = 20.
+@Q Controllers
+What does derivative action in a PID controller respond to?
++ The rate of change of the error
+- The sum of past errors
+- The size of the error only
+- The set point only
+= It anticipates the error, which adds damping but amplifies noise.
+@Q Controllers
+How does the Ziegler-Nichols closed loop method tune a PID controller?
+= With only proportional action, raise the gain until the output oscillates steadily. Note that gain Ku and the oscillation period Pu. For a PID controller use Kp = 0.6 Ku, Ti = Pu / 2 and Td = Pu / 8. It gives a fast but oscillatory response, so the values are usually trimmed afterwards.

@@ -133,7 +133,7 @@ const Lessons = ({ track, module, lessons, items, done, doubtHelper, index, setI
                     <>
                         <h3>Your task</h3>
                         <ol>{lesson.tasks.map((t) => <li key={t}>{t}</li>)}</ol>
-                        <p><b>You should see:</b> {lesson.expect}</p>
+                        <p><b>{lesson.example.title ? "Check your answer:" : "You should see:"}</b> {lesson.expect}</p>
                     </>
                 )}
 

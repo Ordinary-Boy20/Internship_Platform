@@ -172,6 +172,7 @@ module.exports = [
         ask: "What is aliasing, and how do you prevent it?",
     }),
     lesson("power", "Powering a board: regulators and current", ["Power"], {
+        videos: [video("lHK--OKijkQ", "LDOs vs switching regulators", "Altium Academy", "English", 15), video("giGRrODKJSE", "Buck converter vs linear regulator", "ElectronFun.com", "English", 7)],
         points: [
             ["Regulator", "Keeps a steady voltage while input and load change."],
             ["Linear (LDO)", "Simple and quiet. It burns the extra voltage as heat: P = (Vin - Vout) x I. Dropout is the smallest Vin - Vout it can work with."],
@@ -215,6 +216,7 @@ module.exports = [
         ask: "Your sensor does not answer. What do you measure first, and in what order?",
     }),
     lesson("datasheet", "Reading a datasheet", ["Datasheets"], {
+        videos: [video("1EXXqWweTkI", "How to read a datasheet", "Phil's Lab", "English", 22), video("iYkmvAzwgDE", "How to read a datasheet like an embedded engineer", "JLabs", "English", 5)],
         points: [
             ["First page", "What the part does and its main numbers."],
             ["Absolute maximum ratings", "Exceed these and the part may be damaged. They are not the operating values."],

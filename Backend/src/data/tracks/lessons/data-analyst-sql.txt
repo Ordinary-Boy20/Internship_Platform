@@ -1,0 +1,78 @@
+@L select | Tables, keys and filtering | Filtering; Keys
+v yE6tIle64tU | SQL full course | CodeWithHarry | Hindi | 238
+h SQL
+- Table: Rows and columns. A primary key identifies a row; a foreign key points to another table.
+- WHERE: Filters rows.
+- ORDER BY and LIMIT: Sort and cut the result.
+- IN, BETWEEN, LIKE: Common filter forms.
+> CREATE TABLE emp (id INTEGER PRIMARY KEY, name TEXT, dept TEXT, salary INTEGER);
+> INSERT INTO emp VALUES (1,'Asha','IT',60000), (2,'Ravi','HR',45000),
+>                        (3,'Meena','IT',75000), (4,'John','HR',45000);
+> SELECT name FROM emp WHERE dept = 'IT' AND salary > 65000;
+t Run this in an online SQL editor, then list employees ordered by salary, highest first.
+e The query returns Meena; ordered: Meena, Asha, then Ravi and John.
+m Writing = 'IT%' instead of LIKE 'IT%'.
+a Difference between a primary key and a foreign key?
+@L group | Aggregation and the order of execution | Counting; Order of execution
+v SvJLXj05cow | Group By and Having Clause in SQL | Rishabh Mishra | Hindi | 11
+v wP2giPPgwqI | How an SQL query executes: order of execution | Gate Smashers | Language not checked | 7
+h SQL
+- COUNT: COUNT(*) counts rows; COUNT(column) skips NULLs.
+- GROUP BY: One result row per group.
+- HAVING: Filters groups; WHERE filters rows.
+- Order: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT.
+> CREATE TABLE emp (dept TEXT, salary INTEGER);
+> INSERT INTO emp VALUES ('IT',60000), ('HR',45000), ('IT',75000), ('HR',45000);
+> SELECT dept, COUNT(*), AVG(salary) FROM emp
+> GROUP BY dept HAVING AVG(salary) > 50000;
+t Change HAVING to show departments with at least two people.
+e The first query returns IT, 2, 67500; with COUNT(*) >= 2 both departments.
+m Using an aggregate inside WHERE.
+a Difference between WHERE and HAVING?
+@L joins | Joins and NULL | Joins; NULL
+v H6988OpZKTU | SQL joins for beginners | Rishabh Mishra | Hindi | 21
+h SQL
+- INNER JOIN: Only rows that match in both.
+- LEFT JOIN: All left rows; NULL where there is no match.
+- NULL: Unknown. Test with IS NULL, never = NULL.
+- COALESCE: Replaces NULL with a value.
+> CREATE TABLE dept (id INTEGER, name TEXT);
+> CREATE TABLE emp (name TEXT, dept_id INTEGER);
+> INSERT INTO dept VALUES (1,'IT'), (2,'HR');
+> INSERT INTO emp VALUES ('Asha',1), ('Ravi',NULL);
+> SELECT emp.name, COALESCE(dept.name,'none')
+> FROM emp LEFT JOIN dept ON dept.id = emp.dept_id;
+t Change it to an INNER JOIN and explain the difference.
+e LEFT JOIN returns Asha IT and Ravi none; INNER JOIN drops Ravi.
+m Putting a condition on the right table in WHERE, which turns a LEFT JOIN into an inner one.
+a Explain the types of join with an example.
+@L dupes | Duplicates and the second highest | Duplicates; Second highest
+v ZI1EExQ_3uA | SQL interview questions: 2nd highest salary | eduKaksha Tech | Hindi | 5
+v Hfwg9M02478 | Top 10 SQL interview questions: joins, second highest salary, duplicates | Aditya - AI, ML & Data Jobs | Hindi | 11
+h SQL
+- Find duplicates: GROUP BY the column and keep COUNT(*) > 1.
+- DISTINCT: Removes repeated rows from a result.
+- Second highest: The maximum below the maximum.
+- Ties: Decide whether equal values count once.
+> CREATE TABLE emp (name TEXT, salary INTEGER);
+> INSERT INTO emp VALUES ('Asha',60000), ('Ravi',45000), ('Meena',75000), ('Asha',60000);
+> SELECT MAX(salary) FROM emp WHERE salary < (SELECT MAX(salary) FROM emp);
+t Write the query that lists names appearing more than once.
+e The second highest is 60000; the duplicate name is Asha.
+m Using LIMIT 1 OFFSET 1 without DISTINCT when there are ties.
+a How do you delete duplicate rows but keep one?
+@L window | Window functions and indexes | Window functions; Indexes
+v S1do1EeA7ng | SQL window functions with examples | Rishabh Mishra | Hindi | 21
+h SQL
+- OVER: Computes across related rows without collapsing them.
+- PARTITION BY: Restarts the calculation per group.
+- Ranking: ROW_NUMBER is unique, RANK leaves gaps, DENSE_RANK does not.
+- Index: Speeds reads on a column; costs space and slower writes.
+> CREATE TABLE emp (name TEXT, dept TEXT, salary INTEGER);
+> INSERT INTO emp VALUES ('Asha','IT',60000), ('Meena','IT',75000), ('Ravi','HR',45000);
+> SELECT name, RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS r
+> FROM emp ORDER BY dept, r;
+t Add a running total of salary with SUM(salary) OVER (ORDER BY salary).
+e Ravi 1, Meena 1, Asha 2.
+m Filtering on a window result in WHERE; wrap it in a subquery.
+a When would an index not help?

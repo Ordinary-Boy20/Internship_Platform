@@ -1,0 +1,122 @@
+@Q Number systems
+What is the 8-bit two's complement of 1?
++ 11111111 represents -1
+- 10000001 represents -1
+- 00000001 represents -1
+- 11111110 represents -1
+= Invert 00000001 and add 1.
+@Q Logic gates
+By De Morgan's law, (A + B)' equals what?
++ A' B'
+- A' + B'
+- A B
+- (AB)'
+= Break the bar and change the operator.
+@Q Karnaugh map
+Which group size is not allowed in a K-map?
++ 6
+- 2
+- 4
+- 8
+= Sizes are powers of two.
+@Q Combinational circuits
+How many outputs has a 3 to 8 decoder active at one time?
++ One
+- Three
+- Eight
+- None
+= It selects one line.
+@Q Sequential circuits
+What does a JK flip-flop do when J = K = 1?
++ Toggles
+- Resets
+- Sets
+- Holds
+= It inverts on each clock.
+@Q Memory
+Which memory needs refreshing?
++ DRAM
+- SRAM
+- Flash
+- ROM
+= Its charge leaks away.
+@Q Number systems
+What is decimal 45 in binary?
++ 101101
+- 110101
+- 101011
+- 100111
+= 45 = 32 + 8 + 4 + 1.
+@Q Number systems
+What is hexadecimal 3F in decimal?
++ 63
+- 31
+- 48
+- 15
+= 3 x 16 + 15.
+@Q Logic gates
+When is the output of an XOR gate high?
++ When the inputs differ
+- When both inputs are high
+- When both inputs are low
+- Always
+= XOR gives 1 for an odd number of 1 inputs.
+@Q Logic gates
+Why is the NAND gate called universal?
++ Every other gate can be built from NAND gates alone
+- It is the fastest gate
+- It uses the least power
+- It has three inputs
+= For example a NAND with its inputs joined is a NOT, and NOT followed by NAND gives AND.
+@Q Karnaugh map
+A function of A, B and C is 1 for minterms 0, 1, 2 and 3 (A is the most significant bit). What does it simplify to?
++ A'
+- A
+- B'
+- 1
+= These are exactly the four cells where A = 0, so they form one group.
+@Q Karnaugh map
+How many cells does a K-map for four variables have?
++ 16
+- 8
+- 4
+- 32
+= 2 to the power 4.
+@Q Combinational circuits
+A full adder has A = 1, B = 1 and carry in = 1. What are the sum and the carry out?
++ Sum 1, carry 1
+- Sum 0, carry 1
+- Sum 1, carry 0
+- Sum 0, carry 0
+= 1 + 1 + 1 = 3, which is binary 11.
+@Q Combinational circuits
+How many select lines does a 4 to 1 multiplexer need?
++ 2
+- 4
+- 1
+- 3
+= Two lines choose between 2^2 = 4 inputs.
+@Q Sequential circuits
+What is the highest count of a 4-bit binary up counter?
++ 15
+- 16
+- 8
+- 4
+= It counts 0 to 15, which is 16 states.
+@Q Sequential circuits
+A D flip-flop has its D input connected to its own Q-bar output. What does it do?
++ Toggles on every clock edge (divides the frequency by two)
+- Holds its value
+- Resets itself
+- Always sets
+= Each clock edge loads the opposite of the current state.
+@Q Memory
+A memory chip has 12 address lines and 8 data lines. What is its capacity?
++ 4 KB
+- 12 bytes
+- 96 bytes
+- 8 KB
+= 2^12 = 4096 locations of 8 bits.
+@Q Memory
+Compare SRAM and DRAM.
+= SRAM stores a bit in a flip-flop of about six transistors. It is fast, needs no refresh and is used for caches, but it is large and costly. DRAM stores a bit as a charge on a capacitor with one transistor, so it is dense and cheap, but the charge leaks and must be refreshed every few milliseconds. It is used for main memory.

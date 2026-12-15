@@ -82,8 +82,12 @@ const Roadmap = () => {
                 <ol className="track-list">{data.method.map((m) => <li key={m}>{m}</li>)}</ol>
                 <h3>A week</h3>
                 <List items={data.weekly} />
-                <h3>What you need</h3>
-                <List items={data.hardware} />
+                {data.hardware && (
+                    <>
+                        <h3>What you need</h3>
+                        <List items={data.hardware} />
+                    </>
+                )}
             </section>
 
             {data.stages.map((stage, index) => {
@@ -122,7 +126,7 @@ const Roadmap = () => {
             })}
 
             <section className="prep-card">
-                <h2>Three projects that prove it</h2>
+                <h2>Projects that prove it</h2>
                 {data.projects.map((p, i) => (
                     <div key={p.id} className="track-stage__body">
                         <h3>{i + 1}. {p.title}</h3>
@@ -135,18 +139,20 @@ const Roadmap = () => {
                 ))}
             </section>
 
-            <section className="prep-card">
-                <h2>What companies ask for</h2>
-                <p className="muted small">Drawn from recent job descriptions, many for experienced roles. Check the current posting before you apply.</p>
-                <div className="track-table">
-                    <table>
-                        <thead><tr><th>Company</th><th>Core skills</th><th>Stands out</th></tr></thead>
-                        <tbody>
-                            {data.companies.map(([name, core, extra]) => <tr key={name}><td>{name}</td><td>{core}</td><td>{extra}</td></tr>)}
-                        </tbody>
-                    </table>
-                </div>
-            </section>
+            {data.companies && (
+                <section className="prep-card">
+                    <h2>What companies ask for</h2>
+                    <p className="muted small">Drawn from recent job descriptions, many for experienced roles. Check the current posting before you apply.</p>
+                    <div className="track-table">
+                        <table>
+                            <thead><tr><th>Company</th><th>Core skills</th><th>Stands out</th></tr></thead>
+                            <tbody>
+                                {data.companies.map(([name, core, extra]) => <tr key={name}><td>{name}</td><td>{core}</td><td>{extra}</td></tr>)}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            )}
         </main>
     );
 };
