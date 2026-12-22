@@ -3,8 +3,9 @@ const mongoose = require("mongoose");
 // What public posts say about interviewing at one company: questions and skills with how many posts mention them.
 // Only short questions and links are kept, never whole posts. The record deletes itself when it expires.
 const companyInsightSchema = new mongoose.Schema({
-    key: { type: String, required: true, unique: true, trim: true, maxlength: 60 },
+    key: { type: String, required: true, unique: true, trim: true, maxlength: 130 },
     company: { type: String, required: true, trim: true, maxlength: 60 },
+    role: { type: String, trim: true, maxlength: 60, default: "" },
     status: { type: String, enum: ["ready", "empty"], default: "ready" },
     questions: [{ _id: false, text: String, round: String, topic: String, count: Number, sources: [Number] }],
     skills: [{ _id: false, name: String, count: Number, sources: [Number] }],

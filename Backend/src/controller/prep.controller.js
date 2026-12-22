@@ -8,6 +8,7 @@ const resumeBuilder = require("../services/resumeBuilder.service");
 const resumeAi = require("../services/resumeAi.service");
 const planService = require("../services/plan.service");
 const companyInsights = require("../services/companyInsight.service");
+const commService = require("../services/comm.service");
 const { APTITUDE_SECTIONS } = require("../data/aptitudeQuestions");
 const { PREP_COMPANIES, PREP_TOPICS_BY_TRACK, STORY_TAGS } = require("../config/prepCatalog");
 const { STUDY_RESOURCES } = require("../config/studyResources");
@@ -49,14 +50,39 @@ async function getProgress(req, res, next) {
 
 async function getCompanyInsights(req, res, next) {
     try {
-        return res.status(200).json({ success: true, data: await companyInsights.getInsightService(req.query.company) });
+        return res.status(200).json({ success: true, data: await companyInsights.getInsightService(req.query.company, req.query.role) });
     } catch (err) { next(err); }
 }
 
 async function buildCompanyInsights(req, res, next) {
     try {
-        const data = await companyInsights.buildInsightService(req.body?.company, { refresh: Boolean(req.body?.refresh) });
+        const data = await companyInsights.buildInsightService(req.body?.company, { role: req.body?.role, refresh: Boolean(req.body?.refresh) });
         return res.status(200).json({ success: true, data });
+    } catch (err) { next(err); }
+}
+
+async function commToday(req, res, next) {
+    try {
+        return res.status(200).json({ success: true, data: await commService.getTodayService(req.user, req.query) });
+    } catch (err) { next(err); }
+}
+
+async function commSummary(req, res, next) {
+    try {
+        return res.status(200).json({ success: true, data: await commService.getSummaryService(req.user, req.query.day) });
+    } catch (err) { next(err); }
+}
+
+async function commCreate(req, res, next) {
+    try {
+        return res.status(201).json({ success: true, message: "Answer saved", data: await commService.createEntryService(req.user, req.body) });
+    } catch (err) { next(err); }
+}
+
+async function commDelete(req, res, next) {
+    try {
+        await commService.deleteEntryService(req.user, req.params.id);
+        return res.status(200).json({ success: true, message: "Entry deleted" });
     } catch (err) { next(err); }
 }
 
@@ -299,7 +325,7 @@ async function renderResume(req, res, next) {
     } catch (err) { next(err); }
 }
 
-module.exports = { getCompany, getCompanyInsights, buildCompanyInsights,
+module.exports = { getCompany, commToday, commSummary, commCreate, commDelete, getCompanyInsights, buildCompanyInsights,
     createPlan, listPlans, getPlan, updatePlan, toggleTask, deletePlan, aiResumeSummary, aiResumeBullets, tailorResume, importResume, listResumes, createResume, getResume, updateResume, deleteResume, renderResume,
     extractExperience, saveExperience, listExperiences, getExperience, deleteExperience,
     startAptitudeTest, submitAptitudeTest, getAptitudeTest, listAptitudeTests,

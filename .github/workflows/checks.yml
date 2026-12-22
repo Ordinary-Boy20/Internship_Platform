@@ -24,6 +24,9 @@ jobs:
       - name: Check lessons, questions and roadmaps
         working-directory: Backend
         run: npm run check:content
+      - name: Unit tests
+        working-directory: Backend
+        run: npm test
       - name: Install frontend
         working-directory: Frontend
         run: npm ci

@@ -19,6 +19,7 @@ const Sources = ({ ids, sources }) => (
 const CompanyResearch = () => {
     const [params, setParams] = useSearchParams();
     const [name, setName] = useState(params.get("company") || "");
+    const [role, setRole] = useState(params.get("role") || "");
     const [data, setData] = useState(null);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState("");
@@ -35,10 +36,11 @@ const CompanyResearch = () => {
         e.preventDefault();
         const company = name.trim();
         if (company.length < 2) return setError("Enter a company name");
-        setParams({ company });
+        const wanted = role.trim();
+        setParams(wanted ? { company, role: wanted } : { company });
         run(async () => {
-            const saved = await getCompanyInsightsAPI(company);
-            return saved.status === "none" ? buildCompanyInsightsAPI(company) : saved;
+            const saved = await getCompanyInsightsAPI(company, wanted);
+            return saved.status === "none" ? buildCompanyInsightsAPI(company, wanted) : saved;
         });
     };
 
@@ -50,7 +52,7 @@ const CompanyResearch = () => {
             <header className="pl-top">
                 <div>
                     <h1>Company research</h1>
-                    <p className="muted">See what students say they were asked at a company, and which skills come up. It reads public Reddit posts and web results, and every item links to where it was seen.</p>
+                    <p className="muted">See what students say they were asked at a company, and which skills come up. It searches public web pages, and every item links to where it was seen.</p>
                 </div>
                 <span className="pl-links"><Link to="/student/plans" className="pl-link">Job plans</Link></span>
             </header>
@@ -59,21 +61,24 @@ const CompanyResearch = () => {
                 <label>Company name
                     <input value={name} maxLength={60} onChange={(e) => setName(e.target.value)} placeholder="e.g. Tata Power, Accenture, Bosch" />
                 </label>
-                <button type="submit" className="pl-primary" disabled={busy}>{busy ? "Reading posts (up to a minute)..." : "Find"}</button>
+                <label>Role or branch (optional)
+                    <input value={role} maxLength={60} onChange={(e) => setRole(e.target.value)} placeholder="e.g. electrical GET, embedded engineer, data analyst" />
+                </label>
+                <button type="submit" className="pl-primary" disabled={busy}>{busy ? "Searching (this can take two minutes)..." : "Find"}</button>
                 <span className="pl-hint">LinkedIn is not searched: it does not allow it. Paste a LinkedIn job post into a job plan instead.</span>
             </form>
             {error && <p className="alert alert-error" role="alert">{error}</p>}
 
             {data && data.status === "none" && (
-                <p className="alert">{data.canBuild ? "Nothing saved for this company yet." : "Company research is not set up on this server yet (it needs the AI key and a Reddit or web search key)."}</p>
+                <p className="alert">{data.canBuild ? "Nothing saved for this company yet." : "Company research is not set up on this server yet (it needs an AI key and a Groq, Reddit or Brave search key)."}</p>
             )}
 
             {data && data.status !== "none" && (
                 <section className="pl-card" aria-label="Research results">
-                    <h2>{data.company}</h2>
+                    <h2>{data.company}{data.role ? ` · ${data.role}` : ""}</h2>
                     <p className="pl-hint">
                         From {data.postCount} public post{data.postCount === 1 ? "" : "s"}, checked {when(data.fetchedAt)}. These are what strangers wrote online, not official, and they can be wrong or old.{" "}
-                        <button type="button" className="pl-secondary" disabled={busy} onClick={() => run(() => buildCompanyInsightsAPI(data.company, true))}>Refresh</button>
+                        <button type="button" className="pl-secondary" disabled={busy} onClick={() => run(() => buildCompanyInsightsAPI(data.company, data.role, true))}>Refresh</button>
                     </p>
                     {data.warnings?.map((w) => <p key={w} className="pl-hint">{w}</p>)}
                     {data.status === "empty" && <p>No interview questions or skills could be found for this company. Try the full company name, or paste an experience under Practice.</p>}

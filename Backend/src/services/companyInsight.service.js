@@ -24,6 +24,21 @@ function normaliseCompany(raw) {
     return { name, key: name.toLowerCase() };
 }
 
+// The role is optional, such as "electrical GET" or "embedded engineer". Each role is saved separately.
+function normaliseRole(raw) {
+    const role = String(raw || "").replace(/\s+/g, " ").trim();
+    if (role && (role.length > 60 || !/^[\p{L}\p{N} &.,'()\/+#-]+$/u.test(role))) {
+        throw createError(400, "The role can be up to 60 characters: letters, numbers, spaces and & . , ' ( ) / + # -");
+    }
+    return role;
+}
+
+function lookup(rawName, rawRole) {
+    const { name, key } = normaliseCompany(rawName);
+    const role = normaliseRole(rawRole);
+    return { name, role, key: role ? `${key}|${role.toLowerCase()}` : key };
+}
+
 // ---------- Checking what the model returned ----------
 const STOP = new Set(["what", "which", "that", "this", "with", "from", "have", "were", "your", "about", "asked", "question", "questions", "they", "them", "then", "there", "does", "difference", "between", "explain"]);
 const words = (text) => [...new Set((String(text).toLowerCase().match(/[a-z0-9+#]{4,}/g) || []).filter((w) => !STOP.has(w)))];
@@ -91,10 +106,17 @@ const SYSTEM = [
     `At most ${MAX_QUESTIONS} questions and ${MAX_SKILLS} skills. If the posts have no interview content, return empty lists.`,
 ].join("\n");
 
-async function extractInsight(company, posts, askModel = ai.callModel) {
-    const body = posts.map((p, i) => `[${i + 1}] (${p.type}, ${p.site}) ${p.title}\n${p.text}`).join("\n\n");
-    const prompt = `Company: ${company}\n\nPosts (numbered):\n<posts>\n${body}\n</posts>`;
-    const answer = await askModel(SYSTEM, prompt, 3500);
+// Characters of post text sent in one request; more than this goes over the free plan's tokens a minute
+const PROMPT_CHARS = 12000;
+// Groq counts tokens a minute for each model, and the web search has just used the main model's share
+const EXTRACT_MODEL = process.env.GROQ_EXTRACT_MODEL || "openai/gpt-oss-20b";
+
+async function extractInsight(company, posts, askModel = ai.callModel, role = "") {
+    const each = Math.floor(PROMPT_CHARS / posts.length);
+    const body = posts.map((p, i) => `[${i + 1}] (${p.type}, ${p.site}) ${p.title}\n${p.text.slice(0, each)}`).join("\n\n");
+    const wanted = role ? `\nRole the student wants: ${role}. Leave out questions that clearly belong to a different field.` : "";
+    const prompt = `Company: ${company}${wanted}\n\nPosts (numbered):\n<posts>\n${body}\n</posts>`;
+    const answer = await askModel(SYSTEM, prompt, 2500, { maxWait: 45, groqModel: EXTRACT_MODEL });
     const parsed = ai.parseJsonObject(String(answer || ""));
     if (!parsed) throw createError(502, "The AI answer could not be read. Try again later.");
     return validateExtraction(parsed, posts);
@@ -102,48 +124,49 @@ async function extractInsight(company, posts, askModel = ai.callModel) {
 
 // ---------- Saving and reading ----------
 const publicInsight = (doc, extra = {}) => ({
-    company: doc.company, status: doc.status, questions: doc.questions, skills: doc.skills, sources: doc.sources,
+    company: doc.company, role: doc.role || "", status: doc.status, questions: doc.questions, skills: doc.skills, sources: doc.sources,
     postCount: doc.postCount, warnings: doc.warnings, fetchedAt: doc.fetchedAt, expiresAt: doc.expiresAt, ...extra,
 });
 
-const setup = () => ({ ai: ai.isAiEnabled(), reddit: sources.hasReddit(), web: sources.hasWeb() });
-const canBuild = (s) => s.ai && (s.reddit || s.web);
+const setup = () => ({ ai: ai.isAiEnabled(), groq: sources.hasGroq(), reddit: sources.hasReddit(), web: sources.hasWeb() });
+const canBuild = (s) => s.ai && (s.groq || s.reddit || s.web);
 
-async function getInsightService(rawName) {
-    const { name, key } = normaliseCompany(rawName);
+async function getInsightService(rawName, rawRole) {
+    const { name, role, key } = lookup(rawName, rawRole);
     const doc = await CompanyInsight.findOne({ key }).lean();
     const state = setup();
-    if (!doc || doc.expiresAt <= new Date()) return { company: name, status: "none", canBuild: canBuild(state), setup: state };
+    if (!doc || doc.expiresAt <= new Date()) return { company: name, role, status: "none", canBuild: canBuild(state), setup: state };
     return publicInsight(doc, { canBuild: canBuild(state), setup: state });
 }
 
 let builds = { day: "", count: 0 };
 const inFlight = new Map();
 
-async function build(name, key) {
+async function build(name, role, key) {
     const state = setup();
     const warnings = [];
     const jobs = [];
+    if (state.groq) jobs.push(["Web search", sources.searchGroq(name, role)]);
     if (state.reddit) jobs.push(["Reddit", sources.searchReddit(name)]);
-    else warnings.push("Reddit is not set up on this server.");
-    if (state.web) jobs.push(["Web search", sources.searchWeb(name)]);
-    else warnings.push("Web search is not set up on this server.");
+    if (state.web) jobs.push(["Brave search", sources.searchWeb(name, role)]);
 
     const results = await Promise.allSettled(jobs.map(([, job]) => job));
     const posts = [];
     results.forEach((r, i) => {
-        if (r.status === "fulfilled") posts.push(...r.value);
+        if (r.status === "fulfilled") posts.push(...r.value.filter((p) => !posts.some((x) => x.url === p.url)));
         else warnings.push(`${jobs[i][0]} could not be read just now.`);
     });
 
     const now = Date.now();
     let found = { questions: [], skills: [] };
-    if (posts.length) found = await extractInsight(name, posts);
+    if (posts.length) found = await extractInsight(name, posts, ai.callModel, role);
+    else if (results.some((r) => r.status === "rejected" && /429|budget/i.test(r.reason?.message))) throw createError(429, "The free search allowance is used up for now. Try again later, or open a company that was already researched.");
+    else if (results.every((r) => r.status === "rejected")) throw createError(503, "The search could not run just now. Wait a minute and try again.");
     else warnings.push("No public posts naming this company were found.");
 
     const empty = !found.questions.length && !found.skills.length;
     const doc = await CompanyInsight.findOneAndUpdate({ key }, {
-        key, company: name, status: empty ? "empty" : "ready", questions: found.questions, skills: found.skills,
+        key, company: name, role, status: empty ? "empty" : "ready", questions: found.questions, skills: found.skills,
         sources: posts.map((p, i) => ({ id: i + 1, type: p.type, site: p.site, title: p.title, url: p.url, date: p.date })),
         postCount: posts.length, warnings, fetchedAt: new Date(now), expiresAt: new Date(now + (empty ? DAY : KEEP_DAYS * DAY)),
     }, { upsert: true, new: true, setDefaultsOnInsert: true }).lean();
@@ -151,8 +174,8 @@ async function build(name, key) {
 }
 
 // Builds (or refreshes) the research for a company. A saved result under a day old is returned as it is.
-async function buildInsightService(rawName, { refresh = false } = {}) {
-    const { name, key } = normaliseCompany(rawName);
+async function buildInsightService(rawName, { role: rawRole, refresh = false } = {}) {
+    const { name, role, key } = lookup(rawName, rawRole);
     const state = setup();
     const existing = await CompanyInsight.findOne({ key }).lean();
     const fresh = existing && existing.expiresAt > new Date();
@@ -160,7 +183,7 @@ async function buildInsightService(rawName, { refresh = false } = {}) {
         return publicInsight(existing, { cached: true, canBuild: canBuild(state), setup: state });
     }
     if (!state.ai) throw createError(503, "The AI helper is not set up on this server, so company research is unavailable.");
-    if (!canBuild(state)) throw createError(503, "No source is set up. The server needs a Reddit key or a web search key.");
+    if (!canBuild(state)) throw createError(503, "No source is set up. The server needs a Groq, Reddit or Brave search key.");
 
     if (inFlight.has(key)) return inFlight.get(key);
     const day = new Date().toISOString().slice(0, 10);
@@ -168,9 +191,9 @@ async function buildInsightService(rawName, { refresh = false } = {}) {
     if (builds.count >= BUILDS_PER_DAY) throw createError(429, "Company research has reached its limit for today. Try again tomorrow, or open a company that was already researched.");
     builds.count += 1;
 
-    const job = build(name, key).finally(() => inFlight.delete(key));
+    const job = build(name, role, key).finally(() => inFlight.delete(key));
     inFlight.set(key, job);
     return job;
 }
 
-module.exports = { normaliseCompany, validateExtraction, extractInsight, getInsightService, buildInsightService };
+module.exports = { normaliseCompany, normaliseRole, validateExtraction, extractInsight, getInsightService, buildInsightService };

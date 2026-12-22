@@ -19,6 +19,7 @@ import Company from "./features/prep/pages/Company.page"
 import Plans from "./features/prep/pages/Plans.page"
 import PlanWorkspace from "./features/prep/pages/PlanWorkspace.page"
 import CompanyResearch from "./features/prep/pages/CompanyResearch.page"
+import Communication from "./features/prep/pages/Communication.page"
 import ApplyPage from "./features/internship/pages/Apply.page"
 import MyApplication from "./features/internship/pages/MyApplication.page"
 import CreateInternshipPage from "./features/internship/pages/CreateIntership.page"
@@ -126,6 +127,10 @@ export const router = createBrowserRouter([
             {
                 path: "/student/plans",
                 element: <ProtectedRoute role="student"><Plans /></ProtectedRoute>
+            },
+            {
+                path: "/student/communication",
+                element: <ProtectedRoute role="student"><Communication /></ProtectedRoute>
             },
             {
                 path: "/student/company-research",
