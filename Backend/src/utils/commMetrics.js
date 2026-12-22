@@ -86,7 +86,10 @@ function analyse(text, { kind = "intro", mode = "typed", seconds = 0, pauses = 0
     const fillerRate = total ? (fillerTotal / total) * 100 : 0;
 
     // Weak words
-    const weak = WEAK.map((w) => ({ word: w, count: words.filter((x) => x === w).length })).filter((w) => w.count > 0).sort((a, b) => b.count - a.count);
+    // "Good morning", "good afternoon" and "good luck" are greetings, not a vague adjective
+    const GREETING_NEXT = new Set(["morning", "afternoon", "evening", "night", "luck", "day", "bye"]);
+    const weakCount = (w) => words.filter((x, i) => x === w && !(w === "good" && GREETING_NEXT.has(words[i + 1]))).length;
+    const weak = WEAK.map((w) => ({ word: w, count: weakCount(w) })).filter((w) => w.count > 0).sort((a, b) => b.count - a.count);
     const weakRate = total ? (weak.reduce((n, w) => n + w.count, 0) / total) * 100 : 0;
 
     // Variety in the first 150 words
@@ -162,4 +165,25 @@ function analyse(text, { kind = "intro", mode = "typed", seconds = 0, pauses = 0
     };
 }
 
-module.exports = { analyse, FILLERS, WEAK, STRUCTURE };
+// Turns the camera's eye-contact numbers into one short piece of advice. These numbers are an estimate from face tracking,
+// and they are kept apart from the overall score because they cannot tell reading from thinking.
+function cleanEye(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    const num = (v, lo, hi) => Math.min(hi, Math.max(lo, Number(v) || 0));
+    const seconds = Math.round(num(raw.seconds, 0, 900));
+    if (seconds < 10) return null;
+    const faceShare = Math.round(num(raw.faceShare, 0, 100));
+    const percent = raw.percent === null || raw.percent === undefined || faceShare < 60 ? null : Math.round(num(raw.percent, 0, 100));
+    return { percent, faceShare, awayCount: Math.round(num(raw.awayCount, 0, 200)), longestAway: Math.round(num(raw.longestAway, 0, 600) * 10) / 10, seconds };
+}
+
+function eyeAdvice(eye) {
+    if (!eye) return "";
+    if (eye.percent === null) return "The camera could not see your face for enough of the answer to judge eye contact. Sit facing the camera with light on your face, and keep your whole face in the picture.";
+    const away = eye.awayCount ? ` You looked away ${eye.awayCount} time${eye.awayCount === 1 ? "" : "s"}, the longest for ${eye.longestAway} seconds.` : "";
+    if (eye.percent >= 75) return `Steady eye contact: you looked at the camera about ${eye.percent}% of the time.${away} Keep it, and remember to look at the lens, not at your own face on the screen.`;
+    if (eye.percent >= 50) return `You looked at the camera about ${eye.percent}% of the time.${away} Aim for 70% or more: look at the lens while you speak, and glance away only briefly to think.`;
+    return `You looked at the camera only about ${eye.percent}% of the time.${away} Treat the lens as the interviewer's eyes. Look up between sentences instead of down, and keep notes out of sight.`;
+}
+
+module.exports = { analyse, FILLERS, WEAK, STRUCTURE, cleanEye, eyeAdvice };

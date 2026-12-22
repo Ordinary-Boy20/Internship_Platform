@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { getCommTodayAPI, getCommSummaryAPI, saveCommEntryAPI, deleteCommEntryAPI } from "../services/prep.api";
 import { getErrorMessage } from "../../services/api";
 import { localDate } from "../localDate";
+import { useEyeCamera } from "../useEyeCamera";
+import AnswerHelp from "../AnswerHelp";
 import "../plan.scss";
 
 const SKILLS = [
@@ -25,7 +27,9 @@ const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const speechApi = () => (typeof window === "undefined" ? null : window.SpeechRecognition || window.webkitSpeechRecognition || null);
 
 // A recording format this browser can play back (Chrome and Edge make webm, Safari makes mp4)
-const pickMime = () => (typeof MediaRecorder === "undefined" ? "" : ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"].find((t) => MediaRecorder.isTypeSupported(t)) || "");
+const AUDIO_TYPES = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
+const VIDEO_TYPES = ["video/webm;codecs=vp8,opus", "video/webm", "video/mp4"];
+const pickMime = (video) => (typeof MediaRecorder === "undefined" ? "" : (video ? VIDEO_TYPES : AUDIO_TYPES).find((t) => MediaRecorder.isTypeSupported(t)) || "");
 
 // Chrome's recordings have no length in their header, so the seek bar is dead until the browser is made to find the end
 const fixLength = (e) => {
@@ -36,10 +40,16 @@ const fixLength = (e) => {
     a.currentTime = 1e7;
 };
 
-const Replay = ({ url }) => (
+const Replay = ({ url, video }) => (
     <div className="cm-replay">
-        <audio controls src={url} preload="metadata" onLoadedMetadata={fixLength} aria-label="Your recorded answer" />
-        <p className="pl-hint">Listen once with your eyes closed. The text cannot show everything, so notice: any "um" or "uh" the browser did not write down, places you rushed, a flat or quiet voice, and where you lost your point.</p>
+        {video
+            ? <video className="cm-replay__video" controls playsInline src={url} preload="metadata" onLoadedMetadata={fixLength} aria-label="Your recorded answer" />
+            : <audio controls src={url} preload="metadata" onLoadedMetadata={fixLength} aria-label="Your recorded answer" />}
+        <p className="pl-hint">
+            {video
+                ? "Watch once with the sound on, then once with the sound off. Notice: where your eyes drop or wander, any \"um\" or \"uh\" the browser did not write down, places you rushed, your posture, and where you lost your point."
+                : "Listen once with your eyes closed. The text cannot show everything, so notice: any \"um\" or \"uh\" the browser did not write down, places you rushed, a flat or quiet voice, and where you lost your point."}
+        </p>
         <p className="pl-hint">This recording stays in your browser. It is not uploaded or saved, and it is gone when you leave this page or record again.</p>
     </div>
 );
@@ -48,7 +58,7 @@ const Bar = ({ value }) => (
     <span className="cm-bar" aria-hidden="true"><span className={`cm-bar__fill cm-${band(value)}`} style={{ width: `${value ?? 0}%` }} /></span>
 );
 
-const Feedback = ({ result, replayUrl }) => {
+const Feedback = ({ result, replayUrl, replayVideo }) => {
     const { entry, parts } = result;
     const spoken = entry.mode === "spoken";
     const m = entry.metrics;
@@ -65,7 +75,14 @@ const Feedback = ({ result, replayUrl }) => {
                 ))}
             </div>
             <p className="cm-focus"><strong>Fix this next time:</strong> {entry.focus}</p>
-            {spoken && replayUrl && <Replay url={replayUrl} />}
+            {spoken && entry.eye && (
+                <div className="cm-eye">
+                    <strong>Eye contact{entry.eye.percent === null ? "" : `: ${entry.eye.percent}% looking at the camera`}</strong>
+                    <p>{entry.eye.advice}</p>
+                    <p className="pl-hint">This is an estimate from your head and eye position, compared with where you looked when you calibrated. It cannot tell reading from thinking, and glasses or dim light make it less exact. It is not part of the overall score.</p>
+                </div>
+            )}
+            {spoken && replayUrl && <Replay url={replayUrl} video={replayVideo} />}
             <ul className="cm-parts">
                 {parts.map((p) => <li key={p.label} className={p.has ? "cm-yes" : "cm-no"}>{p.has ? "Has" : "Missing"}: {p.label}</li>)}
             </ul>
@@ -77,13 +94,14 @@ const Feedback = ({ result, replayUrl }) => {
             </p>
             {spoken && <p className="pl-hint">The browser often leaves out "um" and "uh" when it turns speech into text, so filler words may be undercounted. Pauses and pace are measured from your timing.</p>}
             <p className="pl-hint">These scores come from simple rules. They cannot tell whether your content is correct or convincing, so ask a friend or a teacher to listen too.</p>
+            <AnswerHelp promptId={entry.promptId} startOpen />
         </section>
     );
 };
 
 // Records speech with the browser's built-in recognition and measures pace and pauses while it listens
-const Speaker = ({ minWords, disabled, onScore, onError }) => {
-    const [phase, setPhase] = useState("idle"); // idle, recording, review
+const Speaker = ({ minWords, disabled, onScore, onError, cam, onPhase }) => {
+    const [phase, setPhase] = useState("idle"); // idle, calibrating, recording, review
     const [shown, setShown] = useState("");
     const [elapsed, setElapsed] = useState(0);
     const [transcript, setTranscript] = useState("");
@@ -100,6 +118,13 @@ const Speaker = ({ minWords, disabled, onScore, onError }) => {
     const handedOff = useRef(false);
     const [audioUrl, setAudioUrl] = useState("");
     const [audioNote, setAudioNote] = useState("");
+    const [videoReplay, setVideoReplay] = useState(false);
+    const eyeRef = useRef(null);
+    const mounted = useRef(true);
+    // Kept current during render, not after it, so a click right after the camera turns ready still sees it
+    const camRef = useRef(cam);
+    camRef.current = cam;
+    useEffect(() => { onPhase?.(phase); }, [phase, onPhase]);
 
     const dropAudio = useCallback(() => {
         if (urlRef.current && !handedOff.current) URL.revokeObjectURL(urlRef.current);
@@ -111,17 +136,20 @@ const Speaker = ({ minWords, disabled, onScore, onError }) => {
         setAudioNote("");
         if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") { setAudioNote("Replay is not available in this browser."); return; }
         try {
-            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            if (!live.current) { stream.getTracks().forEach((t) => t.stop()); return; } // Stop was pressed while the browser asked for permission
-            const type = pickMime();
-            const mr = new MediaRecorder(stream, type ? { mimeType: type, audioBitsPerSecond: 32000 } : undefined);
+            const mic = await navigator.mediaDevices.getUserMedia({ audio: true });
+            if (!live.current) { mic.getTracks().forEach((t) => t.stop()); return; } // Stop was pressed while the browser asked for permission
+            // With the camera on, the replay is a video of the answer; the camera's own stream is kept running for the next answer
+            const withVideo = camRef.current.status === "ready" && Boolean(camRef.current.stream) && Boolean(pickMime(true));
+            const tracks = withVideo ? [...mic.getAudioTracks(), ...camRef.current.stream.getVideoTracks()] : mic.getAudioTracks();
+            const type = pickMime(withVideo);
+            const mr = new MediaRecorder(new MediaStream(tracks), type ? { mimeType: type, audioBitsPerSecond: 32000, ...(withVideo ? { videoBitsPerSecond: 400000 } : {}) } : undefined);
             chunks.current = [];
             mr.ondataavailable = (e) => { if (e.data && e.data.size) chunks.current.push(e.data); };
             mr.onstop = () => {
-                stream.getTracks().forEach((t) => t.stop());
-                const blob = new Blob(chunks.current, { type: mr.mimeType || type || "audio/webm" });
+                mic.getTracks().forEach((t) => t.stop());
+                const blob = new Blob(chunks.current, { type: mr.mimeType || type || (withVideo ? "video/webm" : "audio/webm") });
                 chunks.current = [];
-                if (blob.size) { const u = URL.createObjectURL(blob); urlRef.current = u; setAudioUrl(u); }
+                if (blob.size) { const u = URL.createObjectURL(blob); urlRef.current = u; setVideoReplay(withVideo); setAudioUrl(u); }
                 else setAudioNote("Replay is not available: no sound was recorded.");
             };
             mr.start(1000);
@@ -139,24 +167,36 @@ const Speaker = ({ minWords, disabled, onScore, onError }) => {
 
     const stop = useCallback(() => {
         live.current = false;
+        if (camRef.current.status === "ready" && !eyeRef.current) eyeRef.current = camRef.current.end();
         try { if (recorder.current && recorder.current.state !== "inactive") recorder.current.stop(); } catch { /* already stopped */ }
         if (rec.current) { try { rec.current.stop(); } catch { finish(); } } else finish();
     }, [finish]);
 
     useEffect(() => () => {
+        mounted.current = false;
         live.current = false; clearInterval(timer.current);
+        camRef.current.end();
         try { rec.current?.abort(); } catch { /* already stopped */ }
         try { if (recorder.current && recorder.current.state !== "inactive") recorder.current.stop(); } catch { /* already stopped */ }
         if (urlRef.current && !handedOff.current) URL.revokeObjectURL(urlRef.current);
     }, []);
 
-    const start = () => {
+    const start = async () => {
         const Api = speechApi();
         if (!Api) return onError("This browser cannot turn speech into text. Use Chrome or Edge, or type your answer instead.");
         onError("");
         dropAudio();
         base.current = ""; cur.current = ""; setShown(""); setTranscript(""); setElapsed(0);
         stats.current = { first: 0, last: 0, pauses: 0, longest: 0 };
+        eyeRef.current = null;
+        const useEyes = camRef.current.status === "ready";
+        if (useEyes) {
+            // Two seconds of looking straight at the lens teaches the tracker what "looking at the camera" is for this student
+            setPhase("calibrating");
+            const seen = await camRef.current.calibrate();
+            if (!mounted.current) return;
+            if (!seen) { setPhase("idle"); return onError("The camera could not see your face. Sit facing it with light on your face and keep your whole face in the picture, then try again, or turn the camera off."); }
+        }
 
         const make = () => {
             const r = new Api();
@@ -196,6 +236,7 @@ const Speaker = ({ minWords, disabled, onScore, onError }) => {
         started.current = Date.now();
         try { rec.current.start(); } catch { live.current = false; return onError("Could not start the microphone. Try again."); }
         setPhase("recording");
+        if (useEyes) camRef.current.begin();
         startRecorder();
         timer.current = setInterval(() => {
             const s = Math.round((Date.now() - started.current) / 1000);
@@ -207,10 +248,10 @@ const Speaker = ({ minWords, disabled, onScore, onError }) => {
     const score = () => {
         const s = stats.current;
         handedOff.current = Boolean(urlRef.current);
-        onScore({ text: transcript, mode: "spoken", seconds: spokenSeconds(s), pauses: s.pauses, longestPause: Math.round(s.longest / 100) / 10 }, urlRef.current);
+        onScore({ text: transcript, mode: "spoken", seconds: spokenSeconds(s), pauses: s.pauses, longestPause: Math.round(s.longest / 100) / 10, eye: eyeRef.current }, urlRef.current, videoReplay);
     };
 
-    const again = () => { dropAudio(); setAudioNote(""); setPhase("idle"); setTranscript(""); setShown(""); setElapsed(0); };
+    const again = () => { dropAudio(); eyeRef.current = null; setAudioNote(""); setPhase("idle"); setTranscript(""); setShown(""); setElapsed(0); };
     const s = stats.current;
     const spokeFor = spokenSeconds(s);
     const words = wordCount(transcript);
@@ -226,6 +267,7 @@ const Speaker = ({ minWords, disabled, onScore, onError }) => {
                     <p className="pl-hint">Take a few seconds to think, then press the button and answer out loud for 30 to 90 seconds. You can stop whenever you are done.</p>
                 </>
             )}
+            {phase === "calibrating" && <p className="cm-calibrate" role="status">Look straight at the camera lens, the tiny dot on your screen's edge, for a moment...</p>}
             {phase === "recording" && (
                 <>
                     <button type="button" className="cm-mic cm-mic--live" onClick={stop} aria-label="Stop speaking">
@@ -237,7 +279,7 @@ const Speaker = ({ minWords, disabled, onScore, onError }) => {
             {phase === "review" && (
                 <>
                     <p className="pl-hint">This is what the browser heard. Fix any word it got wrong, then get your feedback. Your pace and pauses were measured while you spoke.</p>
-                    {audioUrl ? <Replay url={audioUrl} /> : audioNote && <p className="pl-hint">{audioNote}</p>}
+                    {audioUrl ? <Replay url={audioUrl} video={videoReplay} /> : audioNote && <p className="pl-hint">{audioNote}</p>}
                     <textarea value={transcript} rows={7} maxLength={3000} onChange={(e) => setTranscript(e.target.value)} aria-label="What you said" />
                     <div className="cm-actions">
                         <span className={`pl-hint ${ready ? "cm-ok" : ""}`}>
@@ -264,11 +306,15 @@ const Communication = () => {
     const [error, setError] = useState("");
     const [round, setRound] = useState(0); // changes to reset the recorder for a new prompt
     const [replay, setReplay] = useState("");
+    const [replayVideo, setReplayVideo] = useState(false);
+    const [recording, setRecording] = useState(false);
+    const cam = useEyeCamera();
+    const onPhase = useCallback((ph) => setRecording(ph === "recording" || ph === "calibrating"), []);
     const replayRef = useRef("");
     // The page owns the recording once it is scored, so it can be played beside the feedback; free it when replaced
-    const keepReplay = useCallback((url) => {
+    const keepReplay = useCallback((url, video = false) => {
         if (replayRef.current && replayRef.current !== url) URL.revokeObjectURL(replayRef.current);
-        replayRef.current = url || ""; setReplay(url || "");
+        replayRef.current = url || ""; setReplay(url || ""); setReplayVideo(Boolean(url) && video);
     }, []);
     useEffect(() => () => { if (replayRef.current) URL.revokeObjectURL(replayRef.current); }, []);
 
@@ -285,11 +331,11 @@ const Communication = () => {
         loadToday(n);
     };
 
-    const save = async (payload, audio = "") => {
+    const save = async (payload, audio = "", video = false) => {
         setError(""); setBusy(true);
         try {
             const saved = await saveCommEntryAPI({ day, promptId: today.prompt.id, ...payload });
-            keepReplay(audio); setResult(saved); setText(""); setRound((r) => r + 1);
+            keepReplay(audio, video); setResult(saved); setText(""); setRound((r) => r + 1);
             await Promise.all([loadSummary(), loadToday(skip)]);
         } catch (err) { setError(getErrorMessage(err, "Could not save your answer")); }
         finally { setBusy(false); }
@@ -326,7 +372,7 @@ const Communication = () => {
                 </section>
             )}
 
-            {result && <Feedback result={result} replayUrl={replay} />}
+            {result && <Feedback result={result} replayUrl={replay} replayVideo={replayVideo} />}
 
             {p && (
                 <section className="pl-card" aria-label="Today's question">
@@ -339,7 +385,17 @@ const Communication = () => {
 
                     {full && <p className="pl-hint">You have saved all {today.maxPerDay} answers for today. Come back tomorrow.</p>}
 
-                    {!full && !typed && <Speaker key={round} minWords={p.minWords} disabled={busy} onScore={save} onError={setError} />}
+                    {!full && !typed && (
+                        <div className="cm-camera">
+                            {cam.status === "off" && <button type="button" className="cm-link" onClick={cam.turnOn}>Use the camera to practise eye contact</button>}
+                            {cam.status === "starting" && <span className="pl-hint" role="status">Starting the camera and loading the face tracker. The first time takes a few seconds...</span>}
+                            {cam.status === "ready" && <button type="button" className="cm-link" onClick={cam.turnOff} disabled={recording}>Turn the camera off</button>}
+                            {cam.note && <p className="alert alert-error" role="alert">{cam.note}</p>}
+                            {cam.status !== "off" && <video ref={cam.videoRef} className="cm-preview" muted playsInline aria-label="Your camera preview" />}
+                            {cam.status === "ready" && <p className="pl-hint">Put the camera at eye level with light on your face. When you press Start speaking, you will look at the camera lens for a moment so it learns your position. Then speak to the lens as if it were the interviewer's eyes. Your video stays on this device: it is not uploaded and not saved.</p>}
+                        </div>
+                    )}
+                    {!full && !typed && <Speaker key={round} minWords={p.minWords} disabled={busy} onScore={save} onError={setError} cam={cam} onPhase={onPhase} />}
 
                     {!full && typed && (
                         <form onSubmit={(e) => { e.preventDefault(); save({ text, mode: "typed" }); }}>
@@ -351,6 +407,7 @@ const Communication = () => {
                         </form>
                     )}
 
+                    <AnswerHelp key={p.id} promptId={p.id} />
                     <div className="cm-actions">
                         <button type="button" className="pl-secondary" onClick={another} disabled={busy}>Another question</button>
                         {speechApi() && <button type="button" className="cm-link" onClick={() => { setTyped(!typed); setError(""); }}>{typed ? "Speak instead" : "Can't use the microphone? Type instead"}</button>}
@@ -394,7 +451,7 @@ const Communication = () => {
                             {summary.recent.map((r) => (
                                 <li key={r._id}>
                                     <details>
-                                        <summary><span className="cm-recent__score">{r.scores.overall}</span> <span>{r.prompt}</span> <span className="pl-hint">{shortDate(r.day)}{r.mode === "spoken" ? " (spoken)" : ""}</span></summary>
+                                        <summary><span className="cm-recent__score">{r.scores.overall}</span> <span>{r.prompt}</span> <span className="pl-hint">{shortDate(r.day)}{r.mode === "spoken" ? " (spoken)" : ""}{r.eye && r.eye.percent !== null ? `, eye contact ${r.eye.percent}%` : ""}</span></summary>
                                         <p className="cm-text">{r.text}</p>
                                         <p className="cm-focus"><strong>Fix:</strong> {r.focus}</p>
                                         <button type="button" className="pl-x" onClick={() => remove(r._id)} aria-label="Delete this answer">Delete</button>

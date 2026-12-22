@@ -4,7 +4,7 @@ const { experienceUpload } = require("../middleware/experienceUpload.middleware"
 const { uploadLimiter, renderLimiter, aiLimiter, queryLimiter } = require("../middleware/rateLimit.middleware");
 const { authMiddleware, roleMiddleware } = require("../middleware/auth.middleware");
 const {
-    getCompany, commToday, commSummary, commCreate, commDelete, getCompanyInsights, buildCompanyInsights, listQuestions, submitAttempt, listAttempts, getProgress, getCatalog,
+    getCompany, commToday, commSummary, commCreate, commDelete, commAnswers, commSaveOwn, commDeleteOwn, getCompanyInsights, buildCompanyInsights, listQuestions, submitAttempt, listAttempts, getProgress, getCatalog,
     createMockSession, listMockSessions, getMockSession, finishMockSession, answerMockTurn,
     listStories, createStory, updateStory, deleteStory, jobMatch,
     startAptitudeTest, submitAptitudeTest, getAptitudeTest, listAptitudeTests,
@@ -22,6 +22,9 @@ router.get("/comm/today", ...student, commToday);
 router.get("/comm/summary", ...student, commSummary);
 router.post("/comm/entries", ...student, queryLimiter, commCreate);
 router.delete("/comm/entries/:id", ...student, commDelete);
+router.get("/comm/answers/:promptId", ...student, commAnswers);
+router.put("/comm/answers/:promptId", ...student, queryLimiter, commSaveOwn);
+router.delete("/comm/answers/:promptId", ...student, commDeleteOwn);
 // Company research from public posts (Reddit, web search), saved for 30 days
 router.get("/company-insights", ...student, getCompanyInsights);
 router.post("/company-insights", ...student, aiLimiter, buildCompanyInsights);

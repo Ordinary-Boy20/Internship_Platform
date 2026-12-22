@@ -235,3 +235,17 @@ export async function saveCommEntryAPI(payload) {
 export async function deleteCommEntryAPI(id) {
     await api.delete(`/prep/comm/entries/${id}`);
 }
+
+export async function getCommAnswersAPI(promptId) {
+    const response = await api.get(`/prep/comm/answers/${encodeURIComponent(promptId)}`);
+    return response.data.data;
+}
+
+export async function saveCommOwnAnswerAPI(promptId, text) {
+    const response = await api.put(`/prep/comm/answers/${encodeURIComponent(promptId)}`, { text });
+    return response.data.data;
+}
+
+export async function deleteCommOwnAnswerAPI(promptId) {
+    await api.delete(`/prep/comm/answers/${encodeURIComponent(promptId)}`);
+}

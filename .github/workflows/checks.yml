@@ -33,6 +33,9 @@ jobs:
       - name: Lint frontend
         working-directory: Frontend
         run: npm run lint
+      - name: Frontend unit tests
+        working-directory: Frontend
+        run: npm test
       - name: Build frontend
         working-directory: Frontend
         run: npm run build

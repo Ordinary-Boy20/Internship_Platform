@@ -16,6 +16,8 @@ const commEntrySchema = new mongoose.Schema({
     weak: [{ _id: false, word: String, count: Number }],
     missing: [String],
     focus: { type: String, maxlength: 300, default: "" },
+    // Camera eye-contact estimate for a spoken answer: { percent, faceShare, awayCount, longestAway, seconds, advice }. Never any video.
+    eye: { type: mongoose.Schema.Types.Mixed, default: null },
 }, { timestamps: true });
 
 commEntrySchema.index({ userId: 1, day: -1 });

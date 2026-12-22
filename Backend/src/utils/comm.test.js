@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { analyse } = require("./commMetrics");
+const { analyse, cleanEye, eyeAdvice } = require("./commMetrics");
 const { buildSummary } = require("./commSummary");
 const { PROMPTS, KINDS, promptFor, findPrompt } = require("../config/commPrompts");
 
@@ -192,4 +192,39 @@ test("choppy short sentences are told to join ideas, not to split them", () => {
     const r = analyse("I am Rohit. I study EE. I like circuits. I built a robot. I want a job. I work hard. I learn fast. I am ready.", { kind: "intro" });
     assert.match(r.focus, /choppy|Join|Add|Replace|Cut/);
     assert.doesNotMatch(r.focus, /Split your longest/);
+});
+
+test("every prompt has a model answer that is long enough and scores well on our own checker", () => {
+    const { ANSWERS } = require("../config/commAnswers");
+    assert.deepEqual(Object.keys(ANSWERS).sort(), PROMPTS.map((p) => p.id).sort());
+    for (const p of PROMPTS) {
+        const r = analyse(ANSWERS[p.id], { kind: p.kind });
+        assert.ok(r.metrics.words >= KINDS[p.kind].minWords && r.metrics.words <= 130, `${p.id} has ${r.metrics.words} words`);
+        assert.ok(r.scores.structure >= 75 && r.scores.overall >= 88, `${p.id} scores ${r.scores.overall} (structure ${r.scores.structure}, missing ${r.missing.join(", ")})`);
+        assert.equal(r.fillers.length, 0, `${p.id} has filler words`);
+    }
+});
+
+test("a greeting such as good morning is not counted as the weak word good", () => {
+    assert.equal(analyse("Good morning. Good afternoon. Good luck to you all.", { kind: "call" }).weak.length, 0);
+    assert.equal(analyse("It was a good result and a good plan.", { kind: "intro" }).weak[0].count, 2);
+});
+
+test("eye-contact numbers are cleaned, and too short or missing data is dropped", () => {
+    assert.equal(cleanEye(null), null);
+    assert.equal(cleanEye("x"), null);
+    assert.equal(cleanEye({ seconds: 5, percent: 80, faceShare: 100 }), null);
+    const e = cleanEye({ seconds: 40, percent: 150, faceShare: 99.6, awayCount: -3, longestAway: "abc" });
+    assert.deepEqual(e, { percent: 100, faceShare: 100, awayCount: 0, longestAway: 0, seconds: 40 });
+    assert.equal(cleanEye({ seconds: 40, percent: 90, faceShare: 40 }).percent, null);
+    assert.equal(cleanEye({ seconds: 40, percent: null, faceShare: 90 }).percent, null);
+    assert.equal(cleanEye({ seconds: 99999, percent: 50, faceShare: 90 }).seconds, 900);
+});
+
+test("eye-contact advice matches how much the student looked at the camera", () => {
+    assert.equal(eyeAdvice(null), "");
+    assert.match(eyeAdvice({ percent: null }), /could not see your face/);
+    assert.match(eyeAdvice({ percent: 85, awayCount: 1, longestAway: 2.1 }), /Steady eye contact.*1 time,/);
+    assert.match(eyeAdvice({ percent: 60, awayCount: 3, longestAway: 4 }), /Aim for 70%/);
+    assert.match(eyeAdvice({ percent: 20, awayCount: 6, longestAway: 9 }), /interviewer's eyes/);
 });

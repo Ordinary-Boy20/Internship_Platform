@@ -1,7 +1,9 @@
 const mongoose = require("mongoose");
 const CommEntry = require("../models/commEntry.model");
+const CommOwnAnswer = require("../models/commOwnAnswer.model");
+const { ANSWERS } = require("../config/commAnswers");
 const { createError } = require("../utils/httpError");
-const { analyse } = require("../utils/commMetrics");
+const { analyse, cleanEye, eyeAdvice } = require("../utils/commMetrics");
 const { buildSummary } = require("../utils/commSummary");
 const { promptFor, findPrompt, KINDS, dayNumber } = require("../config/commPrompts");
 
@@ -54,9 +56,12 @@ async function createEntryService(user, body = {}) {
     const result = analyse(text, { kind: prompt.kind, mode, seconds, pauses, longestPause });
     // The scoring reads English words only, so an answer in another script would get a meaningless score
     if (result.metrics.words < minWords) throw createError(400, `The scoring reads English words. Answer in English (Latin letters), with at least ${minWords} words (found ${result.metrics.words}).`);
+    // Eye contact is only meaningful for a spoken answer, and is kept apart from the overall score
+    const eyeData = mode === "spoken" ? cleanEye(body.eye) : null;
+    const eye = eyeData ? { ...eyeData, advice: eyeAdvice(eyeData) } : null;
     const entry = await CommEntry.create({
         userId: user._id, day, promptId: prompt.id, kind: prompt.kind, prompt: prompt.text, mode, seconds, text,
-        metrics: result.metrics, scores: result.scores, fillers: result.fillers, weak: result.weak, missing: result.missing, focus: result.focus,
+        metrics: result.metrics, scores: result.scores, fillers: result.fillers, weak: result.weak, missing: result.missing, focus: result.focus, eye,
     });
     return { entry: entry.toObject(), parts: result.parts };
 }
@@ -77,4 +82,33 @@ async function deleteEntryService(user, id) {
     if (!removed) throw createError(404, "Entry not found");
 }
 
-module.exports = { getTodayService, createEntryService, getSummaryService, deleteEntryService };
+function knownPrompt(promptId) {
+    const prompt = findPrompt(String(promptId || ""));
+    if (!prompt) throw createError(404, "Unknown prompt");
+    return prompt;
+}
+
+// The sample answer for a prompt, plus the student's own saved answer for it (if any)
+async function getAnswersService(user, promptId) {
+    const prompt = knownPrompt(promptId);
+    const own = await CommOwnAnswer.findOne({ userId: user._id, promptId: prompt.id }).select("text updatedAt").lean();
+    return { promptId: prompt.id, model: ANSWERS[prompt.id] || "", own: own ? { text: own.text, updatedAt: own.updatedAt } : null };
+}
+
+async function saveOwnAnswerService(user, promptId, body = {}) {
+    const prompt = knownPrompt(promptId);
+    if (typeof body.text !== "string") throw createError(400, "Write your answer first");
+    const text = body.text.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim();
+    if (!text) throw createError(400, "Write your answer first");
+    if (text.length > MAX_CHARS) throw createError(400, `Keep the answer to ${MAX_CHARS} characters or fewer`);
+    const own = await CommOwnAnswer.findOneAndUpdate({ userId: user._id, promptId: prompt.id }, { text }, { upsert: true, new: true, setDefaultsOnInsert: true }).lean();
+    return { text: own.text, updatedAt: own.updatedAt };
+}
+
+async function deleteOwnAnswerService(user, promptId) {
+    const prompt = knownPrompt(promptId);
+    const removed = await CommOwnAnswer.findOneAndDelete({ userId: user._id, promptId: prompt.id });
+    if (!removed) throw createError(404, "You have not saved an answer for this prompt");
+}
+
+module.exports = { getTodayService, createEntryService, getSummaryService, deleteEntryService, getAnswersService, saveOwnAnswerService, deleteOwnAnswerService };

@@ -79,6 +79,25 @@ async function commCreate(req, res, next) {
     } catch (err) { next(err); }
 }
 
+async function commAnswers(req, res, next) {
+    try {
+        return res.status(200).json({ success: true, data: await commService.getAnswersService(req.user, req.params.promptId) });
+    } catch (err) { next(err); }
+}
+
+async function commSaveOwn(req, res, next) {
+    try {
+        return res.status(200).json({ success: true, message: "Your answer is saved", data: await commService.saveOwnAnswerService(req.user, req.params.promptId, req.body) });
+    } catch (err) { next(err); }
+}
+
+async function commDeleteOwn(req, res, next) {
+    try {
+        await commService.deleteOwnAnswerService(req.user, req.params.promptId);
+        return res.status(200).json({ success: true, message: "Your answer is deleted" });
+    } catch (err) { next(err); }
+}
+
 async function commDelete(req, res, next) {
     try {
         await commService.deleteEntryService(req.user, req.params.id);
@@ -325,7 +344,7 @@ async function renderResume(req, res, next) {
     } catch (err) { next(err); }
 }
 
-module.exports = { getCompany, commToday, commSummary, commCreate, commDelete, getCompanyInsights, buildCompanyInsights,
+module.exports = { getCompany, commToday, commSummary, commCreate, commDelete, commAnswers, commSaveOwn, commDeleteOwn, getCompanyInsights, buildCompanyInsights,
     createPlan, listPlans, getPlan, updatePlan, toggleTask, deletePlan, aiResumeSummary, aiResumeBullets, tailorResume, importResume, listResumes, createResume, getResume, updateResume, deleteResume, renderResume,
     extractExperience, saveExperience, listExperiences, getExperience, deleteExperience,
     startAptitudeTest, submitAptitudeTest, getAptitudeTest, listAptitudeTests,
