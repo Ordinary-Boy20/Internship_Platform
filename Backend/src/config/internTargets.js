@@ -96,6 +96,7 @@ const TARGETS = [
             "Testing on hardware and debugging embedded systems",
         ],
         pack: [
+            pack("embedded", "nxp", "Start here: firmware, peripheral, bus and debugging questions built from the job description"),
             pack("embedded", "c", "Firmware is written in C"),
             pack("embedded", "microcontrollers", "Core of the role"),
             pack("embedded", "peripherals", "GPIO, timers, ADC and interrupts"),
@@ -118,6 +119,7 @@ const TARGETS = [
             "Electrical and analog basics (from the role)",
         ],
         pack: [
+            pack("embedded", "bosch", "Start here: converter, device and motor drive questions built from the role"),
             pack("electrical", "power-electronics", "The role is power electronics"),
             pack("electrical", "analog", "Op-amps, transistors and amplifiers"),
             pack("electrical", "control", "Converter control and feedback"),
@@ -137,6 +139,7 @@ const TARGETS = [
         rounds: ["I found no interview reports. The roles are closer to chip design than embedded firmware."],
         asked: ["Digital design and the ASIC flow (from the role)", "Programming and problem solving"],
         pack: [
+            pack("embedded", "synopsys", "Start here: digital design and timing questions built from the role"),
             pack("electrical", "digital", "Logic, timing and the digital design basics"),
             pack("electrical", "microprocessors", "Processor architecture"),
             pack("embedded", "c", "Programming fundamentals"),
@@ -154,6 +157,7 @@ const TARGETS = [
         rounds: ["No interview reports found. Prepare the embedded basics."],
         asked: ["Embedded basics (from the role)"],
         pack: [
+            pack("embedded", "startups", "Start here: basic circuits, C and project questions for smaller firms"),
             pack("embedded", "c", "The basics are always asked"),
             pack("embedded", "microcontrollers", "Know your board"),
             pack("embedded", "protocols", "Sensors and communication"),
@@ -180,6 +184,7 @@ const TARGETS = [
         rounds: ["No interview reports found. Small companies usually ask C, microcontroller basics and your projects."],
         asked: ["C and embedded basics", "Your projects"],
         pack: [
+            pack("embedded", "startups", "Start here: basic circuits, C and project questions for smaller firms"),
             pack("embedded", "c", "Always asked"),
             pack("embedded", "microcontrollers", "Know the board you used"),
             pack("embedded", "protocols", "UART, SPI and I2C"),
@@ -198,6 +203,7 @@ const TARGETS = [
         rounds: ["Selection is by a committee, and I found no interview reports."],
         asked: ["Electronics, communication and signals basics for an ECE student", "Your academic projects"],
         pack: [
+            pack("embedded", "govlabs", "Start here: electronics, signals and communication basics"),
             pack("electrical", "signals-systems", "Core for communication and radar work"),
             pack("electrical", "digital", "Digital electronics"),
             pack("electrical", "analog", "Analog electronics"),
@@ -220,6 +226,7 @@ const TARGETS = [
         rounds: ["Mostly a project-based internship, and I found no interview reports."],
         asked: ["Your academic background and why you want to work at NRSC"],
         pack: [
+            pack("embedded", "govlabs", "Start here: electronics, signals and communication basics"),
             pack("electrical", "signals-systems", "Remote sensing is signal processing"),
             pack("electrical", "electromagnetics", "Antennas and propagation"),
             pack("embedded", "electronics", "Practical electronics"),
@@ -239,7 +246,7 @@ const TARGETS = [
         evidence: "none",
         rounds: ["Merit-based on marks, so there is usually no interview to prepare for."],
         asked: ["Marks and branch eligibility"],
-        pack: [pack("electrical", "digital", "Core electronics"), pack("electrical", "microprocessors", "Processors and interfacing")],
+        pack: [pack("embedded", "govlabs", "Start here: electronics, signals and communication basics"), pack("electrical", "digital", "Core electronics"), pack("electrical", "microprocessors", "Processors and interfacing")],
         extras: [],
         sources: [src("ECIL apprentices 2026 notification", "https://www.adda247.com/jobs/wp-content/uploads/sites/12/2026/01/08142655/ECIL-Apprentices-2026-Notification-PDF.pdf")],
     },

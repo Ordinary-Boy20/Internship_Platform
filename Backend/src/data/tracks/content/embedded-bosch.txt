@@ -1,0 +1,172 @@
+@Q Buck converter
+An ideal buck converter in continuous conduction gives 6 V from a 24 V input. What is the duty cycle?
+- 0.75
+- 0.5
+- 4
++ 0.25
+= For an ideal buck, Vout = D x Vin, so D = 6 / 24 = 0.25. Losses make the real duty cycle slightly higher.
+
+@Q Boost converter
+An ideal boost converter has a 12 V input and a duty cycle of 0.5. What is the output voltage?
+- 6 V
+- 18 V
+- 12 V
++ 24 V
+= Vout = Vin / (1 - D) = 12 / 0.5 = 24 V. The output is always at least the input, and in practice losses stop it rising without limit as D approaches 1.
+
+@Q Buck-boost converter
+An ideal inverting buck-boost converter has a 10 V input and D = 0.6. What is the output?
+- +15 V
+- -6 V
+- +25 V
++ -15 V
+= Vout = -D / (1 - D) x Vin = -0.6 / 0.4 x 10 = -15 V. It can step up or down, and the polarity is reversed.
+
+@Q Inductor ripple
+A buck converter has 12 V in, 6 V out, 100 uH and switches at 100 kHz. What is the peak-to-peak inductor ripple current?
+- 3 A
+- 0.03 A
+- 0.6 A
++ 0.3 A
+= D = 0.5. During the on time the inductor sees 12 - 6 = 6 V for D / f = 5 us. Ripple = V x t / L = 6 x 5e-6 / 100e-6 = 0.3 A. A larger inductor or higher frequency lowers it.
+
+@Q Losses
+A MOSFET with 20 milliohm on-resistance carries a steady 10 A. What is its conduction loss?
+- 0.2 W
+- 20 W
+- 200 mW
++ 2 W
+= P = I squared x R = 100 x 0.02 = 2 W. At a duty cycle below 1, multiply by D. On-resistance also rises with temperature.
+
+@Q Losses
+What happens to switching losses when the switching frequency is doubled, with everything else the same?
+- They halve
+- They stay the same
+- They rise four times
++ They roughly double
+= Each switching transition loses a fixed amount of energy, so the power lost is that energy times the frequency. A higher frequency allows smaller inductors and capacitors but heats the switch more.
+
+@Q Thermal
+A device dissipates 2 W, its junction-to-ambient thermal resistance is 40 degrees C per watt and the air is at 25 degrees C. What is the junction temperature?
+- 65 degrees C
+- 80 degrees C
+- 50 degrees C
++ 105 degrees C
+= The rise is 2 x 40 = 80 degrees, added to 25 gives 105 degrees C. A heatsink or more copper lowers the thermal resistance.
+
+@Q Devices
+When is an IGBT usually preferred over a silicon MOSFET?
+- In a 5 V supply switching at 2 MHz
+- In a signal amplifier
+- In a battery gauge
++ In high-voltage, high-current drives at moderate switching frequency, such as motor inverters of several hundred volts
+= IGBTs keep a low on-state drop at high current and voltage but switch more slowly because of tail current. MOSFETs win at lower voltage and high frequency. SiC MOSFETs now compete in the high-voltage range too.
+
+@Q Half bridge
+Why is dead time inserted between the two switches of a half bridge?
+- To reduce the output voltage
+- To let the gate driver cool
+- To measure the current
++ To stop both switches conducting at once, which would short the supply
+= A switch takes time to turn off. Without a short gap both conduct together (shoot-through) and a large current flows from the supply to ground. During the gap the body diodes carry the inductive current.
+
+@Q Protection
+Why is a diode placed across a relay coil driven by a transistor?
+- To increase the coil current
+- To convert AC to DC
+- To speed up switching on
++ To give the coil current a path when the transistor turns off, preventing a high voltage spike
+= The current in an inductor cannot stop instantly. Without the diode the voltage rises until something breaks down, often the transistor.
+
+@Q Rectifiers
+What is the average output of an ideal full-wave rectifier fed with 230 V rms, with no filter?
+- About 230 V
+- About 325 V
+- About 104 V
++ About 207 V
+= The peak is 230 x 1.414 = 325 V. The average of a full-wave rectified sine is 2 x peak / pi = 207 V. With a large filter capacitor and light load it approaches the 325 V peak.
+
+@Q PWM control
+A 12 V supply is chopped at 70 percent duty into a motor. What average voltage does the motor see, ideally?
+- 12 V
+- 3.6 V
+- 7 V
++ 8.4 V
+= The average is duty times supply: 0.7 x 12 = 8.4 V. The motor's inductance smooths the current.
+
+@Q Motor drives
+Which circuit lets you run a DC motor in both directions from one supply?
+- A half-wave rectifier
+- A single low-side switch
+- A voltage divider
++ An H-bridge of four switches
+= Closing one diagonal pair drives current one way through the motor, and the other pair reverses it. The two switches on the same leg must never be on together.
+
+@Q Motor drives
+In a BLDC motor, what replaces the brushes and commutator of a brushed DC motor?
+- A larger flywheel
+- A transformer
+- A second field winding
++ An electronic inverter that switches the phases according to the rotor position
+= Hall sensors or back-EMF sensing give the rotor position, and a three-phase bridge energises the right windings. There are no brushes to wear out.
+
+@Q Gate drive
+Why does a high-side N-channel MOSFET need a bootstrap or isolated gate supply?
+- Because N-channel devices have no gate
+- Because the low side switch is slower
+- To limit the drain current
++ Because its source rises to the supply voltage, and the gate must be driven about 10 V above the source
+= The gate voltage is measured from the source. A bootstrap capacitor charges while the low side is on and then floats up with the source to drive the gate.
+
+@Q Power quality
+What does a power factor of 0.6 mean for a load on the mains?
+- It uses 60 percent less energy
+- Its efficiency is 60 percent
+- It draws only 60 percent of the current
++ Only 60 percent of the apparent power (volt-amperes) is real power, so more current flows than necessary
+= Power factor is real power divided by apparent power. A low value from phase shift or distorted current raises line losses. Power factor correction circuits bring it close to 1.
+
+@Q Control
+In a voltage regulator, what does the integral term of a PI controller do?
+- Reacts to how fast the error changes
+- Limits the maximum current
+- Removes the switching ripple
++ Accumulates the error over time and so removes the steady-state error
+= A proportional term alone usually leaves a small remaining error. The integral keeps adjusting until it is zero. Clamp it (anti-windup) when the output saturates.
+
+@Q Conduction modes
+Explain continuous and discontinuous conduction mode in a DC-DC converter.
+= In continuous conduction mode the inductor current stays above zero for the whole switching period. In discontinuous mode it falls to zero before the period ends.
+= Discontinuous mode appears at light load, with a small inductor or a low switching frequency. In continuous mode the output depends mainly on the duty cycle; in discontinuous mode it also depends on the load, inductance and frequency, so the control behaves differently.
+= The boundary is where the average inductor current equals half the ripple current.
+
+@Q Snubbers
+Why are snubber circuits used, and what causes voltage ringing at a switch node?
+= Every layout has stray inductance, and switches have capacitance. When a switch turns off quickly the current in the stray inductance charges that capacitance, giving an overshoot and ringing that can exceed the device rating and cause interference.
+= A snubber, such as a resistor and capacitor across the switch, damps the ringing at the cost of some power. Better layout with a small, tight current loop and close decoupling capacitors reduces the cause, and a slower gate drive trades loss for lower noise.
+
+@Q Protection
+How would you protect a power converter against faults?
+= List the faults and give each a response: overcurrent (cycle-by-cycle limit in hardware, since software is too slow), output overvoltage, input undervoltage lockout, overtemperature and short circuit.
+= Add soft start to limit inrush current, a fuse as the last line, and reverse-polarity protection at the input. The safe state is normally all switches off, and the firmware should record why it tripped.
+
+@Q Measurement
+How do you measure the efficiency of a converter on the bench?
+= Measure input voltage and current and output voltage and current at the same time, then efficiency is output power over input power.
+= Measure voltages at the board terminals so wire drops are not counted, use suitable meters or shunts for current, let temperatures settle, and repeat across several loads and input voltages to plot the curve. Mention the accuracy of your instruments, since a 1 percent error matters when efficiency is above 90 percent.
+
+@Q Embedded control
+How would a microcontroller regulate the output of a buck converter?
+= A timer produces the PWM to the gate driver. The ADC samples the output voltage (and often the inductor current), triggered by the same timer so it samples at a quiet point in the cycle.
+= In the interrupt, compute the error from the set point, run a PI controller, clamp the duty cycle and write it to the compare register. The loop must finish well within its period.
+= Keep fast overcurrent protection in hardware with a comparator that can shut the PWM off on its own.
+
+@Q Interview: Bosch
+Why do you want to work on power electronics at Bosch?
+= Bosch works in automotive, industrial and consumer products where power conversion matters. Read the role description and the current business areas on the careers site first.
+= Name one area that interests you, connect it to a lab or project (a converter, a motor drive, a battery charger), and say what you want to learn, such as design verification and thermal testing.
+
+@Q Interview: Bosch
+Describe a power or electrical project you built or simulated.
+= Give the specification first (input, output, power), then the topology and why you chose it, how you sized the inductor, capacitor and switch, and what you measured or simulated against what you expected.
+= Include one thing that did not work and how you found the cause. Be honest about whether it was simulation or hardware.

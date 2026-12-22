@@ -5,12 +5,17 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const { ITEMS } = require("../data/tracks");
-const { findTarget } = require("../config/internTargets");
+const { findTarget, TARGETS } = require("../config/internTargets");
 
 // One company prep pack = one module of the embedded track, and it must be the first item of that company's pack
 const PACKS = [
     { module: "qualcomm", target: "qualcomm-hyderabad", questions: 35, open: 10, codeChecks: 8 },
     { module: "honeywell", target: "honeywell-hyderabad", questions: 35, open: 10, codeChecks: 8 },
+    { module: "nxp", target: "nxp-hyderabad", questions: 25, open: 6, codeChecks: 5 },
+    { module: "bosch", target: "bosch-hyderabad", questions: 24, open: 6, codeChecks: 0 },
+    { module: "synopsys", target: "synopsys-hyderabad", questions: 22, open: 5, codeChecks: 2 },
+    { module: "startups", target: "constelli-hyderabad", questions: 20, open: 5, codeChecks: 4 },
+    { module: "govlabs", target: "drdo-dlrl-hyderabad", questions: 22, open: 5, codeChecks: 0 },
 ];
 const itemsOf = (module) => ITEMS.filter((i) => i.track === "embedded" && i.module === module);
 
@@ -69,7 +74,12 @@ for (const p of PACKS) {
     });
 }
 
-test("each company pack lists a module that exists, and the two packs do not repeat a question", () => {
+test("each company pack lists a module that exists, and the packs do not repeat a question", () => {
     const texts = PACKS.flatMap((p) => itemsOf(p.module).map((q) => q.text));
     assert.equal(new Set(texts).size, texts.length);
+});
+
+test("every internship target starts with a company prep pack", () => {
+    const modules = new Set(PACKS.map((p) => p.module));
+    for (const t of TARGETS) assert.ok(t.pack[0].track === "embedded" && modules.has(t.pack[0].module), t.id);
 });

@@ -1,0 +1,235 @@
+@Q Timers
+A timer is clocked at 16 MHz with a prescaler register of 15999 and an auto-reload value of 999 (the counter divides by register value plus one). How often does it overflow?
+- 1000 times a second
+- 16 times a second
+- Once every 16 seconds
++ Once a second
+= The prescaler divides 16 MHz by 16000, giving a 1 kHz count. The counter counts 1000 steps (0 to 999) before it overflows, so the update happens once a second.
+
+@Q PWM
+A PWM timer has an auto-reload of 999 and a compare value of 250 in PWM mode 1, counting up. What is the duty cycle?
+- 75 percent
+- 2.5 percent
+- 50 percent
++ 25 percent
+= The output is active while the counter is below the compare value: 250 of 1000 counts, which is 25 percent. The frequency is set by the auto-reload and prescaler, the duty cycle by the compare value.
+
+@Q ADC
+A 10-bit ADC with a 5 V reference returns 512. What is the input voltage, approximately?
+- 0.5 V
+- 5 V
+- 1.25 V
++ 2.5 V
+= A 10-bit converter has 1024 levels. 512 is half of them, so the input is about half the reference, 2.5 V.
+
+@Q CAN
+Two CAN nodes start sending at the same time, with identifiers 0x120 and 0x0F0. What happens?
+- Both frames are destroyed and both retry after a random delay
+- The node with 0x120 wins because its number is larger
+- The master node decides
++ The frame with 0x0F0 wins arbitration and continues, and the other node stops and retries later
+= CAN is wired so that a dominant 0 overrides a recessive 1. While sending its identifier each node reads the bus, and the one that sends 1 but reads 0 backs off. The lower identifier therefore has higher priority, and no data is lost. CAN has no master.
+
+@Q CAN
+Why does a CAN bus have a 120 ohm resistor at each end?
+- To power the transceivers
+- To limit the current of each node
+- To set the bit rate
++ To match the cable impedance so signals do not reflect from the ends
+= A high-speed CAN cable has about 120 ohm characteristic impedance. Without termination the edges reflect and corrupt bits. With both resistors in place you measure about 60 ohm between CANH and CANL with power off, which is a quick wiring check.
+
+@Q I2C
+What are the usual clock speeds of I2C standard mode and fast mode?
+- 9600 Hz and 115200 Hz
+- 1 MHz and 10 MHz
+- 10 kHz and 50 kHz
++ 100 kHz and 400 kHz
+= Standard mode goes up to 100 kbit/s and fast mode up to 400 kbit/s. Faster modes exist, but both ends and the pull-up resistors must support them. I2C was designed by Philips, the company NXP grew out of.
+
+@Q SPI
+An SPI master talks to three slaves, each with its own chip select. How many signal wires leave the master, not counting ground?
+- 3
+- 4
+- 12
++ 6
+= MOSI, MISO and the clock are shared, and each slave needs its own chip select: 3 plus 3 is 6. I2C would need only two wires for the same devices, but runs slower.
+
+@Q UART
+At 9600 baud with 8 data bits, no parity and 1 stop bit, about how many bytes can be sent each second?
+- 9600
+- 1200
+- 800
++ 960
+= Each byte is sent with a start bit, 8 data bits and a stop bit, 10 bits in all. 9600 divided by 10 is 960 bytes a second.
+
+@Q Bit manipulation
+What does this print?
+```
+#define BIT(n) (1u << (n))
+int main(void) {
+    uint32_t cr = 0;
+    cr |= BIT(0) | BIT(2) | BIT(4);
+    cr &= ~BIT(2);
+    printf("%u", (unsigned)cr);
+}
+```
+- 21
+- 5
+- 20
++ 17
+= Bits 0, 2 and 4 give 1 + 4 + 16 = 21. Clearing bit 2 removes 4, leaving 17.
+
+@Q Registers
+What does this print?
+```
+typedef struct { uint32_t MODER; uint32_t OTYPER; uint32_t OSPEEDR; uint32_t PUPDR; uint32_t IDR; uint32_t ODR; } GPIO_t;
+int main(void) {
+    printf("%d %d", (int)offsetof(GPIO_t, IDR), (int)offsetof(GPIO_t, ODR));
+}
+```
+- 4 5
+- 32 40
+- 12 16
++ 16 20
+= Every member is 4 bytes, so IDR, the fifth, is at offset 16 and ODR at 20. Drivers lay a struct over a peripheral's base address this way, so the order and size of members must match the reference manual.
+
+@Q Integer types
+What does this print?
+```
+int main(void) {
+    uint8_t high = 0x12, low = 0x34;
+    uint16_t value = (uint16_t)((high << 8) | low);
+    printf("0x%04X", value);
+}
+```
+- 0x3412
+- 0x0046
+- 0x0034
++ 0x1234
+= high is promoted to int before the shift, so no bits are lost: 0x1200 OR 0x34 is 0x1234. This is how two 8-bit sensor registers are combined into one reading.
+
+@Q Signed data
+What does this print?
+```
+int main(void) {
+    uint8_t high = 0xFF, low = 0x9C;
+    int16_t value = (int16_t)((high << 8) | low);
+    printf("%d", value);
+}
+```
+- 65436
+- 156
+- -156
++ -100
+= The combined bits are 0xFF9C. As a signed 16-bit two's complement number that is 65436 - 65536 = -100. Many sensors report negative temperatures or accelerations this way.
+
+@Q State machines
+What does this print?
+```
+typedef enum { IDLE, RUN, FAULT } state_t;
+static state_t step(state_t s, int ev) {
+    if (ev == 9) return FAULT;
+    if (s == IDLE && ev == 1) return RUN;
+    if (s == RUN && ev == 0) return IDLE;
+    return s;
+}
+int main(void) {
+    int events[] = { 1, 0, 1, 9, 0 };
+    state_t s = IDLE;
+    for (int i = 0; i < 5; i++) s = step(s, events[i]);
+    printf("%d", (int)s);
+}
+```
+- 0
+- 1
+- 3
++ 2
+= The states go RUN, IDLE, RUN, then FAULT on event 9. Event 0 only leaves RUN, so FAULT stays. FAULT has the value 2.
+
+@Q Interrupts
+Which is good practice inside an interrupt handler?
+- Print a long debug message
+- Wait in a delay loop for the next byte
+- Allocate memory for the received data
++ Clear the interrupt flag, save the data, set a flag or notify a task, and return
+= A handler should be short and must not block. Long work delays other interrupts, and functions such as printf and malloc are slow and often not safe to call from an interrupt.
+
+@Q Interrupts
+An interrupt handler runs again and again as soon as it returns. What is the most likely cause?
+- The stack is too large
+- The clock is too fast
+- The handler is declared static
++ The pending flag of the peripheral was not cleared in the handler
+= While the flag stays set the interrupt remains pending, so the core enters the handler again. The reference manual says how each flag is cleared: by writing to a register or by reading the data.
+
+@Q DMA
+What is the main benefit of DMA when receiving a large block from a peripheral?
+- The data is compressed
+- The clock speed doubles
+- No memory is needed for the data
++ The hardware moves the data to memory without the CPU handling each byte, and interrupts it only when done or half done
+= DMA frees the CPU and avoids lost bytes at high rates. Remember that the buffer must stay valid until the transfer ends, and on cores with a data cache the cache must be handled.
+
+@Q Debugging
+A program jumps into the HardFault handler. How do you find the cause?
+= Connect a debugger and stop in the handler. On a Cortex-M the hardware stacked R0 to R3, R12, LR, PC and xPSR when the fault happened, so read the stacked PC from the active stack pointer to see the instruction that failed, and LR to see the caller.
+= Then read the fault status registers (CFSR and HFSR, with BFAR or MMFAR when valid, on Cortex-M3 and above) to learn whether it was a bus, memory or usage fault.
+= Common causes: a null or corrupt pointer, an array overrun, stack overflow, an unaligned access, or using a peripheral before its clock is on. After the fix, keep a handler that logs these values so a field failure can be diagnosed.
+
+@Q Debugging
+A sensor on I2C does not answer. What steps do you take?
+= Check the basics first: power and ground at the sensor, the right pins, and pull-up resistors on SDA and SCL (both lines should idle high).
+= Put a logic analyser or oscilloscope on the bus. Is there a clock? Is the address byte what the datasheet says, remembering the 7-bit address versus the shifted 8-bit form? Is there an acknowledge after the address?
+= Check the clock of the I2C peripheral and the pin alternate-function setting, lower the speed to 100 kHz, and run an address scan. If SDA is stuck low after a reset, clock SCL a few times to release the slave.
+
+@Q Testing
+How do you test firmware that depends on hardware?
+= Separate the logic from the hardware: put register access behind a small driver interface, so the logic (parsers, state machines, filters) can be unit tested on a PC with a fake driver.
+= Test on the board next: each driver alone, then together, with a logic analyser to check timing. Include bad cases such as a missing sensor, a full buffer, noise and power loss.
+= For larger projects use hardware-in-the-loop testing, where a rig generates the inputs and checks the outputs automatically, and run the tests on every change.
+
+@Q Boot
+What happens between reset and the first line of main on a microcontroller?
+= The core loads the initial stack pointer and the reset handler address from the vector table. The startup code then copies the .data section (initialised variables) from flash to RAM and fills .bss with zeros.
+= It usually sets up the clock system (often in SystemInit), initialises the C library, and in C++ runs the constructors of global objects. Then it calls main.
+= If a global variable has a wrong value at the start, check the linker script and the startup code.
+
+@Q C++ in firmware
+Which C++ features are useful in firmware, and which need care?
+= Useful and cheap: classes to group a driver with its data, constructors for setup, references, const and constexpr, templates for type-safe buffers, namespaces, and RAII to release a lock or re-enable interrupts automatically.
+= Care needed: dynamic memory (new, standard containers), exceptions and run-time type information add code size and unpredictable timing, so many teams switch them off. Heavy template use can bloat flash. Virtual functions cost little but add a table lookup.
+= Also watch the order of global constructors, which is not defined across source files.
+
+@Q Watchdog
+Where should the watchdog be refreshed?
+- In a timer interrupt, so it is never missed
+- Inside every delay loop
+- Only once at startup
++ In the main loop or a supervising task, only after the important parts have shown they are still working
+= Refreshing from a timer interrupt keeps the watchdog happy even when the main program is stuck, which defeats it. Refresh it only when the program is really making progress.
+
+@Q GPIO
+When should an output pin be configured as open drain instead of push-pull?
+- When it must drive an LED as brightly as possible
+- When it must switch as fast as possible
+- When it is an analog input
++ When several devices share the line, or the line is pulled up to a different voltage, as on I2C
+= An open-drain output can only pull low, and a resistor pulls high. Two devices can then share a line without one driving high against another driving low.
+
+@Q Power
+Which change usually saves the most power in a battery device that is idle most of the time?
+- Using smaller variables
+- Raising the clock and never sleeping
+- Removing the watchdog
++ Sleeping in a low-power mode between events and turning unused peripheral clocks off
+= The average current decides battery life. Sleeping for most of the time and switching off what is unused reduces it far more than small code changes.
+
+@Q Interview: NXP
+Why do you want to intern at NXP?
+= NXP makes microcontrollers and processors used in automotive, industrial and connected devices. Check the careers page for the team's current focus before the interview.
+= Say which of that interests you and tie it to your own work, for example a board you have programmed or a bus you have debugged. Then say what you want to learn, such as production driver code, testing and reviews.
+
+@Q Interview: NXP
+Describe a peripheral driver you wrote, from the datasheet to working code.
+= Choose one you really wrote. Say what the peripheral does, what you read in the datasheet or reference manual (clock enable, pin setup, configuration registers, status flags), and how you structured the code (init, read, write, error handling).
+= Explain whether it used polling, interrupts or DMA and why, how you verified it on hardware, and one bug you hit. Expect follow-ups on every register you mention.

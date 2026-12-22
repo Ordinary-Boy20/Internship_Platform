@@ -78,10 +78,15 @@ const TRACKS = [
             },
             {
                 name: "Company prep packs",
-                about: "Questions in the style of what one company's interviewers have been reported to ask, for the Internship tracker. Short, interview-style and harder than the module questions.",
+                about: "Practice questions for the Internship tracker. Qualcomm and Honeywell follow topics from interview reports; the others are built from the job listing or branch basics, because no reports were found. None are real company questions.",
                 modules: [
                     { key: "honeywell", name: "Honeywell interview pack", links: [link("Honeywell careers", "https://careers.honeywell.com")], project: "Record a one-minute introduction and a two-minute project talk, and play them back to check that they are clear." },
                     { key: "qualcomm", name: "Qualcomm interview pack", links: [link("Qualcomm careers", "https://www.qualcomm.com/company/careers")], project: "Explain your best project in two minutes, then answer five follow-up questions on it out loud." },
+                    { key: "nxp", name: "NXP interview pack", project: "Write one peripheral driver from the reference manual and explain every register you set." },
+                    { key: "bosch", name: "Bosch power electronics pack", project: "Design a buck converter on paper or in a simulator and explain each component value." },
+                    { key: "synopsys", name: "Synopsys digital design pack", project: "Write and simulate a sequence detector in Verilog, then explain its timing." },
+                    { key: "startups", name: "Smaller Hyderabad firms pack", project: "Build a data logger and explain it in one minute to a non-engineer." },
+                    { key: "govlabs", name: "Government labs pack", project: "Summarise your academic project on one page, with its result and limits." },
                 ],
             },
         ],

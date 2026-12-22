@@ -1,0 +1,165 @@
+@Q Modulation
+What is the bandwidth of a double-sideband AM signal whose message goes up to 5 kHz?
+- 5 kHz
+- 2.5 kHz
+- 20 kHz
++ 10 kHz
+= AM has an upper and a lower sideband, each as wide as the message, so the bandwidth is twice the highest message frequency.
+
+@Q Modulation
+By Carson's rule, what is the approximate bandwidth of FM with 75 kHz deviation and a 15 kHz message?
+- 90 kHz
+- 150 kHz
+- 30 kHz
++ 180 kHz
+= Bandwidth is about 2 x (deviation + highest message frequency) = 2 x (75 + 15) = 180 kHz.
+
+@Q Radar
+A radar echo returns 100 microseconds after the pulse is sent. How far is the target?
+- 30 km
+- 1.5 km
+- 3 km
++ 15 km
+= The wave travels there and back, so range = c x t / 2 = 3e8 x 100e-6 / 2 = 15 000 m.
+
+@Q Radar
+What does the Doppler shift in a radar echo tell you?
+- The size of the antenna
+- The temperature of the target
+- The height of the radar
++ The target's speed towards or away from the radar
+= A moving target changes the returned frequency in proportion to its radial speed.
+
+@Q Waves
+What is the wavelength of a 10 GHz signal in air?
+- 30 cm
+- 3 mm
+- 10 m
++ 3 cm
+= Wavelength = c / f = 3e8 / 1e10 = 0.03 m.
+
+@Q Antennas
+About how long is a half-wave dipole for 300 MHz?
+- 1 m
+- 5 cm
+- 3 m
++ 0.5 m
+= The wavelength is 1 m, so half a wave is 0.5 m. Practical dipoles are cut slightly shorter.
+
+@Q Transmission lines
+A line is terminated in a load equal to its characteristic impedance. What are the reflection coefficient and VSWR?
+- 1 and infinity
+- -1 and 0
+- 0.5 and 3
++ 0 and 1
+= The reflection coefficient is (ZL - Z0) / (ZL + Z0), which is 0 for a matched load, so there is no standing wave and the VSWR is 1.
+
+@Q Decibels
+A power level doubles. How much is that in decibels?
+- 2 dB
+- 6 dB
+- 10 dB
++ About 3 dB
+= 10 x log10(2) is about 3 dB. For voltage into the same impedance, doubling is about 6 dB.
+
+@Q Signals
+The output of a linear time-invariant system is found from its input and impulse response by which operation?
+- Multiplication in time
+- Differentiation
+- Correlation with itself
++ Convolution
+= In time the output is the convolution of the input with the impulse response. In the frequency domain this becomes multiplication by the transfer function.
+
+@Q Analog electronics
+What does a common-emitter amplifier do to the phase of a signal in its mid band?
+- Leaves it unchanged
+- Delays it by 90 degrees
+- Removes it
++ Inverts it, a 180 degree shift
+= When the base voltage rises the collector current rises and the collector voltage falls.
+
+@Q Analog electronics
+In what region does a Zener diode work when used as a voltage regulator?
+- Forward bias
+- Unbiased
+- Saturation
++ Reverse breakdown
+= In reverse breakdown its voltage stays nearly constant over a range of current. A series resistor limits the current.
+
+@Q Analog electronics
+Which describes an ideal op-amp?
+- Zero gain and low input impedance
+- Unit gain and high output impedance
+- Low bandwidth and large offset
++ Infinite gain and input impedance, zero output impedance
+= With negative feedback these give the two working rules: no input current and equal voltages at the two inputs.
+
+@Q Digital electronics
+Which flip-flop toggles its output when its input is 1 at a clock edge?
+- D
+- SR
+- A latch with no clock
++ T
+= A T flip-flop holds when T is 0 and toggles when T is 1. A JK flip-flop with J = K = 1 does the same.
+
+@Q Microprocessors
+A processor has a 16-bit address bus and byte-addressable memory. How much memory can it address?
+- 16 KB
+- 1 MB
+- 32 KB
++ 64 KB
+= 2 to the power 16 is 65 536 bytes, which is 64 KB. The 8085 is such a processor.
+
+@Q Remote sensing
+What is the difference between an active and a passive remote sensing system?
+- Active satellites move and passive ones do not
+- Passive systems use more power
+- Active systems work only in daylight
++ An active system sends its own signal and measures the return, while a passive one measures natural radiation
+= Radar is active and can work at night and through cloud. Optical cameras are passive and mostly need sunlight.
+
+@Q Noise
+What does a higher signal-to-noise ratio mean?
+- The signal is weaker
+- The bandwidth is larger
+- The noise is stronger than the signal
++ The signal is stronger compared with the noise
+= SNR is signal power over noise power, often in decibels. Higher means the information is easier to recover.
+
+@Q Filters
+Which filter keeps only a range of frequencies between two limits?
+- Low-pass
+- High-pass
+- Band-stop
++ Band-pass
+= A band-pass filter passes the band and attenuates below and above it. Receivers use it to select a channel.
+
+@Q Communication systems
+Why is modulation used to send a low-frequency message by radio?
+= An antenna must be a reasonable fraction of a wavelength, and at audio frequencies that is many kilometres. Shifting the message to a high carrier makes antennas practical.
+= It also lets many stations share the air on different carriers, and some methods such as FM resist noise better.
+
+@Q Signals
+Explain sampling, aliasing and why an anti-aliasing filter is used.
+= Sampling takes values of a signal at regular times. If the sampling rate is not more than twice the highest frequency, higher frequencies appear as false lower ones, which is aliasing, and cannot be separated afterwards.
+= An analog low-pass filter before the converter removes the frequencies above half the sampling rate.
+
+@Q Radar
+Explain how a simple pulse radar measures range and speed, and what limits its range resolution.
+= It sends a short pulse and times the echo: range is half the delay times the speed of light. Speed comes from the Doppler shift, measured across many pulses.
+= Range resolution is about c times pulse width divided by 2, so shorter pulses separate closer targets but carry less energy. Pulse compression uses a long coded pulse to get both.
+
+@Q Interview: government lab
+Why do you want to intern at a government research laboratory?
+= Name the laboratory's field (for example defence electronics at DLRL or remote sensing at NRSC), check it on the official site, and connect it to a subject or project of yours.
+= Say what you hope to learn and that you can follow security and documentation rules. Do not ask about or guess at classified work.
+
+@Q Interview: government lab
+Describe your academic project and what you would do next if given six months.
+= Give the aim, method, your part and the result, including limits.
+= For the next step choose something concrete and realistic, such as testing with real data, improving one measured number or moving from simulation to hardware.
+
+@Q Application
+What should you have ready before applying to a DRDO or ISRO internship?
+= Read the current notice for the exact rules, since eligibility and documents change.
+= Typically expect to need marksheets and CGPA, a resume, identity proof and a letter from your college. Check the deadline, how to send the application and the minimum duration, and apply early.

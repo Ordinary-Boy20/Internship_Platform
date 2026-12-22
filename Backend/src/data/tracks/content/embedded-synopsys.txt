@@ -1,0 +1,184 @@
+@Q Timing
+A path has a clock-to-output delay of 1 ns, combinational delay of 6 ns and setup time of 1 ns. With no skew, what is the maximum clock frequency?
+- 166 MHz
+- 1 GHz
+- 100 MHz
++ 125 MHz
+= The period must be at least 1 + 6 + 1 = 8 ns, so the frequency is at most 1 / 8 ns = 125 MHz.
+
+@Q Timing
+Why can a hold-time violation not be fixed by slowing the clock?
+- Because slowing the clock raises the voltage
+- Because hold time is zero in all flip-flops
+- Because the clock cannot be slowed
++ Because the hold check is between the same clock edge at both flip-flops, so the period does not appear in it
+= Hold requires the new data not to arrive too soon after the edge: clock-to-output plus logic delay must exceed hold time plus skew. The fix is to add delay or reduce skew.
+
+@Q Verilog
+In a clocked always block, which assignment should be used for registers?
+- Blocking (=)
+- Continuous assign
+- Either, they are identical
++ Non-blocking (<=)
+= Non-blocking assignments evaluate all right-hand sides first and update together, matching how flip-flops behave. Blocking assignments are used for combinational blocks. Mixing them causes simulation and synthesis mismatches.
+
+@Q Verilog
+A combinational always block assigns y only when en is 1, with no else branch and no default. What does synthesis infer?
+- A flip-flop
+- A multiplexer only
+- Nothing, it is optimised away
++ A latch, because y must keep its old value when en is 0
+= Unintended latches are a classic mistake. Assign every output on every path, for example by giving a default value at the top of the block.
+
+@Q FSM
+What is the difference between a Moore and a Mealy machine?
+- Moore has no states
+- Mealy has no inputs
+- Moore is asynchronous and Mealy is synchronous
++ A Moore output depends only on the state, while a Mealy output depends on the state and the inputs
+= Mealy machines often need fewer states and react in the same cycle, but their outputs can glitch with the inputs. Moore outputs are cleaner.
+
+@Q CMOS
+How many transistors are in a two-input static CMOS NAND gate?
+- 2
+- 6
+- 8
++ 4
+= Two PMOS in parallel pull the output high and two NMOS in series pull it low.
+
+@Q CMOS
+Why is NAND usually preferred over NOR in CMOS design?
+- NOR cannot be built in CMOS
+- NAND uses no PMOS
+- NAND needs no power
++ NOR needs PMOS transistors in series, which are weaker than NMOS, so it is slower or larger
+= Holes move more slowly than electrons, so PMOS has higher resistance for the same size. Stacking them in series makes the NOR pull-up slow.
+
+@Q Power
+In CMOS dynamic power, what happens if only the supply voltage is halved?
+- It halves
+- It stays the same
+- It drops to one eighth
++ It drops to one quarter
+= Dynamic power is about activity x capacitance x voltage squared x frequency. Halving the voltage gives a quarter, but the circuit also gets slower.
+
+@Q Power
+What is clock gating used for?
+- To double the clock frequency
+- To fix hold violations
+- To generate reset
++ To stop the clock to idle logic and so cut dynamic power
+= The clock network switches every cycle and is a large part of the power. Gating it where data does not change saves it. Use proper clock-gating cells to avoid glitches.
+
+@Q Counters
+What is the minimum number of flip-flops for a mod-10 counter?
+- 10
+- 5
+- 3
++ 4
+= Ten states need 4 bits, since 3 flip-flops give only 8 states.
+
+@Q Counters
+How many distinct states does a 4-bit Johnson counter have?
+- 4
+- 16
+- 15
++ 8
+= A Johnson counter feeds the inverted last bit back to the first and cycles through 2n states, so 8. A plain ring counter has n.
+
+@Q Number systems
+What is the Gray code of the binary number 1011?
+- 1101
+- 1001
+- 0100
++ 1110
+= Gray = binary XOR (binary shifted right by one): 1011 XOR 0101 = 1110. Adjacent Gray codes differ in one bit.
+
+@Q Number systems
+How is -5 written in 8-bit two's complement?
+- 10000101
+- 11111010
+- 00000101
++ 11111011
+= Start with 00000101, invert to 11111010 and add 1 to get 11111011.
+
+@Q Boolean algebra
+By De Morgan's law, NOT (A AND B) equals which expression?
+- (NOT A) AND (NOT B)
+- A OR B
+- NOT (A OR B)
++ (NOT A) OR (NOT B)
+= Inverting an AND gives an OR of the inverted inputs. This is why a NAND gate is also a bubbled-input OR.
+
+@Q ASIC flow
+Which order of ASIC design steps is correct?
+- Place and route, then RTL, then synthesis
+- Synthesis, then specification, then tape-out
+- RTL, then tape-out, then verification
++ Specification, RTL design and verification, synthesis, place and route, timing sign-off, tape-out
+= Verification also repeats after later steps, but this is the basic order from idea to manufacture.
+
+@Q Tools
+What does static timing analysis do?
+- Simulates the design with test vectors
+- Measures the chip after manufacture
+- Checks the syntax of the code
++ Checks the delays of all timing paths against the constraints without applying input patterns
+= It is fast and covers every path, but it needs correct constraints and does not check that the logic function is right. That is what verification is for.
+
+@Q C basics
+What does this print?
+```
+int main(void) {
+    unsigned x = 0x0F;
+    printf("%u %u %u", x << 2, x >> 2, x ^ 0xFF);
+}
+```
+- 30 7 240
+- 60 4 0
+- 17 13 255
++ 60 3 240
+= 15 shifted left by 2 is 60, shifted right by 2 is 3, and 0x0F XOR 0xFF is 0xF0, which is 240.
+
+@Q C basics
+What does this print?
+```
+static unsigned fact(unsigned n) { return n < 2 ? 1u : n * fact(n - 1); }
+int main(void) {
+    printf("%u", fact(5));
+}
+```
+- 15
+- 24
+- 25
++ 120
+= The recursion multiplies 5 x 4 x 3 x 2 x 1 = 120. Mention that each call uses stack, which matters in embedded code.
+
+@Q Design question
+Design a finite state machine that detects the sequence 1011 on a serial input, with overlap.
+= Use states for the longest prefix matched: S0 (nothing), S1 (1), S2 (10), S3 (101).
+= S0: 1 goes to S1, 0 stays. S1: 0 goes to S2, 1 stays. S2: 1 goes to S3, 0 goes to S0. S3: 1 detects the sequence and goes to S1 (the last 1 can start a new match), 0 goes to S2.
+= As a Mealy machine the output is 1 during the S3 to S1 transition. A Moore version needs one extra state for the output. Then draw the state table and say how you would test it.
+
+@Q Design question
+Explain synchronous and asynchronous reset and their trade-offs.
+= A synchronous reset takes effect on a clock edge. It is easy for timing analysis and filters short glitches, but needs a running clock and adds logic in the data path.
+= An asynchronous reset acts at once, without a clock, but releasing it near a clock edge can cause metastability.
+= The common solution is to assert reset asynchronously and release it synchronously through a two-flip-flop synchronizer.
+
+@Q Design question
+What is clock skew, and how does it affect setup and hold?
+= Skew is the difference in arrival time of the clock at two flip-flops.
+= If the capturing flip-flop gets the clock later (positive skew), setup becomes easier because there is more time, but hold becomes harder. Negative skew does the reverse.
+= Clock tree synthesis tries to keep skew small and controlled.
+
+@Q Design question
+Compare FPGA and ASIC, and say when you would choose each.
+= An FPGA is configured after manufacture: quick to develop, cheap to change, low upfront cost, but higher unit cost, more power and lower speed.
+= An ASIC is manufactured for one design: high upfront cost and long schedule, but low unit cost at volume, better speed and power.
+= Choose an FPGA for prototypes, low volumes or changing standards, and an ASIC for high volume with a stable design.
+
+@Q Interview: Synopsys
+Why do you want to work in chip design tools and IP at Synopsys?
+= Synopsys is known for chip design (EDA) software and design IP. Check the role page for which group you are applying to.
+= Connect it to your digital electronics or programming work, and say what you want to learn. Be honest if your experience is embedded software: say which part of the role it helps with.
