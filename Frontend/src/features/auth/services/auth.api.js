@@ -1,9 +1,19 @@
 import api from "../../services/api";
 
-export async function register({ name, email, password, role, cgpa, branch, skills, adminCode }) {
+export async function register({ name, email, password, role, cgpa, branch, skills, adminCode, code }) {
     const { data } = await api.post("/auth/register", {
-        name, email, password, role, cgpa, branch, skills, adminCode
+        name, email, password, role, cgpa, branch, skills, adminCode, code
     });
+    return data;
+}
+
+export async function getRegisterOptions() {
+    const { data } = await api.get("/auth/register/options");
+    return data.data;
+}
+
+export async function sendRegisterCode(email) {
+    const { data } = await api.post("/auth/register/code", { email });
     return data;
 }
 
