@@ -80,6 +80,7 @@ const TRACKS = [
                 name: "Company prep packs",
                 about: "Questions in the style of what one company's interviewers have been reported to ask, for the Internship tracker. Short, interview-style and harder than the module questions.",
                 modules: [
+                    { key: "honeywell", name: "Honeywell interview pack", links: [link("Honeywell careers", "https://careers.honeywell.com")], project: "Record a one-minute introduction and a two-minute project talk, and play them back to check that they are clear." },
                     { key: "qualcomm", name: "Qualcomm interview pack", links: [link("Qualcomm careers", "https://www.qualcomm.com/company/careers")], project: "Explain your best project in two minutes, then answer five follow-up questions on it out loud." },
                 ],
             },

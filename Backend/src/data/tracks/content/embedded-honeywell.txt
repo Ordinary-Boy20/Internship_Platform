@@ -1,0 +1,400 @@
+@Q Self-introduction
+Give a one-minute introduction of yourself for an embedded internship interview.
+= Use four short parts and keep to about 60 seconds: who you are (name, college, branch, year); the one or two things that make you right for embedded work (a project, a board you have programmed, a subject you enjoy), each with a concrete detail; what you are learning or looking for now; and a closing line that invites questions, for example "I would be happy to go into any of these projects in detail".
+= Do not read out your CV or list every subject. Pick the two projects you can explain best, because the interviewer will probably start the technical part from what you mention.
+= Practise it out loud with the Daily communication page and listen to the recording once. Check that you sound natural and say fewer than three filler words.
+
+@Q Favourite subject
+The interviewer asks for your favourite subject and then asks a basic question on it. What is the best preparation?
+- Name the subject that sounds most advanced
+- Name the subject you scored highest in, without revising it
+- Say you like all subjects equally, so there are no follow-ups
++ Choose a subject you have used in a project or lab and can explain from the basics up to one hard case
+= The follow-up always comes. Pick a subject you can defend in three steps: a definition, a worked example, and one difficult scenario. For an electrical student, that might be control systems, digital electronics, or microcontrollers, connected to something you have built.
+
+@Q Storage classes
+What does this print?
+```
+static int next(void) { static int n = 10; n += 5; return n; }
+int main(void) {
+    int a = next();
+    int b = next();
+    printf("%d %d", a, b);
+}
+```
+- 15 15
+- 10 15
+- 10 10
++ 15 20
+= A static local variable is created and initialised once, and keeps its value between calls. So n goes 10, then 15 on the first call, then 20 on the second.
+
+@Q Storage classes
+Which statement about the storage classes in C is correct?
+- extern allocates a new variable each time it is written
+- A static global variable can be used from any other file
+- auto variables keep their value between function calls
++ A static global variable is visible only inside its own file, while extern declares a variable that is defined in another file
+= static at file level gives internal linkage, which hides the name from other files. extern says "this exists somewhere else" and allocates nothing. auto is the default for locals and lives on the stack, so it does not keep its value.
+
+@Q volatile
+A main loop waits for a flag that an interrupt sets:
+```
+static int ready = 0;
+void ISR(void) { ready = 1; }
+int main(void) {
+    while (!ready) { }
+    start();
+}
+```
+Why can this loop run forever when compiled with optimisation, and what is the fix?
+- The interrupt cannot change a global variable. Use a local variable.
+- The loop is too fast. Add a delay inside it.
+- The compiler removes start(). Move it before the loop.
++ The compiler sees that nothing in the loop changes ready, so it reads it once. Declare ready as volatile so every check reads memory.
+= Without volatile the compiler may keep ready in a register and turn the loop into an endless one. volatile says the value can change outside the code it can see (an interrupt, hardware, another core), so each access is performed. Note that volatile does not make multi-byte updates atomic.
+
+@Q volatile
+What does const volatile mean on a variable such as a hardware status register?
+- It is a contradiction, so the compiler refuses it
+- The value never changes, so the compiler may store it in flash
+- The variable can be written by the program and is cached in a register
++ The program must not write it (const), but it can change by itself (volatile), so every read goes to the register
+= const stops your code from modifying it, and volatile stops the compiler from assuming it stays the same. A read-only status register or a free-running timer value is the usual example.
+
+@Q Arrays
+What does this print?
+```
+int main(void) {
+    int a[5] = { 1, 2 };
+    int sum = 0;
+    for (int i = 0; i < 5; i++) sum += a[i];
+    printf("%d %d", sum, a[4]);
+}
+```
+- 3 2
+- It is undefined because a[2] to a[4] are not set
+- 15 0
++ 3 0
+= When an initialiser lists fewer values than the array holds, the rest are set to zero. So the elements are 1, 2, 0, 0, 0, which sum to 3.
+
+@Q Arrays
+What happens when this code runs?
+```
+int a[4] = { 1, 2, 3, 4 };
+for (int i = 0; i <= 4; i++) a[i] = 0;
+```
+- The compiler reports an error for the index 4
+- The loop stops by itself at the end of the array
+- Nothing, because a[4] is created when needed
++ It writes one element past the end of the array, which is undefined behaviour and can overwrite a neighbouring variable
+= C does no bounds checking. a[4] is outside the array, so the write lands on whatever sits next to it in memory (another variable, a saved register, a return address). This off-by-one error is a classic cause of a crash that appears far from the bug.
+
+@Q String functions
+What does this print?
+```
+int main(void) {
+    char s[] = "boot";
+    char *p = "boot";
+    printf("%d %d %d", (int)strlen(s), (int)sizeof(s), (int)(sizeof(p) == sizeof(char *)));
+}
+```
+- 4 4 1
+- 5 5 1
+- 4 5 0
++ 4 5 1
+= strlen counts the characters before the terminating zero: 4. sizeof the array counts all bytes including the terminator: 5. sizeof of a pointer is the size of the pointer itself, so the comparison is true.
+
+@Q String functions
+What is the danger in this code?
+```
+char dst[4];
+strncpy(dst, "abcdef", 4);
+printf("%s", dst);
+```
+- strncpy writes more than 4 bytes
+- The string literal cannot be copied
+- printf cannot print a char array
++ strncpy copies 4 characters with no terminating zero, so printf reads past the end of dst
+= When the source is as long as or longer than the limit, strncpy does not add the zero. Copy at most size-1 bytes and then set the last byte to zero yourself, or use snprintf. Also remember that strcpy has no limit at all and is a common source of buffer overflows.
+
+@Q String functions
+What does this print?
+```
+int main(void) {
+    char s[] = "ABCDE";
+    char *a = s, *b = s + 4;
+    while (a < b) { char t = *a; *a++ = *b; *b-- = t; }
+    printf("%s", s);
+}
+```
+- ABCDE
+- EDCDE
+- DCBAE
++ EDCBA
+= Two pointers start at both ends and swap while they have not met: A and E, then B and D. The middle C stays. This is the standard way to reverse a string in place with no extra buffer.
+
+@Q Pointers coding
+What does this print?
+```
+int main(void) {
+    int a[] = { 5, 10, 15 };
+    int *p = a;
+    int x = *p++;
+    int y = *p;
+    int z = ++*p;
+    printf("%d %d %d", x, y, z);
+}
+```
+- 5 5 6
+- 10 10 11
+- 5 10 10
++ 5 10 11
+= *p++ reads a[0] (5) and then moves p to a[1]. y is a[1], which is 10. ++*p adds one to the value p points at, so a[1] becomes 11. Postfix ++ binds tighter than *, and the prefix ++ here applies to the value.
+
+@Q Pointers coding
+Write a function that swaps two integers using pointers, and explain why passing the values would not work.
+= void swap(int *x, int *y) { int t = *x; *x = *y; *y = t; }
+= Call it as swap(&a, &b). C passes arguments by value, so a function that takes two plain ints works on copies, and the caller's variables stay unchanged. Passing the addresses lets the function change the originals.
+= Mention the edge cases: both pointers must be valid, and swap(&a, &a) still works with a temporary variable (the XOR trick breaks, because it zeroes the value). In an interview, say that you would check for NULL if the function is part of a public interface.
+
+@Q Pointers coding
+Write your own strlen using pointers, and state its time cost.
+= size_t my_strlen(const char *s) { const char *p = s; while (*p) p++; return (size_t)(p - s); }
+= It walks the string until the terminating zero and returns the difference of the two pointers. The cost is proportional to the length of the string, which is O(n), because C does not store the length. That is why calling strlen in a loop condition on a long string is slow.
+= Use const because the function does not modify the string, and return size_t because it is the type for sizes.
+
+@Q Operators
+What does this print?
+```
+int main(void) {
+    int flags = 0x06;
+    if (flags & 0x04 == 0x04) printf("set");
+    else printf("clear");
+}
+```
+- set
+- It does not compile
+- The behaviour is undefined
++ clear
+= The comparison == has higher precedence than the bitwise &, so it is evaluated as flags & (0x04 == 0x04), which is flags & 1. That is 0 for 0x06, so the test fails even though bit 2 is set. Always write (flags & 0x04) == 0x04.
+
+@Q Operators
+What does this print?
+```
+int main(void) {
+    uint16_t adc = 2048;
+    uint32_t mv = (uint32_t)adc * 3300u / 4095u;
+    printf("%u", (unsigned)mv);
+}
+```
+- 1651
+- 1649
+- 0
++ 1650
+= 2048 x 3300 is 6 758 400, and dividing by 4095 gives 1650.5, which integer division truncates to 1650. The cast to 32 bits matters: on a 16-bit microcontroller the int multiplication would overflow, so converting first is the safe habit.
+
+@Q C++ basics
+What is operator overloading in C++, and when is it a good idea?
+= It lets you give a built-in operator a meaning for your own class, so that calls look natural. The operator is just a function with a special name. For example:
+= struct Vec2 { float x, y; Vec2 operator+(const Vec2 &o) const { return {x + o.x, y + o.y}; } };
+= Then a + b adds two vectors. It is good for types that behave like numbers or containers (vectors, complex numbers, fixed-point values, strings, smart pointers), where the meaning is obvious.
+= Rules and cautions: you cannot overload ::, ., .*, ?: and sizeof; you cannot create new operators or change precedence; keep the usual meaning (do not make + do subtraction); write it as a member when the left side is your class, or as a non-member (often a friend) when it is not, such as the stream operator <<.
+= On a microcontroller, check that overloaded operators do not hide dynamic memory use or slow loops. They are only a nicer syntax for a function call.
+
+@Q C++ basics
+Which operators cannot be overloaded in C++?
+- The arithmetic operators + - * /
+- The subscript [] and call () operators
+- The assignment = and arrow -> operators
++ The scope operator ::, member access ., pointer-to-member .*, the conditional ?: and sizeof
+= These operators have meanings the language needs to keep fixed. The others, including [], (), = and ->, can be overloaded, and are often the ones you write for container and smart-pointer classes.
+
+@Q C++ basics
+What does this C++ program print?
+```
+struct A { A() { std::cout << "A"; } ~A() { std::cout << "a"; } };
+struct B : A { B() { std::cout << "B"; } ~B() { std::cout << "b"; } };
+int main() { B x; }
+```
+- ABab
+- BAab
+- BAba
++ ABba
+= The base part is built first, then the derived part, so the constructors print A then B. Destruction runs in the reverse order: the derived destructor first (b), then the base one (a).
+
+@Q C++ basics
+What does this C++ program print?
+```
+struct Base {
+    void who() { std::cout << "Base"; }
+    virtual void id() { std::cout << "Base"; }
+};
+struct Derived : Base {
+    void who() { std::cout << "Derived"; }
+    void id() override { std::cout << "Derived"; }
+};
+int main() {
+    Derived d;
+    Base *p = &d;
+    p->who();
+    p->id();
+}
+```
+- DerivedDerived
+- BaseBase
+- DerivedBase
++ BaseDerived
+= who() is not virtual, so the call is decided by the pointer type (Base) at compile time. id() is virtual, so the object's real type (Derived) decides at run time through the vtable. Remember that virtual calls cost a table lookup and each object with virtual functions carries a hidden pointer.
+
+@Q Microcontroller types
+What is the difference between a microcontroller and a microprocessor?
+- A microcontroller is faster, and a microprocessor is slower
+- A microprocessor includes flash and peripherals, a microcontroller does not
+- There is no difference, they are two names for the same chip
++ A microcontroller puts the CPU, memory and peripherals (GPIO, timers, ADC, UART) on one chip for a dedicated task, while a microprocessor is only the CPU and needs external memory and peripherals
+= STM32 and AVR chips are microcontrollers. An Intel or ARM Cortex-A application processor is a microprocessor that is combined with external RAM and storage, and usually runs a full operating system such as Linux.
+
+@Q Microcontroller types
+What does it mean that a microcontroller is 8-bit, 16-bit or 32-bit?
+- The number of pins it has
+- The size of its flash memory
+- The number of interrupts it supports
++ The natural width of its registers and arithmetic unit, which is the size of data it handles in one operation
+= A 32-bit core such as a Cortex-M adds two 32-bit numbers in one instruction. An 8-bit core needs several instructions for the same sum, but it can be cheaper and use less power for simple jobs. The address range is a separate matter and does not need to match the data width.
+
+@Q Microcontroller types
+What is the main idea of the Harvard architecture, compared with von Neumann?
+- It stores everything in one memory with one bus
+- It has no memory, only registers
+- It runs two programs at once on one core
++ It uses separate memories and buses for instructions and data, so an instruction fetch and a data access can happen at the same time
+= A pure von Neumann machine shares one bus, so fetching an instruction and loading data take turns. Harvard designs avoid that. Cortex-M4 uses a modified Harvard form: separate instruction and data buses to the core, with one common address space.
+
+@Q Microcontroller types
+A sensor node on a coin cell must wake once a minute, read a sensor and send 10 bytes. Which choice suits it best?
+- A Linux application processor that stays on all the time
+- A 32-bit chip with a fast clock and no sleep modes
+- A chip with no timer, so the program counts instructions
++ A low-power microcontroller that sleeps in a deep mode and wakes from its real-time clock or a timer
+= Battery life depends on the average current, and most of the time is spent asleep. Look for a deep-sleep current in the microamp range, a low-power timer or RTC wake-up, and a fast wake-up time. Then keep the awake time as short as possible.
+
+@Q Embedded design
+A heater should keep a room at 25 degrees. Why does the controller use hysteresis, and how would you design the firmware?
+= Without hysteresis the heater would switch on and off rapidly whenever the temperature hovers around 25, which wears the relay and wastes energy. With hysteresis it turns on below 24.5 and off above 25.5, so it switches only when the temperature has moved a clear amount.
+= Design: read the sensor at a fixed rate using a timer (for example once a second); filter the reading (a moving average or median of the last few samples) so one noisy value does not switch the heater; apply the hysteresis rule in a small state machine; drive the relay output; and enforce a minimum on-time and off-time to protect it.
+= Safety and failure handling: treat an out-of-range or missing sensor reading as a fault and turn the heater off; add a hard upper temperature limit that does not depend on the main control loop; use the watchdog to restart the firmware if it hangs, and start in the safe (off) state.
+= Say how you would test it: simulate the sensor values and check each state change.
+
+@Q Embedded design
+How do you debounce a mechanical push button in firmware?
+= A switch contact bounces for a few milliseconds when it closes, which produces many edges from one press, so reading it once or counting interrupts gives wrong results.
+= Software methods: sample the pin on a timer tick (for example every 5 ms) and accept a new state only when it has been the same for several samples in a row (for example 4); or on the first edge start a timer of 10 to 20 ms and read the stable level when it expires; or use an integrator counter that moves up while the pin is high and down while it is low, and switches the state at the limits.
+= Do not use a blocking delay in the main loop, since it stops everything else, and do not do the filtering inside the interrupt for a long time. Hardware also helps: an RC filter with a Schmitt trigger input.
+
+@Q Embedded design
+A pin has a button to ground and the internal pull-up resistor enabled. What does the code read while the button is pressed?
+- 1, because the pull-up pulls the pin high
+- It is undefined, the pin floats
+- The value of the last reading
++ 0, because pressing connects the pin to ground, which wins over the weak pull-up
+= The pull-up gives a defined high level when nothing is connected. When the button closes, the pin is tied to ground through a low resistance, so it reads low. The logic is therefore inverted: pressed means 0. Without the pull-up, an open pin would float and read random values.
+
+@Q Embedded design
+A temperature reading from an ADC jumps by a few counts between samples. How can you make the value steadier, and what are the trade-offs?
+= Averaging: take N samples and use the mean. Noise falls roughly by the square root of N, but the response is slower. A moving average updates every sample at the cost of keeping a buffer.
+= Median filter: take the middle of the last few samples (for example 3 or 5). It removes single spikes very well, and is better than the mean when there are occasional bad values.
+= Exponential filter: y = y + a * (x - y) with a small a such as 0.1. It needs only one variable and is cheap, but it lags behind real changes.
+= Also fix the source: add an RC low-pass filter before the ADC, use a stable reference voltage, keep wires short, and sample with a long enough sample time for the source resistance. Choose the filter by how fast the real signal changes.
+
+@Q Embedded design
+How would you make a firmware update on a field device safe against a power cut in the middle?
+= Use a small bootloader that is never overwritten and that decides which application image to start.
+= Store the new image in a separate area (a second bank, or external flash), then check it before use with a length field and a CRC or a hash. For a product, also check a digital signature so only authorised firmware runs.
+= Switch only after the check passes, and mark the new image as "trial". If the new firmware does not confirm that it started correctly (it sets a flag after a successful self-test), the bootloader returns to the previous image on the next reset. The watchdog helps, because a hung new image causes a reset and then the roll-back.
+= Mention that a power cut during writing then leaves the old image intact, since the old firmware was never touched.
+
+@Q Embedded design
+When would you choose polling instead of interrupts, and when are interrupts better?
+= Polling means the main code checks a status flag repeatedly. It is simple, predictable and easy to debug, so it suits fast events that you expect right away, such as waiting a few microseconds for a flag, or a system with few things to do.
+= Interrupts let the hardware call your handler when an event happens. They are better when events are rare or arrive at unpredictable times (a button, a received byte), when the processor should sleep to save power, or when the response time must be short while other work is going on.
+= Cost of interrupts: context-saving overhead, harder debugging, shared data that needs care (volatile and protected access), and priorities to plan. Keep handlers short: set a flag or put data in a buffer, and do the real work in the main loop or a task.
+
+@Q Signals and filters
+An RC low-pass filter uses R = 1.6 kilohm and C = 100 nF. What is its cutoff frequency?
+- About 160 Hz
+- About 100 Hz
+- About 10 kHz
++ About 1 kHz
+= The cutoff is f = 1 / (2 x pi x R x C) = 1 / (2 x 3.1416 x 1600 x 0.0000001), which is about 995 Hz. At that frequency the output has fallen to 0.707 of the input, which is -3 dB.
+
+@Q Signals and filters
+What is the gain of a first-order low-pass filter at its cutoff frequency?
+- 0 dB, because it has not started to attenuate
+- -20 dB
+- -6 dB
++ -3 dB, which is 0.707 times the input amplitude
+= The cutoff frequency is defined as the point where the output power is half of the input power, which is -3 dB in power and 0.707 in amplitude. Beyond it, a first-order filter falls at 20 dB per decade.
+
+@Q Signals and filters
+A voltage gain of 20 corresponds to how many decibels?
+- 20 dB
+- 13 dB
+- 40 dB
++ About 26 dB
+= For voltage, dB = 20 x log10(gain) = 20 x log10(20) = 20 x 1.301, which is about 26 dB. Doubling the voltage adds about 6 dB, and a factor of 10 adds 20 dB.
+
+@Q Signals and filters
+A 3 kHz sine wave is sampled at 4 kHz. What frequency does the sampled signal appear to have?
+- 3 kHz, because sampling does not change frequency
+- 4 kHz
+- 7 kHz
++ 1 kHz, as an alias, because 4 kHz is below twice the signal frequency
+= The sampling rate must be more than twice the highest frequency (the Nyquist rule). Here 4 kHz is less than 6 kHz, so the 3 kHz tone folds back to 4 - 3 = 1 kHz. To avoid this, filter the signal with an anti-aliasing low-pass filter before the ADC and sample fast enough.
+
+@Q Signals and filters
+Which harmonics does an ideal square wave contain?
+- Only even harmonics
+- Only the fundamental
+- All harmonics with equal amplitude
++ Only odd harmonics, with amplitudes falling as 1/n
+= The Fourier series of a square wave has terms at 1, 3, 5 and so on times the fundamental, each with amplitude proportional to 1/n. That is why a square wave through a low-pass filter becomes rounded, and why sharp edges cause high-frequency noise in a circuit.
+
+@Q Signals and filters
+Explain the difference between the time domain and the frequency domain, and why engineers use the frequency domain.
+= The time domain shows how a signal changes with time, for example what an oscilloscope displays. The frequency domain shows which frequencies the signal contains and how strong each one is, found by the Fourier transform (an FFT on sampled data).
+= Many problems become simpler there: a filter is described by how it changes each frequency, so the output is found by multiplying the input spectrum by the filter response, instead of solving a differential equation. You can see noise at 50 Hz mains, find the rotation speed of a motor from the vibration peak, choose a sampling rate from the highest frequency, and check which part of a signal a filter removes.
+= Give one real example from your own work, such as looking for the noise on a sensor line, or setting the cutoff of a filter for an ADC input.
+
+@Q Electronics
+An inverting op-amp amplifier has Rin = 10 kilohm and Rf = 47 kilohm. What is its voltage gain?
+- +4.7
+- -0.21
+- +5.7
++ -4.7
+= The gain of an inverting amplifier is -Rf / Rin = -47 / 10 = -4.7. The minus sign means the output is inverted. A non-inverting amplifier would have a gain of 1 + Rf / Rin = 5.7.
+
+@Q Electronics
+A 12-bit ADC has a 3.3 V reference. What is the size of one step (1 LSB), approximately?
+- 3.3 mV
+- 0.08 mV
+- 12 mV
++ 0.8 mV
+= A 12-bit converter has 2 to the power 12, which is 4096 levels. The step is 3.3 / 4096, which is about 0.806 mV. So a reading of 2048 means about 1.65 V. More bits give a finer step, but noise often limits the usable resolution.
+
+@Q Interview: Honeywell
+Why do you want to intern at Honeywell, and why in embedded?
+= Be specific. Look at the role page and the company's current business areas on its careers site, then name the one that interests you and link it to something you have studied or built, such as a sensor project, control systems or a microcontroller board.
+= Cover three points: what attracts you (the type of products and the engineering problems), what you bring (the skills the role lists, each with an example) and what you want to learn (for example working on a team with code reviews, testing and safety requirements).
+= Avoid general praise such as "it is a big company". Also be ready for "what do you know about our products", so prepare two or three facts and check them for accuracy.
+
+@Q Interview: Honeywell
+Describe a time you worked in a team on a project and something went wrong.
+= Use a real story and tell it as situation, task, action and result. Keep to about a minute and a half.
+= Make your own part clear: what you did, not only what the team did. Describe the problem (a missed deadline, a part that did not work, a member who was stuck), what you did about it (you proposed a plan, split the work, tested the part, asked for help early), and what changed.
+= End with what you learned and would do differently. Interviewers listen for honesty, clear communication and taking responsibility, not for a story with no problems.
+
+@Q Interview: Honeywell
+At the end of the interview you are asked: "Do you have any questions for us?" What should you do?
+= Always ask two or three real questions. Good ones show interest in the work: what a typical day or project for an intern looks like, how interns are mentored, what skills would help most in the first month, and what the team is working on now.
+= Do not ask about salary or leave in the first interview, and do not ask what the company does. Do not say "no questions", since it can look like lack of interest.
+= Note the answers. If something they said earlier raised a question, ask about it, since it shows you were listening.

@@ -61,11 +61,13 @@ const TARGETS = [
             "Self-introduction and your favourite subject, with follow-ups on it",
             "C basics: the volatile keyword, arrays, string functions, storage classes",
             "A pointers coding question",
+            "C++ basics, such as what operator overloading is",
             "Microcontroller types and embedded design scenarios",
             "A basic frequency-domain question",
             "Why do you want to intern here",
         ],
         pack: [
+            pack("embedded", "honeywell", "Start here: the topics reported in Honeywell interviews, from your introduction to C, C++, microcontrollers and a frequency-domain question"),
             pack("embedded", "c", "volatile, storage classes, arrays and pointers"),
             pack("embedded", "microcontrollers", "Microcontroller types and how memory is laid out"),
             pack("embedded", "electronics", "An electrical candidate gets electrical questions too"),
