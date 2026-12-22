@@ -76,6 +76,13 @@ const TRACKS = [
                     { key: "debugging", name: "Debugging and testing", links: [link("GDB documentation", "https://sourceware.org/gdb/documentation/")], project: "Cause a HardFault or segmentation fault on purpose and write up how you traced it." },
                 ],
             },
+            {
+                name: "Company prep packs",
+                about: "Questions in the style of what one company's interviewers have been reported to ask, for the Internship tracker. Short, interview-style and harder than the module questions.",
+                modules: [
+                    { key: "qualcomm", name: "Qualcomm interview pack", links: [link("Qualcomm careers", "https://www.qualcomm.com/company/careers")], project: "Explain your best project in two minutes, then answer five follow-up questions on it out loud." },
+                ],
+            },
         ],
         tests: [
             {

@@ -29,6 +29,7 @@ const TARGETS = [
             "Explaining the projects on your resume",
         ],
         pack: [
+            pack("embedded", "qualcomm", "Start here: questions on the topics reported in Qualcomm interviews, with model answers"),
             pack("embedded", "c", "Pointers, function pointers and bit work are the most repeated questions"),
             pack("embedded", "rtos", "Tasks, scheduling and queues come up in the technical rounds"),
             pack("embedded", "protocols", "UART, SPI and I2C were named in a 2026 Hyderabad report"),
