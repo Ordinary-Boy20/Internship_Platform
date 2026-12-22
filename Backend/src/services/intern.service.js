@@ -40,7 +40,7 @@ async function saveEntryService(user, targetId, body = {}) {
         if (body.link !== undefined) fields.link = cleanLink(body.link);
         if (fields.name === "") throw createError(400, "Give the company a name");
     }
-    const entry = await InternTrack.findOneAndUpdate({ userId: user._id, targetId: id }, { $set: fields, $setOnInsert: { custom: false } }, { upsert: true, new: true, setDefaultsOnInsert: true }).lean();
+    const entry = await InternTrack.findOneAndUpdate({ userId: user._id, targetId: id }, { $set: fields, $setOnInsert: { custom: false } }, { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }).lean();
     return entry;
 }
 

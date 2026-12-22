@@ -101,7 +101,7 @@ async function saveOwnAnswerService(user, promptId, body = {}) {
     const text = body.text.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim();
     if (!text) throw createError(400, "Write your answer first");
     if (text.length > MAX_CHARS) throw createError(400, `Keep the answer to ${MAX_CHARS} characters or fewer`);
-    const own = await CommOwnAnswer.findOneAndUpdate({ userId: user._id, promptId: prompt.id }, { text }, { upsert: true, new: true, setDefaultsOnInsert: true }).lean();
+    const own = await CommOwnAnswer.findOneAndUpdate({ userId: user._id, promptId: prompt.id }, { text }, { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }).lean();
     return { text: own.text, updatedAt: own.updatedAt };
 }
 
