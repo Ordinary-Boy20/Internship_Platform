@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
+import { getRegisterOptions, sendRegisterCode } from "../services/auth.api";
+import { getErrorMessage } from "../../services/api";
 import logo from "../../../assets/logo.png";
 import { BRANCHES } from "../../../constants";
 import "../auth.page.scss";
@@ -19,6 +21,29 @@ const Register = () => {
     const [skillsText, setSkillsText] = useState("");
     const [adminCode, setAdminCode] = useState("");
     const [localError, setLocalError] = useState("");
+    // Email code step, used for students when the server can send email
+    const [codeRequired, setCodeRequired] = useState(false);
+    const [code, setCode] = useState("");
+    const [codeSentTo, setCodeSentTo] = useState("");
+    const [notice, setNotice] = useState("");
+    const [sending, setSending] = useState(false);
+    const [waitSeconds, setWaitSeconds] = useState(0);
+
+    useEffect(() => {
+        let active = true;
+        getRegisterOptions().then((o) => { if (active) setCodeRequired(o.codeRequired); }).catch(() => {});
+        return () => { active = false; };
+    }, []);
+
+    useEffect(() => {
+        if (waitSeconds <= 0) return undefined;
+        const timer = setTimeout(() => setWaitSeconds((s) => s - 1), 1000);
+        return () => clearTimeout(timer);
+    }, [waitSeconds]);
+
+    const needsCode = codeRequired && role === "student";
+    // A code belongs to one address: editing the email hides the code box until a new code is sent
+    const codeStep = needsCode && codeSentTo !== "" && codeSentTo === email.trim().toLowerCase();
 
     // Students: NAME_ENROLLMENT@ug.nita.ac.in, e.g. ANKIT_24UEE053@ug.nita.ac.in
     const COLLEGE_EMAIL = /^([A-Z]+)_(\d{2}[A-Z]{1,3}\d{3})@ug\.nita\.ac\.in$/i;
@@ -37,17 +62,46 @@ const Register = () => {
         return "";
     };
 
+    const requestCode = async () => {
+        setSending(true);
+        setLocalError("");
+        setNotice("");
+        try {
+            const data = await sendRegisterCode(email.trim());
+            setCodeSentTo(email.trim().toLowerCase());
+            setCode("");
+            setNotice(data.message);
+            setWaitSeconds(60);
+        } catch (err) {
+            setLocalError(getErrorMessage(err, "Could not send the code"));
+        } finally {
+            setSending(false);
+        }
+    };
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         const problem = validate();
         setLocalError(problem);
         if (problem) return;
 
+        // First press: the form is fine, so email the code. Second press: create the account with it.
+        if (needsCode && !codeStep) {
+            await requestCode();
+            return;
+        }
+        if (needsCode && !/^\d{6}$/.test(code)) {
+            setLocalError("Enter the 6-digit code from your email");
+            return;
+        }
+        setNotice("");
+
         const user = await handleRegister({
             name: name.trim(),
             email: email.trim(),
             password,
             role,
+            code: needsCode ? code : undefined,
             adminCode: role === "admin" ? adminCode : undefined,
             cgpa: role === "student" ? cgpa : undefined,
             branch: role === "student" ? branch : undefined,
@@ -153,10 +207,30 @@ const Register = () => {
                             </label>
                         )}
 
+                        {codeStep && (
+                            <label>
+                                Code from your email
+                                <input
+                                    value={code}
+                                    inputMode="numeric"
+                                    autoComplete="one-time-code"
+                                    maxLength={6}
+                                    placeholder="6 digits"
+                                    onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+                                />
+                                <span className="hint">
+                                    {notice}{" "}
+                                    <button type="button" className="resend" onClick={requestCode} disabled={sending || waitSeconds > 0}>
+                                        {waitSeconds > 0 ? `Send again in ${waitSeconds}s` : "Send again"}
+                                    </button>
+                                </span>
+                            </label>
+                        )}
+
                         {(localError || authError) && <p className="auth-error" role="alert">{localError || authError}</p>}
 
-                        <button className="auth-submit" type="submit" disabled={loading}>
-                            {loading ? "Creating account..." : "Create account"}
+                        <button className="auth-submit" type="submit" disabled={loading || sending}>
+                            {loading ? "Creating account..." : sending ? "Sending code..." : needsCode && !codeStep ? "Send code" : "Create account"}
                         </button>
                     </form>
 

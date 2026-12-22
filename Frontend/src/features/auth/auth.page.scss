@@ -53,6 +53,9 @@ $brand-dark: #1b3a63;
 
     label { display: grid; gap: 6px; font-size: 0.88rem; font-weight: 600; color: #334155; }
     .hint { font-size: 0.78rem; font-weight: 400; color: $muted; }
+    .resend { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: $brand; cursor: pointer;
+        &:disabled { color: $muted; cursor: default; }
+    }
 
     input, select {
         width: 100%;

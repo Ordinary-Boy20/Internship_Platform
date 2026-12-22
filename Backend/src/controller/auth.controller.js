@@ -3,6 +3,8 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { BRANCHES } = require("../config/constants");
 const { parseCollegeEmail, COLLEGE_EMAIL_HINT } = require("../utils/collegeEmail");
+const { emailEnabled } = require("../utils/mailer");
+const otpService = require("../services/otp.service");
 
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -24,6 +26,28 @@ const cleanSkills = (skills) => {
         .map((s) => s.trim())
         .filter(Boolean);
 };
+
+// Tells the register page whether to ask for an emailed code
+function registerOptions(req, res) {
+    return res.status(200).json({ success: true, data: { codeRequired: emailEnabled() } });
+}
+
+async function sendRegisterCode(req, res) {
+    try {
+        if (!emailEnabled()) return res.status(400).json({ success: false, message: "Email codes are not set up on this server" });
+        const college = parseCollegeEmail(req.body?.email);
+        if (!college) return res.status(400).json({ success: false, message: COLLEGE_EMAIL_HINT });
+        if (await userModel.findOne({ email: college.email })) {
+            return res.status(409).json({ success: false, message: "User already exists" });
+        }
+        await otpService.requestCode(college.email);
+        return res.status(200).json({ success: true, message: `A code was sent to ${college.email}. Check your spam folder too.` });
+    } catch (err) {
+        if (err.statusCode) return res.status(err.statusCode).json({ success: false, message: err.message });
+        console.error(err);
+        return res.status(500).json({ success: false, message: "Something went wrong" });
+    }
+}
 
 async function registerUser(req, res) {
     try {
@@ -69,6 +93,17 @@ async function registerUser(req, res) {
         const userExist = await userModel.findOne({ email: normalisedEmail });
         if (userExist) {
             return res.status(409).json({ success: false, message: "User already exists" });
+        }
+
+        // When email is set up, a student must show they can read the college inbox. Checked last, so a form
+        // mistake does not use up the code. (Admins are protected by the admin code instead.)
+        if (userRole === "student" && emailEnabled()) {
+            try {
+                await otpService.useCode(normalisedEmail, req.body.code);
+            } catch (err) {
+                if (!err.statusCode) throw err;
+                return res.status(err.statusCode).json({ success: false, message: err.message });
+            }
         }
 
         const hash = await bcrypt.hash(password, 10);
@@ -134,6 +169,8 @@ async function getCurrentUser(req, res) {
 }
 
 module.exports = {
+    registerOptions,
+    sendRegisterCode,
     registerUser,
     loginUser,
     logoutUser,
