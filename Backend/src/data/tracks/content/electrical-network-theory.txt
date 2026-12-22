@@ -1,0 +1,175 @@
+@Q Kirchhoff's laws
+Currents of 4 A and 3 A enter a node and 5 A leaves through a third wire. What flows in the fourth wire?
++ 2 A leaving
+- 2 A entering
+- 12 A leaving
+- 6 A entering
+= 4 + 3 = 5 + I, so I = 2 A out of the node.
+
+@Q Kirchhoff's laws
+Which conservation law is behind KVL?
++ Energy
+- Charge
+- Momentum
+- Flux
+= A charge taken around a closed loop returns with no net gain of energy. KCL comes from conservation of charge.
+
+@Q Series and parallel
+What is the equivalent of 12 ohm in parallel with 4 ohm?
+- 16 ohm
+- 8 ohm
++ 3 ohm
+- 6 ohm
+= 12 x 4 / 16.
+
+@Q Source transformation
+A 20 V source in series with 4 ohm is equivalent to which of these?
++ 5 A in parallel with 4 ohm
+- 80 A in parallel with 4 ohm
+- 5 A in series with 4 ohm
+- 4 A in parallel with 5 ohm
+= I = V / R, with the same resistance moved in parallel.
+
+@Q Nodal analysis
+A node connects to a 12 V source through 3 ohm and to ground through 6 ohm. What is the node voltage?
+- 4 V
+- 6 V
++ 8 V
+- 12 V
+= (V - 12) / 3 + V / 6 = 0 gives V = 8 V.
+
+@Q Nodal analysis
+What is a supernode and when is it needed?
+= When a voltage source joins two non-reference nodes its current is unknown, so both nodes are enclosed in one KCL equation and the source gives the second equation between their voltages.
+
+@Q Mesh analysis
+Two meshes share a resistor, with mesh currents I1 and I2 both clockwise. What current flows in the shared resistor?
++ I1 - I2
+- I1 + I2
+- I1 only
+- (I1 + I2) / 2
+= The two mesh currents pass through it in opposite directions.
+
+@Q Superposition
+To apply superposition, how is an independent current source switched off?
++ Replaced by an open circuit
+- Replaced by a short circuit
+- Replaced by a resistor
+- Reversed
+= A source of zero current is an open circuit; a source of zero voltage is a short.
+
+@Q Superposition
+Two sources alone push 2 A and 1 A the same way through a 3 ohm resistor. What power does it dissipate with both on?
+- 15 W
++ 27 W
+- 9 W
+- 3 W
+= Add currents first: 3 A, and 9 x 3 = 27 W. Adding the separate powers gives the wrong 15 W.
+
+@Q Thevenin and Norton
+A network has an open-circuit voltage of 15 V and a short-circuit current of 3 A. What is its Thevenin resistance?
+- 45 ohm
++ 5 ohm
+- 0.2 ohm
+- 12 ohm
+= Rth = 15 / 3.
+
+@Q Thevenin and Norton
+How do you find Rth when the circuit has dependent sources?
+= Keep the dependent sources. Either divide the open-circuit voltage by the short-circuit current, or switch off the independent sources, apply a test source and divide its voltage by its current.
+
+@Q Maximum power
+A source has Vth = 20 V and Rth = 5 ohm. What is the most power a resistive load can take?
+- 80 W
+- 40 W
++ 20 W
+- 10 W
+= 400 / (4 x 5).
+
+@Q Transients
+Immediately after DC is switched on, an uncharged capacitor behaves like what?
++ A short circuit
+- An open circuit
+- A resistor of value C
+- A voltage source equal to the supply
+= Its voltage cannot jump from zero.
+
+@Q Transients
+What is the time constant of 200 mH in series with 100 ohm?
++ 2 ms
+- 20 s
+- 0.5 ms
+- 500 s
+= L / R = 0.2 / 100.
+
+@Q AC circuits
+In a purely capacitive circuit, how does the current compare with the voltage?
++ It leads by 90 degrees
+- It lags by 90 degrees
+- It is in phase
+- It leads by 180 degrees
+= Current charges the capacitor before the voltage builds up.
+
+@Q AC power
+A load takes 10 kVA at a power factor of 0.8 lagging. What are P and Q?
++ 8 kW and 6 kvar
+- 6 kW and 8 kvar
+- 10 kW and 0 kvar
+- 8 kW and 2 kvar
+= P = S x 0.8 and Q = S x 0.6.
+
+@Q AC power
+Why is power factor improved, and how?
+= A low power factor draws more current for the same real power, raising losses, voltage drop and charges. Capacitors across a lagging load supply the reactive current locally.
+
+@Q Resonance
+At series resonance, what is the impedance of an RLC circuit?
++ Equal to R
+- Zero
+- Infinite
+- Equal to XL + XC
+= The two reactances cancel.
+
+@Q Resonance
+A series circuit resonates at 1000 Hz with Q = 50. What is its bandwidth?
+- 50 Hz
++ 20 Hz
+- 1000 Hz
+- 5 Hz
+= f0 / Q.
+
+@Q Two-port networks
+Which condition shows that a two-port network is reciprocal?
++ z12 = z21
+- z11 = z22
+- z11 = z12
+- z22 = 0
+= z11 = z22 is the condition for symmetry.
+
+@Q Two-port networks
+Which parameters are convenient for cascaded networks?
++ ABCD
+- Z
+- Y
+- h
+= The ABCD matrices of cascaded stages multiply.
+
+@Q Three-phase
+A balanced star load is on a 415 V three-phase supply. What is the voltage across each phase of the load?
+- 415 V
++ About 240 V
+- About 719 V
+- About 138 V
+= 415 / 1.732 = 239.6 V.
+
+@Q Three-phase
+The same three resistors are moved from star to delta on the same supply. What happens to the total power?
++ It becomes three times as large
+- It stays the same
+- It becomes one third
+- It becomes 1.732 times as large
+= Each resistor now has 1.732 times the voltage, so three times the power.
+
+@Q Three-phase
+Why are three phases used for power generation and large motors?
+= Total power is constant rather than pulsing, the supply produces a rotating field so motors start by themselves, and less conductor is needed for the same power.
