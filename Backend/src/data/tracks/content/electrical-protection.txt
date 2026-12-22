@@ -1,0 +1,122 @@
+@Q Protection basics
+What does selectivity mean?
++ Only the faulty section is disconnected
+- The relay trips as slowly as possible
+- Every breaker trips together
+- Faults are ignored at night
+= The healthy system keeps running.
+@Q Circuit breakers
+Which device must be opened only when no current flows?
++ Isolator
+- Vacuum breaker
+- SF6 breaker
+- MCB
+= It has no arc quenching.
+@Q Relays
+Which relay measures the impedance up to the fault?
++ Distance relay
+- Earth fault relay
+- Buchholz relay
+- Thermal relay
+= It uses the ratio V/I.
+@Q Differential protection
+Which harmonic is used to restrain tripping on transformer inrush?
++ Second
+- Third
+- Fifth
+- Seventh
+= Inrush current is rich in the second harmonic.
+@Q CT and PT
+What must never be done to an energised CT secondary?
++ Open it
+- Short it
+- Earth it
+- Connect an ammeter
+= All the primary current then magnetises the core.
+@Q Earthing
+What is a lightning arrester for?
++ Diverting over-voltage surges to earth
+- Limiting load current
+- Correcting power factor
+- Measuring voltage
+= It conducts only during a surge.
+@Q Protection basics
+What is backup protection for?
++ To operate if the primary protection fails
+- To protect the relay itself
+- To reduce the cost of the scheme
+- To speed up the primary protection
+= It is slower and covers a wider zone, so it is the last line of defence.
+@Q Protection basics
+A relay trips during a normal load swing. Which quality does it lack?
++ Security
+- Dependability
+- Speed
+- Economy
+= Security means not operating when it should not. Dependability means operating when it should.
+@Q Circuit breakers
+What is the breaking capacity of a circuit breaker?
++ The largest fault current it can interrupt
+- Its normal load current
+- Its rated voltage
+- Its opening time
+= The breaker must be able to clear the highest fault current at its location.
+@Q Circuit breakers
+Why is SF6 gas good at quenching an arc?
++ It is electronegative and captures free electrons
+- It is a very good conductor
+- It is lighter than air
+- It burns off at high temperature
+= Capturing electrons makes the gap recover its insulation quickly.
+@Q Relays
+A 5 A overcurrent relay has a plug setting of 150 %. At what current does it pick up?
++ 7.5 A
+- 5 A
+- 3.33 A
+- 15 A
+= Pick-up current = plug setting x rated current = 1.5 x 5.
+@Q Relays
+Which relay operates faster as the fault current grows?
++ Inverse time overcurrent relay
+- Definite time relay
+- Buchholz relay
+- Thermal relay
+= Its operating time falls as the current rises, so severe faults are cleared fast.
+@Q Differential protection
+What does a differential scheme compare?
++ The currents entering and leaving the protected zone
+- The voltages at the two ends
+- The temperature of the winding
+- The frequency of the system
+= For a healthy zone they are equal. A difference means a fault inside.
+@Q Differential protection
+How are the CTs connected for a star-delta power transformer?
++ In delta on the star side and in star on the delta side
+- In star on both sides
+- In delta on both sides
+- They are not needed on the star side
+= This removes the phase shift and the zero sequence current of the transformer from the comparison.
+@Q CT and PT
+A CT has a ratio of 400/5. The primary current is 200 A. What is the secondary current?
++ 2.5 A
+- 5 A
+- 0.5 A
+- 80 A
+= 200 x 5 / 400.
+@Q CT and PT
+In what condition is a potential transformer designed to work?
++ Nearly open circuit, with a high burden
+- Short circuit
+- At full load current
+- With its primary open
+= A PT secondary must never be short-circuited, as a CT secondary must never be open.
+@Q Earthing
+What should the earth resistance of a substation be?
++ As low as practical
+- As high as practical
+- Exactly 100 ohm
+- It does not matter
+= A low resistance limits the voltage rise during a fault.
+@Q Earthing
+Explain step potential and touch potential.
+= During a ground fault, current spreading in the soil creates voltage differences along the surface. Step potential is the voltage between a person's two feet. Touch potential is the voltage between a hand touching an earthed structure and the feet. A mesh of buried conductors, earth rods and a layer of gravel keep both below safe limits.

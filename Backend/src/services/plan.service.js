@@ -17,6 +17,7 @@ const { resolveJob, jobKeywords, practiceByTopic, trackOf } = require("./jobMatc
 const { findOwn, toPublic } = require("./resumeBuilder.service");
 
 const MAX_PLANS = 10;
+const MAX_TOPICS = 6;
 // One short line for a task title: the first sentence, cut at a word boundary
 const shortFix = (text) => {
     const first = String(text).split(/(?<=[.!?])\s/)[0];
@@ -111,8 +112,11 @@ async function createPlanService(user, body = {}) {
         ? compare(resume, terms, user.skills || [])
         : terms.map((t) => ({ ...t, status: profile.has(t.label.toLowerCase()) ? "profile" : "missing", where: [] }));
 
-    const found = findJobTopics(job.text).slice(0, 6).filter((t) => trackOf(t.topic));
-    if (!found.length) throw createError(400, "No practice topics were found in this description. Paste more of the job text (responsibilities and requirements).");
+    // Topics the student chose come first, then the ones the job text points to
+    const chosen = [...new Set((Array.isArray(body.topics) ? body.topics : []).map(String))].filter(trackOf).slice(0, MAX_TOPICS);
+    const matched = findJobTopics(job.text).filter((t) => trackOf(t.topic) && !chosen.includes(t.topic));
+    const found = [...chosen.map((topic) => ({ topic, hits: 2 })), ...matched].slice(0, MAX_TOPICS);
+    if (!found.length) throw createError(400, "We could not tell which topics this job needs from the text. Choose the topics you want to practise under \"Topics\", or paste the responsibilities and requirements as well.");
     const topics = found.map((t) => ({ topic: t.topic, track: trackOf(t.topic), importance: t.hits >= 4 ? 3 : t.hits >= 2 ? 2 : 1, hits: t.hits }));
 
     const plan = new JobPlan({

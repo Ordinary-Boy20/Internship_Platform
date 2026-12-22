@@ -1,0 +1,47 @@
+@L basics | Types, lists and slicing | Types; Lists; Slicing
+v UrsmFxEIp5k | Python tutorial for beginners | CodeWithHarry | Hindi | 654
+h Python
+- Types: int, float, str, bool, list, tuple, dict, set.
+- Mutable: Lists and dicts can change; tuples and strings cannot.
+- Slicing: a[start:stop:step]; stop is not included.
+- Comprehension: Builds a list in one line.
+> a = [10, 20, 30, 40, 50]
+> print(a[1:4])
+> print(a[::-1])
+> print([x // 10 for x in a if x > 20])
+t Predict the three lines before running them.
+e [20, 30, 40], then [50, 40, 30, 20, 10], then [3, 4, 5].
+m Expecting a[1:4] to include index 4.
+a Difference between a list and a tuple?
+@L pandas-load | pandas: load, inspect and filter | pandas
+v RhEjmHeDNoA | Python pandas tutorial | CodeWithHarry | Hindi | 65
+h Python
+- DataFrame: A table; a Series is one column.
+- Look first: head, info, describe, isna().sum().
+- Filter: A boolean condition in square brackets.
+- loc and iloc: By label and by position.
+> import pandas as pd
+> df = pd.DataFrame({"dept": ["IT", "HR", "IT", "HR"], "salary": [60, 45, 75, None]})
+> print(df["salary"].isna().sum())
+> print(df[df["salary"] > 50]["dept"].tolist())
+> print(df["salary"].median())
+t Fill the missing salary with the median and check again.
+e It prints 1, then ['IT', 'IT'], then 60.0.
+m Writing "and" instead of & between two conditions.
+a How do you explore a new dataset?
+@L pandas-group | pandas: group and merge | pandas
+v E9WGC0SLPVs | Python pandas full course | CodeWithHarry | Hindi | 37
+h Python
+- groupby: Split, apply, combine.
+- agg: Several summaries at once.
+- merge: Like a SQL join; how="left" keeps all left rows.
+- sort_values: Order the result.
+> import pandas as pd
+> df = pd.DataFrame({"dept": ["IT", "HR", "IT"], "salary": [60, 45, 80]})
+> print(df.groupby("dept")["salary"].mean().to_dict())
+> boss = pd.DataFrame({"dept": ["IT"], "boss": ["Asha"]})
+> print(df.merge(boss, on="dept", how="left")["boss"].isna().sum())
+t Change mean to count and predict the result.
+e It prints {'HR': 45.0, 'IT': 70.0}, then 1.
+m Forgetting to choose the column before aggregating.
+a What is the difference between merge and concat?

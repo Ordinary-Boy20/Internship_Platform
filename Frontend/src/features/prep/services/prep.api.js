@@ -206,3 +206,65 @@ export const toggleTaskAPI = async (id, taskId, done) => (await api.patch(`/prep
 export const deletePlanAPI = async (id) => (await api.delete(`/prep/plans/${id}`)).data.data;
 
 export const getCompanyAPI = async (slug) => (await api.get(`/prep/companies/${slug}`)).data.data;
+
+export async function getCompanyInsightsAPI(company, role = "") {
+    const response = await api.get("/prep/company-insights", { params: { company, role } });
+    return response.data.data;
+}
+
+export async function buildCompanyInsightsAPI(company, role = "", refresh = false) {
+    const response = await api.post("/prep/company-insights", { company, role, refresh }, { timeout: 180000 });
+    return response.data.data;
+}
+
+export async function getCommTodayAPI(day, skip = 0) {
+    const response = await api.get("/prep/comm/today", { params: { day, skip } });
+    return response.data.data;
+}
+
+export async function getCommSummaryAPI(day) {
+    const response = await api.get("/prep/comm/summary", { params: { day } });
+    return response.data.data;
+}
+
+export async function saveCommEntryAPI(payload) {
+    const response = await api.post("/prep/comm/entries", payload);
+    return response.data.data;
+}
+
+export async function deleteCommEntryAPI(id) {
+    await api.delete(`/prep/comm/entries/${id}`);
+}
+
+export async function getCommAnswersAPI(promptId) {
+    const response = await api.get(`/prep/comm/answers/${encodeURIComponent(promptId)}`);
+    return response.data.data;
+}
+
+export async function saveCommOwnAnswerAPI(promptId, text) {
+    const response = await api.put(`/prep/comm/answers/${encodeURIComponent(promptId)}`, { text });
+    return response.data.data;
+}
+
+export async function deleteCommOwnAnswerAPI(promptId) {
+    await api.delete(`/prep/comm/answers/${encodeURIComponent(promptId)}`);
+}
+
+export async function getInternsAPI() {
+    const response = await api.get("/prep/interns");
+    return response.data.data;
+}
+
+export async function saveInternAPI(targetId, fields) {
+    const response = await api.put(`/prep/interns/${encodeURIComponent(targetId)}`, fields);
+    return response.data.data;
+}
+
+export async function addCustomInternAPI(fields) {
+    const response = await api.post("/prep/interns", fields);
+    return response.data.data;
+}
+
+export async function removeInternAPI(targetId) {
+    await api.delete(`/prep/interns/${encodeURIComponent(targetId)}`);
+}

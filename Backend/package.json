@@ -4,12 +4,13 @@
   "description": "Internship portal API",
   "main": "src/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test \"src/**/*.test.js\"",
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "seed": "node src/seed.js",
     "questions:load": "node src/loadQuestions.js",
-    "tracks:load": "node src/loadTracks.js"
+    "tracks:load": "node src/loadTracks.js",
+    "check:content": "node src/checkContent.js"
   },
   "keywords": [],
   "author": "",

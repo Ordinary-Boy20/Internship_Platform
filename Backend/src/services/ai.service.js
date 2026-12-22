@@ -19,6 +19,7 @@ const CLAUDE_MODEL = process.env.AI_MODEL || "claude-sonnet-5-5";
 // Keeps the free Groq quota (about 200,000 tokens a day) from running out: past this, AI pauses until tomorrow
 const DAILY_TOKEN_LIMIT = Number(process.env.AI_DAILY_TOKEN_LIMIT) || 150000;
 const REQUEST_TIMEOUT_MS = 40000;
+const SEARCH_TIMEOUT_MS = 75000;
 
 let client = null;
 let usage = { day: "", tokens: 0 };
@@ -53,10 +54,10 @@ function budgetLeft() {
     return usage.day !== day || usage.tokens < DAILY_TOKEN_LIMIT;
 }
 
-async function callGroq(system, prompt, maxTokens) {
+async function callGroq(system, prompt, maxTokens, maxWait = 8, model = GROQ_MODEL) {
     // The model thinks before it answers and those tokens count towards the limit, so leave room for them
     const body = JSON.stringify({
-        model: GROQ_MODEL,
+        model,
         messages: [{ role: "system", content: system }, { role: "user", content: prompt }],
         max_completion_tokens: maxTokens + 1200,
         reasoning_effort: "low",
@@ -70,7 +71,7 @@ async function callGroq(system, prompt, maxTokens) {
             signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
         });
         if (response.status === 429 && attempt === 0) {
-            const wait = Math.min(Number(response.headers.get("retry-after")) || 3, 8);
+            const wait = Math.min(Number(response.headers.get("retry-after")) || 3, maxWait);
             await new Promise((resolve) => setTimeout(resolve, wait * 1000));
             continue;
         }
@@ -80,6 +81,37 @@ async function callGroq(system, prompt, maxTokens) {
         return String(data.choices?.[0]?.message?.content || "").trim();
     }
     throw new Error("Groq rate limit");
+}
+
+// Groq's built-in web search (same free key). Returns the tool runs, which hold the text of the pages it opened.
+async function groqWebSearch(prompt) {
+    if (!process.env.GROQ_API_KEY) throw new Error("Groq is not configured");
+    if (!budgetLeft()) throw new Error("Daily AI budget used up");
+    const request = () => fetch(GROQ_URL, {
+        method: "POST",
+        headers: { "content-type": "application/json", authorization: `Bearer ${process.env.GROQ_API_KEY}` },
+        body: JSON.stringify({
+            model: GROQ_MODEL,
+            messages: [{ role: "user", content: prompt }],
+            tools: [{ type: "browser_search" }],
+            tool_choice: "required",
+            reasoning_effort: "low",
+            max_completion_tokens: 3000,
+        }),
+        signal: AbortSignal.timeout(SEARCH_TIMEOUT_MS),
+    });
+    let response = await request();
+    // A long wait means the day's allowance is gone, so trying again would not help
+    const retryAfter = Number(response.headers?.get("retry-after")) || 0;
+    if ((response.status === 429 && retryAfter <= 45) || response.status >= 500) {
+        // The minute's allowance is used up, or their server had a fault: wait once, then try again
+        await new Promise((resolve) => setTimeout(resolve, Math.min(retryAfter || (response.status === 429 ? 20 : 3), 45) * 1000));
+        response = await request();
+    }
+    if (!response.ok) throw new Error(`Groq search answered ${response.status}`);
+    const data = await response.json();
+    trackTokens(data.usage?.total_tokens);
+    return data.choices?.[0]?.message?.executed_tools || [];
 }
 
 async function callClaudeApi(system, prompt, maxTokens) {
@@ -99,11 +131,11 @@ async function callClaudeApi(system, prompt, maxTokens) {
 
 // Sends one prompt to whichever provider is on. Throws if AI is off, paused for the day, or the call fails;
 // every caller catches that and falls back to its rule-based version.
-async function callModel(system, prompt, maxTokens) {
+async function callModel(system, prompt, maxTokens, { maxWait, groqModel } = {}) {
     const which = provider();
     if (!which) throw new Error("AI is not configured");
     if (!budgetLeft()) throw new Error("Daily AI budget used up");
-    return which === "groq" ? callGroq(system, prompt, maxTokens) : callClaudeApi(system, prompt, maxTokens);
+    return which === "groq" ? callGroq(system, prompt, maxTokens, maxWait, groqModel) : callClaudeApi(system, prompt, maxTokens);
 }
 
 function parseJsonObject(text) {
@@ -267,6 +299,7 @@ async function applicantSummaryService(adminUser, applicationId) {
 module.exports = {
     isAiEnabled,
     callModel,
+    groqWebSearch,
     callClaude: callModel, // old name, kept so existing callers keep working
     parseJsonObject,
     SAFETY_NOTE,

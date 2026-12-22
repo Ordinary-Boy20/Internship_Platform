@@ -1,0 +1,184 @@
+@Q Basic circuits
+An LED with a 2 V drop is driven at 10 mA from a 5 V pin. What series resistor is needed?
+- 500 ohm
+- 200 ohm
+- 30 ohm
++ 300 ohm
+= The resistor drops 5 - 2 = 3 V. R = 3 V / 0.01 A = 300 ohm. In a real design also check the pin's current limit.
+
+@Q Basic circuits
+Two 10 kilohm resistors divide 5 V. What is the voltage at the middle point with no load?
+- 5 V
+- 1 V
+- 0 V
++ 2.5 V
+= Equal resistors share the voltage equally. A load on the middle point pulls it lower.
+
+@Q Level shifting
+A 5 V sensor output must feed a 3.3 V microcontroller pin that is not 5 V tolerant. What do you do?
+- Connect it directly
+- Add a resistor to 5 V
+- Raise the microcontroller supply to 5 V
++ Use a voltage divider or a level shifter
+= Exceeding the pin's maximum rating can damage the chip. A divider is enough for a slow one-way signal; use a level shifter for fast or two-way buses.
+
+@Q Capacitors
+Why is a 100 nF capacitor placed next to the supply pin of each chip?
+- To store data
+- To set the clock frequency
+- To raise the supply voltage
++ To supply brief current spikes locally and reduce noise on the supply
+= Digital chips draw current in short pulses, and the track from the regulator has inductance. The nearby capacitor supplies the pulse.
+
+@Q Arduino and ADC
+An Arduino Uno returns 1023 from analogRead with the default reference. What does that mean?
+- The pin is at 0 V
+- The pin is at 10.23 V
+- There is an error
++ The input is at or just above full scale, about 5 V
+= The Uno has a 10-bit ADC, so readings run from 0 to 1023 across the reference, which is 5 V by default.
+
+@Q IoT
+In MQTT, how do devices exchange messages?
+- Each device opens a direct link to every other device
+- By broadcasting on a CAN bus
+- Through e-mail
++ Clients publish to topics on a broker, which forwards the messages to subscribers
+= Publish and subscribe through a broker keeps devices independent of each other, and it suits small devices on unreliable networks.
+
+@Q Communication
+Which interface suits reading a few sensors using the fewest microcontroller pins?
+- A parallel bus
+- A separate UART for each sensor
+- SPI with many chip selects
++ I2C, which shares two wires and selects devices by address
+= I2C needs only SDA and SCL for many devices, as long as their addresses differ. SPI is faster but uses more pins.
+
+@Q C basics
+What does this print?
+```
+int main(void) {
+    int n = 0;
+    for (int i = 0; i < 10; i++) {
+        if (i % 2) continue;
+        if (i == 8) break;
+        n += i;
+    }
+    printf("%d", n);
+}
+```
+- 20
+- 16
+- 45
++ 12
+= Odd values are skipped and the loop stops at 8, so it adds 0 + 2 + 4 + 6 = 12.
+
+@Q C basics
+What does this print?
+```
+int main(void) {
+    int count = 0;
+    switch (2) {
+        case 1: count += 1;
+        case 2: count += 2;
+        case 3: count += 3;
+        default: count += 4;
+    }
+    printf("%d", count);
+}
+```
+- 2
+- 6
+- 10
++ 9
+= Without break, execution falls through from case 2 into case 3 and default: 2 + 3 + 4 = 9.
+
+@Q C basics
+What does this print?
+```
+int main(void) {
+    int i = 0, n = 0;
+    do { n++; i += 3; } while (i < 10);
+    printf("%d %d", n, i);
+}
+```
+- 3 9
+- 4 9
+- 3 12
++ 4 12
+= i takes 3, 6, 9, 12 and the loop stops after the fourth pass, when 12 is not less than 10.
+
+@Q Ring buffer
+What does this print?
+```
+#define SIZE 4
+int main(void) {
+    int buf[SIZE], head = 0;
+    for (int v = 1; v <= 6; v++) { buf[head] = v; head = (head + 1) % SIZE; }
+    printf("%d %d %d %d", buf[0], buf[1], buf[2], buf[3]);
+}
+```
+- 1 2 3 4
+- 3 4 5 6
+- 1 2 5 6
++ 5 6 3 4
+= The index wraps after the fourth value, so 5 and 6 overwrite 1 and 2.
+
+@Q Tools
+Which tool shows whether a signal line is toggling and what its waveform looks like?
+- A multimeter on resistance range
+- A power supply
+- A soldering iron
++ An oscilloscope
+= An oscilloscope shows voltage against time. A logic analyser is better for decoding many digital lines; a multimeter shows only an average.
+
+@Q Testing
+You have a board that does not power up. What is the first check?
+- Rewrite the firmware
+- Replace the microcontroller
+- Change the compiler
++ Measure the supply voltages and look for a short between power and ground
+= Start with power. Then check reset, the clock and the programmer connection before suspecting the code.
+
+@Q Version control
+In Git, what does a commit record?
+- Only the files that have errors
+- A backup of the whole computer
+- The compiled program only
++ A snapshot of the staged changes with a message and a link to the previous commit
+= Commit small, working changes with clear messages. Interviewers often ask whether you use version control on your projects.
+
+@Q DSP and signals
+A signal has components up to 5 kHz. What is the minimum sampling rate in theory?
+- 2.5 kHz
+- 5 kHz
+- 8 kHz
++ Just above 10 kHz
+= Sampling must be more than twice the highest frequency. Real systems sample higher and use an anti-aliasing filter.
+
+@Q Embedded design
+Design a data logger that reads temperature every second and stores it.
+= State the parts: a sensor on I2C or ADC, a microcontroller, storage (flash or SD card), a real-time clock for timestamps and a way to read the data out.
+= Firmware: a timer or RTC wakes the system each second, reads and checks the value, adds a timestamp, buffers several records and writes them together to reduce wear and power.
+= Handle failures: a missing sensor, full storage and power loss in the middle of a write.
+
+@Q Embedded design
+How would you make a product respond to a button and blink an LED at the same time?
+= Do not use blocking delays. Let a timer provide a millisecond tick, and in the main loop check whether it is time to toggle the LED while also checking the button.
+= Or use an interrupt for the button with debouncing and a timer for the LED. With an RTOS, use two tasks.
+= Explain that a delay call would stop the program from noticing a press.
+
+@Q Interview: projects
+Explain one project on your resume to someone who does not know electronics.
+= Start with the problem it solves in plain words, then what goes in and what comes out, then your own part.
+= Avoid abbreviations until you have explained them, keep to about a minute, then offer the technical detail if asked. Smaller companies often value this because interns work closely with customers and teams.
+
+@Q Interview: company
+How do you prepare for an interview at a small company you know little about?
+= Read its website and product pages, note what it builds and which parts of your skills fit, and search for recent news. Read the listing again and prepare one example for each skill it names.
+= Prepare two questions about the product and the intern's work. Be ready to say what you can do in the first month.
+
+@Q Interview: company
+The interviewer asks about something you have never used. What do you say?
+= Be honest: say you have not used it. Then say what related thing you know, how you would learn it, and give an example of something you learned quickly before.
+= Do not guess as if you know. A clear "I have not used CAN, but I have written I2C and UART drivers and would start with the protocol's frame format" reads well.

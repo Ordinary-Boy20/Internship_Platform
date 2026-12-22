@@ -27,6 +27,8 @@ const StudentNavbar = () => {
                 <NavLink to="/placements">Placements</NavLink>
                 <NavLink to="/student/myApplication">My Applications</NavLink>
                 <NavLink to="/student/prep">Practice</NavLink>
+                <NavLink to="/student/communication">Communication</NavLink>
+                <NavLink to="/student/internships">Internships</NavLink>
                 <NavLink to="/student/tracks">Career tracks</NavLink>
                 <NavLink to="/student/profile">Profile</NavLink>
                 <button type="button" onClick={onLogout}>Logout</button>

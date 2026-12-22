@@ -7,6 +7,9 @@ const experienceService = require("../services/experience.service");
 const resumeBuilder = require("../services/resumeBuilder.service");
 const resumeAi = require("../services/resumeAi.service");
 const planService = require("../services/plan.service");
+const companyInsights = require("../services/companyInsight.service");
+const commService = require("../services/comm.service");
+const internService = require("../services/intern.service");
 const { APTITUDE_SECTIONS } = require("../data/aptitudeQuestions");
 const { PREP_COMPANIES, PREP_TOPICS_BY_TRACK, STORY_TAGS } = require("../config/prepCatalog");
 const { STUDY_RESOURCES } = require("../config/studyResources");
@@ -43,6 +46,88 @@ async function getProgress(req, res, next) {
     try {
         const data = await prepService.getProgressService(req.user);
         return res.status(200).json({ success: true, data });
+    } catch (err) { next(err); }
+}
+
+async function getCompanyInsights(req, res, next) {
+    try {
+        return res.status(200).json({ success: true, data: await companyInsights.getInsightService(req.query.company, req.query.role) });
+    } catch (err) { next(err); }
+}
+
+async function buildCompanyInsights(req, res, next) {
+    try {
+        const data = await companyInsights.buildInsightService(req.body?.company, { role: req.body?.role, refresh: Boolean(req.body?.refresh) });
+        return res.status(200).json({ success: true, data });
+    } catch (err) { next(err); }
+}
+
+async function commToday(req, res, next) {
+    try {
+        return res.status(200).json({ success: true, data: await commService.getTodayService(req.user, req.query) });
+    } catch (err) { next(err); }
+}
+
+async function commSummary(req, res, next) {
+    try {
+        return res.status(200).json({ success: true, data: await commService.getSummaryService(req.user, req.query.day) });
+    } catch (err) { next(err); }
+}
+
+async function commCreate(req, res, next) {
+    try {
+        return res.status(201).json({ success: true, message: "Answer saved", data: await commService.createEntryService(req.user, req.body) });
+    } catch (err) { next(err); }
+}
+
+async function commAnswers(req, res, next) {
+    try {
+        return res.status(200).json({ success: true, data: await commService.getAnswersService(req.user, req.params.promptId) });
+    } catch (err) { next(err); }
+}
+
+async function commSaveOwn(req, res, next) {
+    try {
+        return res.status(200).json({ success: true, message: "Your answer is saved", data: await commService.saveOwnAnswerService(req.user, req.params.promptId, req.body) });
+    } catch (err) { next(err); }
+}
+
+async function commDeleteOwn(req, res, next) {
+    try {
+        await commService.deleteOwnAnswerService(req.user, req.params.promptId);
+        return res.status(200).json({ success: true, message: "Your answer is deleted" });
+    } catch (err) { next(err); }
+}
+
+async function internsList(req, res, next) {
+    try {
+        return res.status(200).json({ success: true, data: await internService.getInternsService(req.user) });
+    } catch (err) { next(err); }
+}
+
+async function internsSave(req, res, next) {
+    try {
+        return res.status(200).json({ success: true, data: await internService.saveEntryService(req.user, req.params.targetId, req.body) });
+    } catch (err) { next(err); }
+}
+
+async function internsCreate(req, res, next) {
+    try {
+        return res.status(201).json({ success: true, data: await internService.createCustomService(req.user, req.body) });
+    } catch (err) { next(err); }
+}
+
+async function internsDelete(req, res, next) {
+    try {
+        await internService.deleteEntryService(req.user, req.params.targetId);
+        return res.status(200).json({ success: true, message: "Removed from your tracker" });
+    } catch (err) { next(err); }
+}
+
+async function commDelete(req, res, next) {
+    try {
+        await commService.deleteEntryService(req.user, req.params.id);
+        return res.status(200).json({ success: true, message: "Entry deleted" });
     } catch (err) { next(err); }
 }
 
@@ -285,7 +370,7 @@ async function renderResume(req, res, next) {
     } catch (err) { next(err); }
 }
 
-module.exports = { getCompany,
+module.exports = { getCompany, commToday, commSummary, commCreate, commDelete, commAnswers, commSaveOwn, commDeleteOwn, internsList, internsSave, internsCreate, internsDelete, getCompanyInsights, buildCompanyInsights,
     createPlan, listPlans, getPlan, updatePlan, toggleTask, deletePlan, aiResumeSummary, aiResumeBullets, tailorResume, importResume, listResumes, createResume, getResume, updateResume, deleteResume, renderResume,
     extractExperience, saveExperience, listExperiences, getExperience, deleteExperience,
     startAptitudeTest, submitAptitudeTest, getAptitudeTest, listAptitudeTests,

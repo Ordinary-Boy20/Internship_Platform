@@ -1,0 +1,73 @@
+@L errors-m | Errors and accuracy | Errors
+v Xrr-kTRAFq4 | Error analysis in one shot, GATE | GATE Wallah (English) | English | 124
+- Accuracy and precision: Closeness to the truth, and repeatability.
+- Types: Gross, systematic and random errors.
+- Full scale error: Percentage of range, so it is worse at low readings.
+- Combination: Percentage errors add for products and quotients (worst case).
+> 100 V meter, 1 % of full scale, reading 25 V
+> error = 1 V = 4 % of the reading
+t What is the percentage error of the same meter at 50 V?
+e 2 %.
+m Reading a small value on a very large range.
+a Difference between accuracy and precision?
+@L instruments | PMMC and moving iron instruments | Instruments
+v Ygp42NpBElI | PMMC construction and working | Satyajit Mistry | Hindi | 6
+v bcRjiECWjBI | PMMC and moving iron instruments, GATE crash course | GATE Wallah CSE & DA | Language not checked | 109
+- PMMC: DC only; uniform scale; reads average.
+- Moving iron: AC or DC; square law scale; reads RMS.
+- Ammeter: A shunt extends range.
+- Voltmeter: A series resistance extends range.
+> 1 mA, 100 ohm meter to read 10 mA:
+> shunt = 100 / (10 - 1) = 11.1 ohm
+t Find the series resistor to make it read 10 V.
+e 9900 ohm.
+m Using a PMMC instrument on AC directly.
+a Why is a shunt connected in parallel?
+@L bridges | Bridges | Bridges
+v YjzDY-wbbd8 | Balanced bridge | Neso Academy | English | 7
+v Ym-BHgjRh0E | Balanced bridge with impedances | Neso Academy | English | 6
+- Wheatstone: Balanced when P/Q = R/S.
+- Kelvin: Very low resistances.
+- AC bridges: Maxwell for inductance, Schering for capacitance, Wien for frequency.
+- Null method: Accuracy does not depend on the detector's calibration.
+> P = 100, Q = 1000, R = 25 -> S = 250 ohm
+t Which bridge measures a resistance of 0.001 ohm?
+e Kelvin double bridge.
+m Ignoring lead resistance for small values.
+a Why is a null method accurate?
+@L power-m | Power and energy measurement | Power measurement
+v EwtD1BVKILM | One wattmeter method | Gautam Varde | Language not checked | 10
+v uS4ltXu3wQ8 | Wattmeter: working and connections | Prasant Decodes | Hindi | 7
+- Wattmeter: Current coil in series, pressure coil across.
+- Two wattmeter method: Total = W1 + W2 for three-wire loads.
+- Power factor: tan(phi) = 1.732 (W1 - W2) / (W1 + W2).
+- Energy meter: Integrates power over time.
+> W1 = 8 kW, W2 = 4 kW
+> total 12 kW, tan(phi) = 0.577, phi = 30 degrees
+t What is the power factor when one wattmeter reads zero?
+e 0.5.
+m Ignoring a negative reading at low power factor.
+a How many wattmeters are needed for a three-phase three-wire load?
+@L transducers | Sensors and transducers | Transducers
+v ZDJ5mEKSLYg | LVDT construction and working | Electronics for You | Hindi | 12
+v wvqmkbg5tPU | Strain gauge transducer | RAJLAXMI CLASSES | Language not checked | 6
+- Strain gauge: Resistance changes with strain; used in a bridge.
+- Temperature: RTD linear and accurate; thermocouple wide range; thermistor sensitive.
+- LVDT: Position, through induced voltage.
+- Signal conditioning: Amplify, filter and offset before the ADC.
+> PT100: 100 ohm at 0 C, about 138.5 ohm at 100 C
+t Which sensor suits a 1000 C furnace?
+e A thermocouple.
+m Forgetting cold junction compensation.
+a Why is a strain gauge used in a bridge?
+@L digital-m | Digital instruments | Digital instruments
+v rgacCQJulEE | Introduction to digital voltmeters | Ekeeda | Language not checked | 36
+- DMM: An ADC with input ranging.
+- Resolution: A 3 1/2 digit display counts to 1999.
+- True RMS: Needed for distorted waveforms.
+- Oscilloscope: Bandwidth should be several times the signal frequency.
+> 3 1/2 digit meter on the 20 V range: resolution 10 mV
+t What is the resolution on the 2 V range?
+e 1 mV.
+m Trusting an average-responding meter on a square wave.
+a What does the bandwidth of an oscilloscope mean?

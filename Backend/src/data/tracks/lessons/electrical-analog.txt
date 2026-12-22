@@ -1,0 +1,73 @@
+@L diodes | Diodes and rectifiers | Diodes
+v AspBbh_jOuk | Half wave rectifier | Neso Academy | English | 11
+v Kl8IOESVWlM | Full wave bridge rectifier | Neso Academy | English | 13
+- Diode: Conducts forward; silicon drops about 0.7 V.
+- Half wave: Vdc = Vm / pi.
+- Full wave: Vdc = 2 Vm / pi.
+- Zener: Holds a voltage in reverse breakdown.
+- Ripple: About I / (f C), with f the ripple frequency.
+> Vm = 10 V: half wave 3.18 V, full wave 6.37 V
+> I = 100 mA, f = 100 Hz, C = 1000 uF: ripple 1 V
+t Find the ripple if C is doubled.
+e 0.5 V.
+m Forgetting two diode drops in a bridge.
+a Why is a full wave rectifier preferred?
+@L bjt | BJT biasing | Transistor biasing
+v jQb199oIY5U | Biasing, load line and operating point | Neso Academy | English | 18
+- Regions: Cut-off, active, saturation.
+- Currents: Ic = beta Ib, Ie = Ic + Ib.
+- Operating point: Set in the middle of the load line for an amplifier.
+- Divider bias: Least dependent on beta.
+> Vcc = 12 V, Rc = 2k, Ib = 20 uA, beta = 100
+> Ic = 2 mA, Vce = 12 - 2 x 2 = 8 V: active
+t Find Vce if beta were 200.
+e 4 V.
+m Assuming beta is a precise number.
+a Why is voltage divider bias used?
+@L opamp | Operational amplifiers | Op-amp
+v kiiA6WTCQn0 | Introduction to operational amplifier: ideal op-amp | ALL ABOUT ELECTRONICS | English | 13
+v zyryXbH6a5E | Operational amplifier basics and equivalent circuit | Engineering Funda | English | 14
+- Ideal: Infinite gain and input resistance, zero output resistance.
+- With negative feedback: The two inputs are at the same voltage and draw no current.
+- Inverting: gain = -Rf / Rin.
+- Non-inverting: gain = 1 + Rf / Rin.
+> Rf = 100k, Rin = 10k: inverting -10, non-inverting 11
+t What is the gain of a voltage follower, and why use it?
+e 1; it buffers a weak source.
+m Applying the virtual short without negative feedback.
+a State the two golden rules of an ideal op-amp.
+@L opamp-uses | Comparators, filters and oscillators | Op-amp circuits
+v goWVuZYoAQw | Comparator using op-amp | Engineering Funda | English | 13
+v jHSHIwIpBKc | Active filter using an op-amp | Engineering Funda | Hindi | 12
+- Comparator: Open loop; output swings to a rail.
+- Schmitt trigger: Positive feedback gives two thresholds and rejects noise.
+- Integrator: Capacitor in the feedback path.
+- Oscillator: Loop gain 1 with total phase 360 degrees.
+> RC low pass, R = 1.6k, C = 100 nF: cut-off about 995 Hz
+t Which circuit would you use to clean a slow noisy edge?
+e A Schmitt trigger.
+m Using an op-amp as a fast comparator without checking its speed.
+a What is the Barkhausen criterion?
+@L mosfet | MOSFET basics | MOSFET
+v UJkHL-6mn8s | How to use a MOSFET as a switch | ALL ABOUT ELECTRONICS | English | 18
+- Control: Gate voltage; almost no gate current in steady state.
+- Regions: Cut-off, triode, saturation.
+- Saturation current: k (Vgs - Vt)^2 / 2.
+- As a switch: Use triode (low resistance) or cut-off.
+> k = 2 mA/V^2, Vt = 1 V, Vgs = 3 V
+> Id = 2 x 4 / 2 = 4 mA
+t Find Id for Vgs = 2 V.
+e 1 mA.
+m Mixing up saturation in BJTs and in MOSFETs.
+a Compare BJT and MOSFET.
+@L power-amp | Amplifier properties | Amplifiers
+v QV8LiH6XVaM | Class AB power amplifier | R K Classes | Hindi | 17
+- Bandwidth: Range within 3 dB of mid gain.
+- Gain bandwidth product: Roughly constant for an op-amp.
+- Negative feedback: Lowers gain, widens bandwidth, reduces distortion.
+- Classes: A conducts all cycle, B half, AB a little more than half.
+> GBW 1 MHz, gain 100 -> bandwidth 10 kHz
+t Find the bandwidth at a gain of 10.
+e 100 kHz.
+m Expecting high gain and high bandwidth together.
+a What does negative feedback do to an amplifier?

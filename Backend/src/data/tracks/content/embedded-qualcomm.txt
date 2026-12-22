@@ -1,0 +1,384 @@
+@Q Function pointers
+What does this print?
+```
+static int add(int a, int b) { return a + b; }
+static int sub(int a, int b) { return a - b; }
+static int mul(int a, int b) { return a * b; }
+int main(void) {
+    int (*op[])(int, int) = { add, sub, mul };
+    int r = 6;
+    for (int i = 0; i < 3; i++) r = op[i](r, 2);
+    printf("%d", r);
+}
+```
+- 16
+- 8
+- 24
++ 12
+= The table is called in order: add gives 8, sub gives 6, mul gives 12. An array of function pointers is how drivers and state machines pick a handler by index.
+
+@Q Function pointers
+A driver calls a function you give it when a transfer finishes. Which declaration is a pointer to a function that takes a void * and returns nothing?
+- void *done(void *ctx);
+- void (*done)(void) *ctx;
+- void *(*done)(void);
++ void (*done)(void *ctx);
+= Read it from the inside: done is a pointer (*done) to a function taking void * and returning void. The first option is a function that returns a void pointer, which is a different thing.
+! Interviewers often ask you to write a function pointer declaration on the board, then use typedef to make it readable.
+
+@Q Pointers and arrays
+What does this print?
+```
+int main(void) {
+    int a[] = { 10, 20, 30, 40 };
+    int *p = a;
+    p += 2;
+    printf("%d %d %d", *p, p[-1], (int)(&a[3] - p));
+}
+```
+- 20 10 2
+- 30 40 1
+- 30 20 2
++ 30 20 1
+= Adding 2 moves p to a[2], which is 30. p[-1] is a[1], which is 20. Subtracting two pointers gives the number of elements between them, not bytes: &a[3] is one element after p.
+
+@Q Pointers and arrays
+What does this print?
+```
+int g = 5;
+static void point_at_g(int *p) { p = &g; }
+int main(void) {
+    int x = 1;
+    int *q = &x;
+    point_at_g(q);
+    printf("%d", *q);
+}
+```
++ 1
+- 5
+- The behaviour is undefined
+- It does not compile
+= C passes the pointer by value, so the function changes only its own copy. q still points at x. To change where q points, pass a pointer to the pointer (int **).
+
+@Q Pointers and arrays
+What does this print?
+```
+static size_t size_of_param(int a[10]) { return sizeof(a); }
+int main(void) {
+    int a[10];
+    printf("%d %d", (int)sizeof(a), (int)(size_of_param(a) == sizeof(int *)));
+}
+```
+- 10 1
+- 40 0
+- 10 0
++ 40 1
+= An array parameter is really a pointer, so sizeof inside the function is the size of a pointer. In main, sizeof(a) is the whole array: 10 ints of 4 bytes. This is why functions that take arrays also take a length.
+
+@Q Pointers and arrays
+What is wrong with this function?
+```
+char *make_name(int id) {
+    char buf[16];
+    snprintf(buf, sizeof buf, "dev%d", id);
+    return buf;
+}
+```
+- snprintf cannot write into an array
+- The buffer is too small for any id
++ It returns the address of a local array that no longer exists after the function returns
+- Nothing, the compiler keeps buf alive
+= buf lives on the stack frame of make_name. After the return the frame is reused, so the pointer dangles. Pass in a buffer from the caller, or use a static or global buffer when the design allows it.
+
+@Q Struct layout
+What does this print on a 32-bit ARM Cortex-M?
+```
+struct S { uint8_t a; uint32_t b; uint8_t c; };
+int main(void) {
+    printf("%d %d %d", (int)offsetof(struct S, b), (int)offsetof(struct S, c), (int)sizeof(struct S));
+}
+```
+- 1 5 6
+- 4 5 8
+- 1 5 8
++ 4 8 12
+= b must sit on a 4-byte boundary, so 3 padding bytes follow a. c comes right after b at offset 8. The whole struct is rounded up to a multiple of its largest alignment, which makes it 12. Putting b first, then a and c, would make it 8 bytes.
+
+@Q Bit manipulation
+What does this print?
+```
+int main(void) {
+    uint32_t x = 0xB4;
+    int n = 0;
+    while (x) { x &= x - 1; n++; }
+    printf("%d", n);
+}
+```
+- 8
+- 3
+- 5
++ 4
+= Each x &= x - 1 clears the lowest set bit, so the loop runs once per set bit. 0xB4 is 1011 0100, which has four bits set.
+
+@Q Bit manipulation
+Which expression is true only when x is a power of two (and false for 0)?
+- !(x & (x - 1))
+- x & (x - 1)
+- (x | (x - 1)) == x
++ x && !(x & (x - 1))
+= A power of two has exactly one bit set, so x & (x - 1) is 0. But that test is also true for x = 0, which is not a power of two, so the x && part is needed.
+
+@Q Bit manipulation
+What does this print?
+```
+int main(void) {
+    uint32_t reg = 0xFFFFFFFF;
+    reg &= ~(0x7u << 4);
+    reg |= (0x5u << 4);
+    printf("0x%08X", reg);
+}
+```
+- 0xFFFFFF5F
+- 0xFFFFFF8F
+- 0xFFFFFFFF
++ 0xFFFFFFDF
+= First clear the three-bit field at bits 6 to 4 (0xFFFFFF8F), then write the value 5 into it (0x50). 0x8F | 0x50 is 0xDF. Always clear a field before setting it, or old bits stay behind.
+
+@Q Bit manipulation
+What does this print?
+```
+int main(void) {
+    int8_t a = -8;
+    printf("%d %d", a >> 1, (uint8_t)a >> 1);
+}
+```
+- -4 -4
+- 124 124
+- -4 -124
++ -4 124
+= a >> 1 on a negative signed value keeps the sign (an arithmetic shift) on ARM GCC, giving -4. The standard calls this implementation-defined. Casting to uint8_t makes the value 248, and 248 >> 1 is 124.
+! Right-shifting a negative number is implementation-defined, and left-shifting one is undefined. Say so in an interview.
+
+@Q Bit manipulation
+Write a function that reverses the bits of an 8-bit value, and say how you would make it fast on a microcontroller.
+= Simple loop: take the lowest bit of the input each time, push it into the result, and shift both.
+= uint8_t reverse8(uint8_t v) {
+=     uint8_t r = 0;
+=     for (int i = 0; i < 8; i++) { r = (uint8_t)((r << 1) | (v & 1u)); v >>= 1; }
+=     return r;
+= }
+= If it is called often, use a 256-entry lookup table in flash: one memory read and no loop. Cortex-M3 and later cores also have a single RBIT instruction, which the compiler can use through an intrinsic (__RBIT). Say the trade-off: the table costs 256 bytes, the loop costs cycles.
+
+@Q Bit manipulation
+A peripheral register is shared between your main code and an interrupt handler. Why is REG |= (1u << 3); risky, and how do you make it safe?
+= The statement is a read-modify-write: load the register, set the bit, store it back. If the interrupt fires between the load and the store and changes another bit of the same register, the store writes back the old value and the interrupt's change is lost.
+= Fixes: briefly disable interrupts around the update; use a hardware set/reset register where one exists (STM32 GPIO has BSRR, so you write 1 to set or reset a bit with no read); use the Cortex-M bit-band alias on parts that have it; or use atomic load-exclusive and store-exclusive instructions (LDREX and STREX) on parts that support them.
+= Also keep the register volatile, and keep the interrupt-disabled section short.
+
+@Q Memory layout
+Which variables of this file end up in .bss?
+```
+int a = 5;
+int b;
+static int c = 0;
+const int d = 7;
+void f(void) { int e = 1; static int g; }
+```
+- a and b
+- a, c and g
+- b and e
++ b, c and g
+= .bss holds variables that start at zero and take no space in flash: b, c (zero-initialised) and the static g. a is in .data (it needs an initial value copied from flash at startup). d is read-only data in flash. e is a local variable on the stack.
+
+@Q volatile
+A status register read clears a flag, and this line is the only thing that reads it:
+```
+#define STATUS (*(uint32_t *)0x40011000u)
+(void)STATUS;
+```
+Without volatile, what can the compiler do?
+- Nothing, a read of a memory address is never removed
+- Turn the read into a write
+- Move the address to RAM
++ Remove the read, because it has no visible effect, so the flag is never cleared
+= The compiler assumes ordinary memory has no side effects, so an unused read can be deleted. Declaring the register as volatile (*(volatile uint32_t *)0x40011000u) tells it every access matters and must happen in order.
+
+@Q Undefined behaviour
+Which of these is undefined behaviour in C?
+- uint8_t x = 255; x++;
+- uint32_t y = 0xFFFFFFFF; y++;
+- uint8_t z = 200; int w = z + 100;
++ int i = INT_MAX; i++;
+= Unsigned arithmetic wraps around and is well defined. In the third line z is promoted to int, so 300 fits. Signed overflow is undefined: the compiler may assume it never happens and optimise surprisingly.
+
+@Q Dynamic memory
+Many embedded teams forbid malloc after startup. Give the reasons and what they use instead.
+= Fragmentation: freeing blocks of different sizes leaves holes, so an allocation can fail even when enough total memory is free, and a device that runs for months eventually hits it.
+= Unpredictable timing: malloc and free take a variable time, which breaks real-time deadlines, and the heap often needs a lock.
+= Failure handling: an allocation can fail at runtime, and there is often nowhere to recover.
+= Instead: static allocation (arrays and structs sized at compile time), fixed-size memory pools (an array of equal blocks with a free list, so allocation takes the same short time and cannot fragment), and ring buffers for data streams. If dynamic memory is needed, do it once at startup.
+
+@Q RTOS concepts
+What does the RTOS save and restore during a context switch?
+- The task's whole heap
+- Only the program counter
+- All of RAM, copied to flash
++ The CPU registers of the task, including its program counter and stack pointer, so it can resume exactly where it stopped
+= Each task has its own stack. On a switch the kernel pushes the registers of the old task on its stack, stores the stack pointer in the task's control block, then loads the stack pointer and registers of the next task. On Cortex-M this is done in the PendSV handler.
+
+@Q Scheduling
+A preemptive priority scheduler has task A (priority 3) and task B (priority 2). A calls vTaskDelay(10) while B is ready. What happens?
+- B runs, and A waits until B finishes, even after 10 ticks
+- A keeps running because it was running first
+- A and B share the CPU in equal time slices
++ B runs while A sleeps, and when A's delay ends A preempts B at once
+= The highest-priority ready task always runs. A is blocked during its delay, so B gets the CPU. When the delay expires A becomes ready, and since it has higher priority the scheduler switches back immediately.
+
+@Q Race conditions
+Two tasks both run count++; on a shared int with no protection. Why can counts be lost?
+- The compiler refuses to build it
+- The int is stored in two places
+- count++ is always done twice
++ count++ is load, add, store. A task switch between the load and the store lets the other task's update be overwritten
+= The increment is not atomic. Task A loads 5, is preempted, task B loads 5 and stores 6, then A resumes and stores 6 too. Two increments, one counted. Protect it with a mutex, a critical section or an atomic operation.
+
+@Q Interrupts and RTOS
+A UART interrupt receives bytes, and a task must parse complete messages. How do you pass the data from the interrupt to the task?
+= Keep the interrupt short. In the handler read the byte from the data register (which also clears the flag) and put it into a ring buffer or a queue, using the interrupt-safe API (in FreeRTOS, xQueueSendFromISR), then wake the task, for example with a task notification or semaphore from the ISR.
+= Do the parsing in the task, not the interrupt: a long handler delays other interrupts and breaks deadlines.
+= Details to mention: end the ISR with the yield request (portYIELD_FROM_ISR) so the woken task runs at once if it has higher priority; keep the interrupt priority at or below the RTOS limit if it calls the RTOS; decide what happens when the buffer is full (count the overrun, drop the oldest, or flag an error); and use a larger buffer or DMA if the baud rate is high.
+
+@Q RTOS concepts
+How is an RTOS different from an ordinary operating system like Windows or desktop Linux?
+= An RTOS is built for predictable timing: the key property is a guaranteed worst-case response, not high average speed. An ordinary OS aims at throughput and fairness, and can delay a task unpredictably for page faults, disk waits or long kernel work.
+= Differences: strict priority-based preemptive scheduling with a small, bounded context switch and interrupt latency; a small kernel (often a few KB) that runs on microcontrollers with no MMU; no or optional memory protection; tasks, queues, semaphores and timers as the main tools; and everything is usually compiled into one image with the application.
+= An ordinary OS gives more: virtual memory, file systems, process isolation, drivers and a large software ecosystem. Many products use both, for example Linux for the application and an RTOS on a separate core for hard real-time work.
+
+@Q Scheduling
+Explain preemptive and non-preemptive (cooperative) scheduling, and when you would choose each.
+= Preemptive: the scheduler can take the CPU from a running task at any tick or interrupt when a higher-priority task becomes ready. Response to important events is fast and bounded, but tasks can be interrupted anywhere, so shared data needs protection (mutexes or critical sections) and the context-switch cost is paid.
+= Non-preemptive (cooperative): a task runs until it blocks, yields or finishes. It is simpler and has fewer race conditions, since switches happen only at known points. But one long task delays all others, so response time is as bad as the longest task.
+= Choose preemptive when there are hard deadlines or tasks of very different urgency; choose cooperative for small systems with short tasks where simplicity and low overhead matter. Many RTOSes let you pick, and also add time slicing between tasks of equal priority.
+
+@Q Threads
+Threads of one process share which of these?
+- Their stacks and registers
+- Nothing, they are fully isolated
+- Only their program counters
++ The heap and global variables (and open files), but each thread has its own stack and registers
+= Threads live inside one address space, so they share code, globals, the heap and open files. Each needs its own stack and register set so it can run independently. Processes, by contrast, have separate address spaces.
+
+@Q Threads
+What problems does multithreading create, and how do you avoid them?
+= Race conditions: two threads touch the same data and the result depends on timing. Avoid with mutexes, atomics, or by giving each piece of data one owner thread and passing messages.
+= Deadlock: threads wait for each other's locks in a circle. Avoid by always taking locks in the same order, holding as few as possible, and using timeouts.
+= Priority inversion: a low-priority thread holds a lock a high-priority one needs. Use priority inheritance mutexes.
+= Starvation and wasted time: a thread never gets the CPU or lock, or too many threads waste time switching. Keep the number of threads small and the locked sections short.
+= Also: bugs are hard to reproduce, so keep the design simple and test with stress and tools such as thread sanitizers.
+
+@Q Linux basics
+What happens when you type ./app in a shell?
+= The shell calls fork to create a child process that is a copy of itself. The child calls an exec function (execve), which replaces its memory with the program from the file: the kernel loads the executable, sets up the stack and heap, and starts it at its entry point. The parent shell waits (wait or waitpid) for the child to finish, then reads its exit status.
+= If the file is not executable or not found, exec fails and the shell prints an error. Standard input, output and error are inherited from the shell, and that is how redirection and pipes work: the shell changes the child's file descriptors before exec.
+
+@Q Linux basics
+What permissions does chmod 640 notes.txt set?
+- Owner read only, group read and write, others none
+- Everyone can read and write
+- Owner read and execute, group none, others read
++ Owner read and write, group read only, others none
+= The three digits are owner, group and others. Read is 4, write is 2 and execute is 1. So 6 is read and write (4+2), 4 is read only and 0 is nothing.
+
+@Q Linux basics
+What does dmesg | grep -i usb do?
+- Sends a message to every USB device
+- Deletes the USB driver from the kernel
+- Shows the files on the USB stick
++ Shows the kernel log lines that mention usb, ignoring upper or lower case
+= dmesg prints the kernel ring buffer (boot messages, driver and hardware events). The pipe sends it to grep, and -i makes the search case-insensitive. It is a first step when a device does not appear.
+
+@Q Cortex-M
+What are the first two words of the vector table of a Cortex-M microcontroller?
+- The reset handler, then the NMI handler
+- The address of main, then the stack size
+- The HardFault handler, then the SysTick handler
++ The initial value of the main stack pointer, then the address of the reset handler
+= At reset the core loads the stack pointer from word 0 and jumps to the address in word 1. Interrupt and exception handlers follow from word 2. This is why a startup file places the table at the very start of flash.
+
+@Q Cortex-M
+On a Cortex-M, which interrupt runs first when two are pending, one with priority number 1 and one with priority number 5?
+- Number 5, because bigger numbers are more urgent
+- The one that arrived first, always
+- Neither, they run together
++ Number 1, because a lower priority number means higher urgency
+= On Cortex-M a lower number is a higher priority. A higher-priority interrupt can also preempt a running lower-priority one. Reset, NMI and HardFault have fixed negative priorities and always win.
+
+@Q Cortex-M
+FreeRTOS on a Cortex-M uses two stack pointers. Which does it use for tasks, and which for the kernel and interrupt handlers?
+- Tasks use MSP, handlers use PSP
+- Everything uses a single stack pointer
+- Tasks use LR, handlers use PC
++ Tasks use the process stack pointer (PSP), and handlers and the kernel use the main stack pointer (MSP)
+= Giving tasks their own stack pointer means an overflow in a task does not corrupt the stack shared by exceptions, and the kernel switches tasks by changing PSP. Interrupt handlers always run on MSP.
+
+@Q STM32
+You write to a GPIO register on an STM32 but nothing changes on the pin. The code is correct. What is the most likely cause?
+- The pin needs a pull-up resistor
+- The compiler is set to debug mode
+- The register is read only
++ The peripheral's clock was never enabled in the RCC, so writes to its registers are ignored
+= On STM32 every peripheral is clocked off until you enable it in RCC (for example RCC_AHB1ENR for GPIO ports on the F4 family). Registers of an unclocked peripheral ignore writes and read as zero. Enabling the clock is the first line of every driver.
+
+@Q Digital timing
+A flip-flop shows a setup-time violation. Which change can fix it?
+- Raise the clock frequency
+- Add delay to the data path
+- Remove the flip-flop
++ Lower the clock frequency, or shorten the logic delay before the flip-flop
+= Setup time is how long the data must be stable before the clock edge. A violation means the data arrives too late, so give it more time (slower clock) or make it arrive sooner (less logic or a faster path). A hold violation is the opposite and is fixed by adding delay.
+
+@Q Digital timing
+What causes metastability, and how do you reduce its risk when a signal crosses into another clock domain?
+- It is caused by too much supply voltage, so lower it
+- It is caused by long wires, so shorten them
+- It cannot be reduced
++ A signal changing inside the setup and hold window leaves the flip-flop output undecided for a while; chain two or more flip-flops in the new clock domain so it settles before use
+= When an asynchronous input changes too close to the clock edge, the flip-flop can sit between 0 and 1 for an unpredictable time. A two-flip-flop synchronizer gives it a full clock period to resolve, which makes the failure rate extremely small, though never zero.
+
+@Q Digital timing
+How do you pass data safely between two clock domains?
+= A single bit (a level that stays stable for long enough): use a two-flip-flop synchronizer in the receiving domain. A short pulse can be missed, so stretch it or turn it into a toggle and detect the change on the other side.
+= Several bits that must stay together: do not synchronize each bit separately, since they can be sampled on different edges and the word is corrupted. Use Gray code for counters (only one bit changes at a time), a handshake (hold data stable, send a request through a synchronizer, wait for an acknowledgement), or an asynchronous FIFO with Gray-coded read and write pointers.
+= In software on a microcontroller the same idea shows up when a value is shared between an interrupt and the main loop, or between two cores: use atomic access or a protocol so the reader never sees a half-written value.
+
+@Q Digital design
+What is the minimum number of 2-to-1 multiplexers needed to build a 4-to-1 multiplexer?
+- 2
+- 4
+- 1
++ 3
+= Two 2-to-1 multiplexers choose between inputs (0,1) and (2,3) using the low select bit, and a third chooses between those two outputs using the high select bit.
+
+@Q Interview: projects
+Walk me through the best project on your resume.
+= Keep to about two minutes and use this order: what the project does and why (one sentence a non-expert understands); the hardware and software you used; your own part, said as "I" not "we"; one hard problem and exactly how you solved it; the result with a number (speed, accuracy, power, time saved); and what you would do differently.
+= Prepare for the follow-ups on everything you mention: why this microcontroller, how the sensor is connected, what the clock and interrupt setup was, how you tested it, what went wrong. If you cannot explain a part, leave it off the resume.
+= Practise saying it out loud in the Communication practice and record it, so the answer is clear and not rehearsed word for word.
+
+@Q Interview: projects
+Tell me about a bug you found and fixed on real hardware.
+= Choose a real one. Use the situation, the task, what you did, and the result. State the symptom precisely (for example: the UART printed garbage after 20 minutes).
+= Show your method: what you suspected first and how you tested it (logic analyser, oscilloscope, debugger, prints, changing one thing at a time), what was wrong (a missing volatile, a stack overflow, a wrong clock setting, a floating pin), how you confirmed the fix, and what you now do to prevent it (a test, an assertion, a code review point).
+= The interviewer is judging how you think when it fails, so the steps matter more than how big the bug was.
+
+@Q Interview: projects
+Why do you want to intern at Qualcomm, and why this role?
+= Be specific and honest. Three parts: what attracts you to the work (name a real product area or technology you have read about and connect it to something you have built or studied); what you bring (the exact skills the role asks for, with one example each); and what you want to learn in the internship.
+= Avoid only praising the company's size or salary, and do not recite the careers page. Mention the Hyderabad team or the role's own description if you can.
+= Check the official role page before the interview and use its words for the skills.
+
+@Q Interview: projects
+You are asked: "What is your favourite subject?" How should you answer?
+= Choose a subject you can explain three levels deep, because every interviewer follows with questions on exactly what you name. For an embedded role, good choices are microcontrollers and interrupts, digital electronics, or a subject you have built something with.
+= Give a one-line reason, then a short example of using it (a project or lab). Be ready for the basics, then the details, then a hard case: for example if you say digital electronics, expect flip-flops, then setup and hold, then clock-domain crossing.
+= Do not name a subject only because it sounds impressive. If you cannot answer a follow-up, say what you do know and how you would find out the rest.

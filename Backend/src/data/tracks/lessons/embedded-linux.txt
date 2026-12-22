@@ -1,0 +1,89 @@
+@L boot | How an embedded Linux board boots | Boot
+v DV5S_ZSdK0s | Embedded Linux booting process | Pentester Academy TV | English | 33
+h The boot chain
+- Boot ROM: Fixed code in the chip; finds the next stage in flash or on a card.
+- Bootloader: U-Boot sets up RAM, loads the kernel and device tree, passes the command line.
+- Kernel: Initialises drivers and mounts the root filesystem.
+- init: The first user process; starts everything else.
+> ROM -> SPL -> U-Boot -> kernel + device tree -> init -> your application
+t Read the boot log of a Linux board or of QEMU and mark where each stage begins.
+e The bootloader banner, then "Linux version", then messages from init.
+m Changing the kernel when the problem is in the device tree or command line.
+a Walk me through the boot of an embedded Linux system.
+@L device-tree | Device tree | Device tree
+v Nz6aBffv-Ek | Device tree: hardware description for everybody | Bootlin | English | 43
+h A node
+- Purpose: Describes hardware so one kernel can serve many boards.
+- Node: A device, with properties.
+- compatible: The string that matches a node to its driver.
+- Overlay: A patch added at boot for an extra board.
+> &i2c1 {
+>     sensor@76 {
+>         compatible = "bosch,bme280";
+>         reg = <0x76>;
+>     };
+> };
+t Say what the number after @ and the reg property mean here.
+e The sensor's I2C address, 0x76.
+m A compatible string that matches no driver: the device silently does nothing.
+a What problem did device trees solve?
+@L user-kernel | User space, kernel space and system calls | User and kernel space; Processes and threads
+v lhToWeuWWfw | System calls | Neso Academy | English | 13
+v FkIWDAtVIUM | How a Linux system call works | The Linux Foundation | English | 3
+h Code
+- Two levels: The kernel has full access; applications do not.
+- System call: The controlled way in: open, read, write, ioctl.
+- Process: Its own address space.
+- Thread: Shares the address space of its process, so it needs locks.
+> int fd = open("/dev/i2c-1", O_RDWR);
+> if (fd < 0) { perror("open"); return 1; }
+> read(fd, buf, sizeof buf);
+> close(fd);
+t Run strace on a small program and find its system calls.
+e Lines such as openat, read and write.
+m Assuming a user program can touch a register address directly.
+a Difference between a process and a thread?
+@L drivers | Character drivers and kernel memory | Drivers; Driver flow; Kernel memory
+v R5qSTZA0PuY | Linux device driver: character driver | Fastbit Embedded Brain Academy | English | 12
+h The pieces of a character driver
+- Module: Code loaded with insmod and removed with rmmod.
+- file_operations: The table of open, read, write functions.
+- copy_to_user: The only safe way to hand data to an application.
+- kmalloc: Kernel allocation; a leak or bad pointer can crash the system.
+> static ssize_t dev_read(struct file *f, char __user *u, size_t n, loff_t *o) {
+>     if (copy_to_user(u, data, len)) return -EFAULT;
+>     return len;
+> }
+> // probe(): runs when a device matching "compatible" is found
+t Write a hello module, load it and read dmesg.
+e Your message in the kernel log.
+m Dereferencing a user pointer directly in the kernel.
+a What happens from open() in an application to your driver?
+@L build | Cross compiling and build systems | Cross compilation; Build systems
+v Lut-oBMQL5M | Yocto vs Buildroot | Axceta: Practical IoT | English | 19
+v 9vsu67uMcko | Introduction to embedded Linux: Buildroot | DigiKey | English | 25
+h Commands
+- Cross compiler: Runs on your PC and produces code for the board.
+- Sysroot: The target's headers and libraries.
+- Buildroot: Simple, builds a small complete image.
+- Yocto: Layered and powerful, used in products.
+> arm-linux-gnueabihf-gcc hello.c -o hello
+> file hello      # shows: ELF 32-bit ARM
+t Build a minimal image with Buildroot for QEMU.
+e A login prompt in the emulator.
+m Copying a PC binary to an ARM board.
+a When would you choose Yocto over Buildroot?
+@L vs-rtos | Linux or an RTOS | Linux and RTOS
+v F321087yYy4 | Introduction to RTOS, part 1 | DigiKey | English | 12
+v vZ7k21mr3Sk | Linux vs Android vs RTOS | Embien Technologies | English | 11
+h Choosing
+- Linux: Networking, filesystems and many drivers; needs an MMU and more memory.
+- RTOS: Small and predictable; suited to hard deadlines on microcontrollers.
+- Real time Linux: PREEMPT_RT improves latency.
+- Both: Many products use a Linux processor plus a microcontroller.
+> motor control loop at 20 kHz -> microcontroller with RTOS or bare metal
+> gateway with web interface   -> embedded Linux
+t Choose for a battery sensor node and justify it.
+e A microcontroller: little power and memory, simple work.
+m Picking Linux for a job a tiny microcontroller can do.
+a What makes a system real time?

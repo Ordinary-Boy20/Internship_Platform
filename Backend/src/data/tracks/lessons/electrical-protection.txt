@@ -1,0 +1,72 @@
+@L basics-prot | Purpose of protection | Protection basics
+v 4PsKaXHxaDk | Principle of relay and zone of protection | ENGINEERS GROUP : SEMESTER (POLYTECHNIC) | Language not checked | 21
+v DiHJ9ehpbNg | Protective relay basics | Eaton | English | 10
+- Aim: Disconnect the faulty part quickly and keep the rest running.
+- Qualities: Selectivity, speed, sensitivity, reliability.
+- Zones: Overlapping, so no part is unprotected.
+- Backup: Acts if the main protection fails.
+> relay senses -> breaker trip coil energised -> contacts open -> arc extinguished
+t Say why zones overlap.
+e So that no point is left without protection.
+m Confusing the relay (decides) with the breaker (interrupts).
+a What are the essential qualities of a protection system?
+@L breakers | Circuit breakers, fuses and arcs | Circuit breakers
+v EravmFJe8KA | SF6 circuit breaker working principle | Satyajit Mistry | Hindi | 3
+v tBl5ihpAxJ4 | How a circuit breaker works inside: arc, RRRV, vacuum and SF6 | Electrical MCQs Hub | English | 11
+- Arc: Forms when contacts part; must be cooled and deionised.
+- Types: Air, oil, SF6, vacuum.
+- Ratings: Breaking current, making current, short time current.
+- Fuse and isolator: A fuse melts once; an isolator opens only with no load.
+> Order to open a circuit: breaker first, then isolator
+> Order to close: isolator first, then breaker
+t State why an isolator must not be opened under load.
+e It cannot quench an arc.
+m Using an isolator as a breaker.
+a How does a vacuum breaker extinguish an arc?
+@L relays | Overcurrent and distance relays | Relays
+v OaxWtLeOdsw | Distance protection relay | Electrical Practical funda | Hindi | 9
+- Overcurrent: Instantaneous or inverse time: bigger current, faster trip.
+- Settings: Plug setting fixes pickup current; time multiplier scales the delay.
+- Distance: Compares V/I with the line impedance, so it knows how far the fault is.
+- Types: Impedance, reactance, mho.
+> CT 400/5, relay plug setting 100 % of 5 A
+> pickup on the primary side = 400 A
+t Find the pickup for a plug setting of 75 %.
+e 300 A.
+m Forgetting the CT ratio.
+a Why is inverse time characteristic useful for grading?
+@L differential | Differential protection | Differential protection
+v nQe57tlQ5WE | What is differential protection | Electrical With Abhishek Joshi | Hindi | 6
+- Idea: Compare current entering and leaving a zone; a difference means an internal fault.
+- Uses: Transformers, generators, bus bars.
+- Bias: A restraining winding prevents trips from CT errors.
+- Transformer care: Inrush has strong second harmonic, used to restrain.
+> in = 5.0 A, out = 5.0 A  -> no trip
+> in = 5.0 A, out = 1.0 A  -> difference 4 A, trip
+t Would a fault outside the two CTs operate the relay?
+e No, the two currents stay equal.
+m Ignoring magnetising inrush.
+a Why does a transformer trip on switching in, and how is it prevented?
+@L ct-pt | Instrument transformers | CT and PT
+v I-UM-4sciFs | How CT and PT work | Niket Shah Plus | Hindi | 11
+- CT: Primary in series; secondary usually 5 A or 1 A.
+- PT: Primary across the line; secondary about 110 V.
+- CT danger: Never open the secondary while current flows: dangerous voltage appears.
+- Burden: The load connected to the secondary.
+> 200/5 CT reading 3 A -> line current = 3 x 40 = 120 A
+t Find the line voltage for a 33 kV/110 V PT reading 105 V.
+e 31.5 kV.
+m Fusing a CT secondary.
+a Why must a CT secondary never be left open?
+@L surge | Earthing and surge protection | Earthing
+v D5TGaUMwtMY | Lightning arrester, substation series | TechInsight | Hindi | 11
+v ZaNGx42a74o | Lightning protection, substation series | TechInsight | Hindi | 7
+- System earthing: Gives a path so faults can be detected.
+- Equipment earthing: Keeps metal bodies at a safe potential.
+- Lightning arrester: Diverts surges to earth near the equipment.
+- RCD: Trips on a small leakage current to protect people.
+> RCD rated 30 mA: protects against electric shock
+t State the difference between earthing and neutral.
+e Neutral carries load current; earth carries current only in a fault.
+m Using neutral as earth.
+a Why is equipment earthing necessary?

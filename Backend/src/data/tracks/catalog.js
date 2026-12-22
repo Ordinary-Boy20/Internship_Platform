@@ -76,6 +76,19 @@ const TRACKS = [
                     { key: "debugging", name: "Debugging and testing", links: [link("GDB documentation", "https://sourceware.org/gdb/documentation/")], project: "Cause a HardFault or segmentation fault on purpose and write up how you traced it." },
                 ],
             },
+            {
+                name: "Company prep packs",
+                about: "Practice questions for the Internship tracker. Qualcomm and Honeywell follow topics from interview reports; the others are built from the job listing or branch basics, because no reports were found. None are real company questions.",
+                modules: [
+                    { key: "honeywell", name: "Honeywell interview pack", links: [link("Honeywell careers", "https://careers.honeywell.com")], project: "Record a one-minute introduction and a two-minute project talk, and play them back to check that they are clear." },
+                    { key: "qualcomm", name: "Qualcomm interview pack", links: [link("Qualcomm careers", "https://www.qualcomm.com/company/careers")], project: "Explain your best project in two minutes, then answer five follow-up questions on it out loud." },
+                    { key: "nxp", name: "NXP interview pack", project: "Write one peripheral driver from the reference manual and explain every register you set." },
+                    { key: "bosch", name: "Bosch power electronics pack", project: "Design a buck converter on paper or in a simulator and explain each component value." },
+                    { key: "synopsys", name: "Synopsys digital design pack", project: "Write and simulate a sequence detector in Verilog, then explain its timing." },
+                    { key: "startups", name: "Smaller Hyderabad firms pack", project: "Build a data logger and explain it in one minute to a non-engineer." },
+                    { key: "govlabs", name: "Government labs pack", project: "Summarise your academic project on one page, with its result and limits." },
+                ],
+            },
         ],
         tests: [
             {
@@ -88,11 +101,35 @@ const TRACKS = [
     {
         key: "electrical",
         name: "Core Electrical",
-        blurb: "The electrical subjects asked in core company tests and interviews, taught with worked examples. Network theory is the first one.",
+        blurb: "The electrical subjects asked in core company tests and interviews, taught with worked examples, with a roadmap for GATE and public sector jobs.",
         groups: [
             {
-                name: "Subjects",
-                modules: [{ key: "network-theory", name: "Network theory" }],
+                name: "Foundations",
+                modules: [
+                    { key: "network-theory", name: "Network theory" },
+                    { key: "signals-systems", name: "Signals and systems" },
+                    { key: "electromagnetics", name: "Electromagnetics" },
+                    { key: "measurements", name: "Measurements" },
+                ],
+            },
+            {
+                name: "Power",
+                modules: [
+                    { key: "machines", name: "Electrical machines" },
+                    { key: "power-systems", name: "Power systems" },
+                    { key: "protection", name: "Protection and switchgear" },
+                    { key: "power-electronics", name: "Power electronics" },
+                    { key: "renewables", name: "Renewable energy and grid" },
+                ],
+            },
+            {
+                name: "Electronics and control",
+                modules: [
+                    { key: "analog", name: "Analog electronics" },
+                    { key: "digital", name: "Digital electronics" },
+                    { key: "microprocessors", name: "Microprocessors" },
+                    { key: "control", name: "Control systems" },
+                ],
             },
         ],
         tests: [
@@ -100,6 +137,11 @@ const TRACKS = [
                 key: "network-written", name: "Network theory test", minutes: 25,
                 about: "15 questions from the subject.",
                 sections: [["network-theory", 15]],
+            },
+            {
+                key: "core-mixed", name: "Core electrical mixed test", minutes: 45,
+                about: "39 questions, three from each subject.",
+                sections: [["network-theory", 3], ["signals-systems", 3], ["electromagnetics", 3], ["measurements", 3], ["machines", 3], ["power-systems", 3], ["protection", 3], ["power-electronics", 3], ["renewables", 3], ["analog", 3], ["digital", 3], ["microprocessors", 3], ["control", 3]],
             },
         ],
         projects: [],

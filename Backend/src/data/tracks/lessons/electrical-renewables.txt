@@ -1,0 +1,73 @@
+@L solar | Solar cells and PV arrays | Solar PV
+v G95A1vhdRwo | On-grid solar PV system | TechInsight | Language not checked | 8
+- Cell: A junction that gives about 0.6 V open circuit for silicon.
+- Curve: Short circuit current follows sunlight; voltage falls as temperature rises.
+- Fill factor: Pmax / (Voc Isc).
+- Array: Series raises voltage, parallel raises current.
+> Voc = 40 V, Isc = 10 A, Pmax = 300 W
+> fill factor = 300 / 400 = 0.75
+t Find Voc of 10 such modules in series.
+e 400 V.
+m Expecting a hot panel to give more power.
+a What is a bypass diode for?
+@L mppt | Maximum power point tracking | MPPT
+v ydzfQXpY4L0 | Maximum power point tracking | Engineers Ka Adda | Language not checked | 8
+v iVXzCD3zGEo | What is MPPT | EE wala | Language not checked | 10
+- Need: The best operating voltage moves with light and temperature.
+- Perturb and observe: Step the voltage and keep the direction that raises power.
+- Incremental conductance: Uses dP/dV = 0.
+- Hardware: A DC-DC converter sets the operating point.
+> power rose after raising V -> raise V again
+> power fell -> reverse direction
+t What is dP/dV at the maximum power point?
+e Zero.
+m Connecting a panel straight to a battery and expecting full power.
+a Explain perturb and observe.
+@L wind | Wind energy | Wind energy
+v zgLJ3dtI_PM | Wind turbine structure and wind power plant | TechInsight | Language not checked | 25
+- Power: P = 0.5 rho A v^3 Cp.
+- Betz limit: Cp cannot exceed 0.593.
+- Regions: Cut-in, rated and cut-out speeds.
+- Generators: Doubly fed induction or permanent magnet synchronous.
+> wind speed doubles -> power becomes 8 times
+t Power becomes how many times if blade length doubles?
+e Four times.
+m Treating power as proportional to wind speed.
+a Why is there a Betz limit?
+@L grid | Grid connection | Grid integration
+v NIcWGeHfqbM | How a solar grid tie inverter synchronises with the grid | Electrical Engineering by Sajid Sayyad | Language not checked | 4
+v L-1IsMyFEgI | Synchronization of inverters with the grid | GREET | English | 55
+- Inverter: Synchronises with grid voltage and frequency.
+- Anti-islanding: Stops feeding a dead grid, to protect workers.
+- Variability: Needs forecasting, reserves and storage.
+- Metering: Net metering credits exported energy.
+> Grid fails at noon: a grid-tied inverter must switch off
+t Why must it switch off?
+e So that lines believed dead are not energised.
+m Assuming a grid-tied system powers the house in a blackout.
+a What is islanding?
+@L storage | Batteries and storage | Energy storage
+v zphURkyhD-c | BESS components explained | Gaurav J - TheElectricalGuy | English | 7
+v YhDIp_Bjk-I | Battery energy storage system explained | Circuit Masterclass | English | 6
+- Capacity: Ampere hours; energy = V x Ah.
+- C rate: 1C discharges in about an hour.
+- Types: Lead acid cheap; lithium ion lighter and longer lived.
+- BMS: Protects and balances lithium cells.
+> 12 V, 100 Ah -> 1.2 kWh; a 120 W load runs about 10 h ideally
+t How long would a 240 W load run?
+e About 5 h.
+m Discharging lead acid fully every day.
+a Why does a lithium pack need a BMS?
+@L economics | Plant factors and economics | Plant factors
+v CeVFXs6mnUU | Load factor, diversity factor, plant capacity factor, utilization factor | Electrical Minus | Language not checked | 18
+v -dIKlQlvgug | Load factor and power plant factors | TechInsight | Hindi | 23
+- Capacity factor: Energy produced / (rated power x hours).
+- Solar in India: Capacity factor commonly around 20 %.
+- LCOE: Lifetime cost per unit of energy.
+- Payback: Investment / yearly saving.
+> 1 kW plant producing 1500 kWh a year
+> capacity factor = 1500 / 8760 = 17 %
+t Find the payback for a 60000 rupee system saving 12000 a year.
+e 5 years.
+m Sizing by rated power without the capacity factor.
+a What limits the capacity factor of solar plants?

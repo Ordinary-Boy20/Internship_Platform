@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { getAllInternship } from "../../internship/services/internship.api";
-import { listResumesAPI, listPlansAPI, createPlanAPI, deletePlanAPI } from "../services/prep.api";
+import { listResumesAPI, listPlansAPI, createPlanAPI, deletePlanAPI, getPrepCatalogAPI } from "../services/prep.api";
 import { getErrorMessage } from "../../services/api";
 import { localDate } from "../localDate";
 import "../plan.scss";
 
 const MIN_JOB_TEXT = 80;
+const MAX_TOPICS = 6;
 
 const Plans = () => {
     const [params] = useSearchParams();
@@ -24,10 +25,13 @@ const Plans = () => {
     const [aptitude, setAptitude] = useState(false);
     const [hr, setHr] = useState(true);
     const [resumeId, setResumeId] = useState("");
+    const [topicList, setTopicList] = useState([]);
+    const [topics, setTopics] = useState([]);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState("");
 
     useEffect(() => {
+        getPrepCatalogAPI().then((c) => setTopicList([...(c.topicsByTrack?.core || []), ...(c.topicsByTrack?.tech || [])])).catch(() => {});
         listPlansAPI().then(setPlans).catch((e) => setError(getErrorMessage(e, "Could not load your plans")));
         getAllInternship().then((res) => setListings(res.data || [])).catch(() => {});
         listResumesAPI().then((list) => { setResumes(list); setResumeId(list[0]?._id || ""); }).catch(() => {});
@@ -43,7 +47,7 @@ const Plans = () => {
             const plan = await createPlanAPI({
                 internshipId: source === "listing" ? internshipId : "",
                 jobText: source === "paste" ? jobText : "", jobTitle, company,
-                targetDate, hoursPerDay, resumeId, rounds: { aptitude, hr }, today: localDate(),
+                targetDate, hoursPerDay, resumeId, topics, rounds: { aptitude, hr }, today: localDate(),
             });
             navigate(`/student/plans/${plan._id}`);
         } catch (err) {
@@ -67,6 +71,7 @@ const Plans = () => {
                 </div>
                 <span className="pl-links">
                     <Link to="/student/job-prep" className="pl-link">Prepare for a job</Link>
+                    <Link to="/student/company-research" className="pl-link">Company research</Link>
                     <Link to="/student/resumes/tailor" className="pl-link">Tailor a resume</Link>
                 </span>
             </header>
@@ -125,6 +130,18 @@ const Plans = () => {
                         </select>
                     </label>
                 </div>
+                {topicList.length > 0 && (
+                    <fieldset className="pl-rounds">
+                        <legend>Topics (optional, up to {MAX_TOPICS})</legend>
+                        <span className="pl-hint">We pick topics from the job text. Choose yours if the text has few clear keywords, or to add one we missed.</span>
+                        {topicList.map((t) => (
+                            <label key={t}>
+                                <input type="checkbox" checked={topics.includes(t)} disabled={!topics.includes(t) && topics.length >= MAX_TOPICS}
+                                    onChange={(e) => setTopics(e.target.checked ? [...topics, t] : topics.filter((x) => x !== t))} /> {t}
+                            </label>
+                        ))}
+                    </fieldset>
+                )}
                 <fieldset className="pl-rounds">
                     <legend>Which rounds does the selection have?</legend>
                     <label><input type="checkbox" checked={aptitude} onChange={(e) => setAptitude(e.target.checked)} /> Aptitude test</label>

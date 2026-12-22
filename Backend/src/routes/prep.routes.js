@@ -1,10 +1,10 @@
 const express = require("express");
 const { resumeUpload } = require("../middleware/resumeUpload.middleware");
 const { experienceUpload } = require("../middleware/experienceUpload.middleware");
-const { uploadLimiter, renderLimiter, aiLimiter } = require("../middleware/rateLimit.middleware");
+const { uploadLimiter, renderLimiter, aiLimiter, queryLimiter } = require("../middleware/rateLimit.middleware");
 const { authMiddleware, roleMiddleware } = require("../middleware/auth.middleware");
 const {
-    getCompany, listQuestions, submitAttempt, listAttempts, getProgress, getCatalog,
+    getCompany, commToday, commSummary, commCreate, commDelete, commAnswers, commSaveOwn, commDeleteOwn, internsList, internsSave, internsCreate, internsDelete, getCompanyInsights, buildCompanyInsights, listQuestions, submitAttempt, listAttempts, getProgress, getCatalog,
     createMockSession, listMockSessions, getMockSession, finishMockSession, answerMockTurn,
     listStories, createStory, updateStory, deleteStory, jobMatch,
     startAptitudeTest, submitAptitudeTest, getAptitudeTest, listAptitudeTests,
@@ -17,6 +17,23 @@ const student = [authMiddleware, roleMiddleware("student")];
 
 router.get("/catalog", ...student, getCatalog);
 router.get("/companies/:slug", ...student, getCompany);
+// Daily communication practice: a prompt a day, automatic feedback, streak and trend
+router.get("/comm/today", ...student, commToday);
+router.get("/comm/summary", ...student, commSummary);
+router.post("/comm/entries", ...student, queryLimiter, commCreate);
+router.delete("/comm/entries/:id", ...student, commDelete);
+router.get("/comm/answers/:promptId", ...student, commAnswers);
+router.put("/comm/answers/:promptId", ...student, queryLimiter, commSaveOwn);
+router.delete("/comm/answers/:promptId", ...student, commDeleteOwn);
+
+// Internship tracker: researched targets (Hyderabad first) with prep packs, and the student's own progress on each
+router.get("/interns", ...student, internsList);
+router.post("/interns", ...student, queryLimiter, internsCreate);
+router.put("/interns/:targetId", ...student, queryLimiter, internsSave);
+router.delete("/interns/:targetId", ...student, internsDelete);
+// Company research from public posts (Reddit, web search), saved for 30 days
+router.get("/company-insights", ...student, getCompanyInsights);
+router.post("/company-insights", ...student, aiLimiter, buildCompanyInsights);
 router.get("/questions", ...student, listQuestions);
 router.post("/questions/:id/attempts", ...student, submitAttempt);
 router.get("/attempts", ...student, listAttempts);
