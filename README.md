@@ -3,6 +3,8 @@
 A full-stack internship portal for students and the placement cell (admins), with
 AI-assisted applications and applicant screening.
 
+**Live demo:** https://internship-platform-3c6a.onrender.com (free hosting, so the first load can take a while)
+
 ## Structure
 
 - `Frontend/` - React + Vite client
