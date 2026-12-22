@@ -169,7 +169,7 @@ async function build(name, role, key) {
         key, company: name, role, status: empty ? "empty" : "ready", questions: found.questions, skills: found.skills,
         sources: posts.map((p, i) => ({ id: i + 1, type: p.type, site: p.site, title: p.title, url: p.url, date: p.date })),
         postCount: posts.length, warnings, fetchedAt: new Date(now), expiresAt: new Date(now + (empty ? DAY : KEEP_DAYS * DAY)),
-    }, { upsert: true, new: true, setDefaultsOnInsert: true }).lean();
+    }, { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }).lean();
     return publicInsight(doc, { canBuild: true, setup: state });
 }
 

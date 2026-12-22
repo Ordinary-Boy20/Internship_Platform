@@ -3,7 +3,7 @@
   "private": true,
   "description": "NIT Agartala internship portal and placement prep. One server: the backend also serves the built frontend.",
   "scripts": {
-    "build": "npm ci --prefix Frontend && npm run build --prefix Frontend && npm ci --prefix Backend --omit=dev",
+    "build": "npm ci --include=dev --prefix Frontend && npm run build --prefix Frontend && npm ci --prefix Backend --omit=dev",
     "start": "npm start --prefix Backend"
   },
   "engines": {
