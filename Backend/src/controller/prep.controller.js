@@ -9,6 +9,7 @@ const resumeAi = require("../services/resumeAi.service");
 const planService = require("../services/plan.service");
 const companyInsights = require("../services/companyInsight.service");
 const commService = require("../services/comm.service");
+const internService = require("../services/intern.service");
 const { APTITUDE_SECTIONS } = require("../data/aptitudeQuestions");
 const { PREP_COMPANIES, PREP_TOPICS_BY_TRACK, STORY_TAGS } = require("../config/prepCatalog");
 const { STUDY_RESOURCES } = require("../config/studyResources");
@@ -95,6 +96,31 @@ async function commDeleteOwn(req, res, next) {
     try {
         await commService.deleteOwnAnswerService(req.user, req.params.promptId);
         return res.status(200).json({ success: true, message: "Your answer is deleted" });
+    } catch (err) { next(err); }
+}
+
+async function internsList(req, res, next) {
+    try {
+        return res.status(200).json({ success: true, data: await internService.getInternsService(req.user) });
+    } catch (err) { next(err); }
+}
+
+async function internsSave(req, res, next) {
+    try {
+        return res.status(200).json({ success: true, data: await internService.saveEntryService(req.user, req.params.targetId, req.body) });
+    } catch (err) { next(err); }
+}
+
+async function internsCreate(req, res, next) {
+    try {
+        return res.status(201).json({ success: true, data: await internService.createCustomService(req.user, req.body) });
+    } catch (err) { next(err); }
+}
+
+async function internsDelete(req, res, next) {
+    try {
+        await internService.deleteEntryService(req.user, req.params.targetId);
+        return res.status(200).json({ success: true, message: "Removed from your tracker" });
     } catch (err) { next(err); }
 }
 
@@ -344,7 +370,7 @@ async function renderResume(req, res, next) {
     } catch (err) { next(err); }
 }
 
-module.exports = { getCompany, commToday, commSummary, commCreate, commDelete, commAnswers, commSaveOwn, commDeleteOwn, getCompanyInsights, buildCompanyInsights,
+module.exports = { getCompany, commToday, commSummary, commCreate, commDelete, commAnswers, commSaveOwn, commDeleteOwn, internsList, internsSave, internsCreate, internsDelete, getCompanyInsights, buildCompanyInsights,
     createPlan, listPlans, getPlan, updatePlan, toggleTask, deletePlan, aiResumeSummary, aiResumeBullets, tailorResume, importResume, listResumes, createResume, getResume, updateResume, deleteResume, renderResume,
     extractExperience, saveExperience, listExperiences, getExperience, deleteExperience,
     startAptitudeTest, submitAptitudeTest, getAptitudeTest, listAptitudeTests,

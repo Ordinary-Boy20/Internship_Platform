@@ -196,6 +196,7 @@ const Prep = () => {
                     <Link to="/student/aptitude" className="prep-story-link">Aptitude tests</Link>
                     <Link to="/student/mock" className="prep-story-link">Mock interview</Link>
                     <Link to="/student/communication" className="prep-story-link">Daily communication</Link>
+                    <Link to="/student/internships" className="prep-story-link">Internship tracker</Link>
                     <Link to="/student/stories" className="prep-story-link">Story bank</Link>
                     <Link to="/student/experiences" className="prep-story-link">Interview experiences</Link>
                     <Link to="/student/plans" className="prep-story-link">Job plans</Link>

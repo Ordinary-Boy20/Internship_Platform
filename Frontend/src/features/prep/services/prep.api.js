@@ -249,3 +249,22 @@ export async function saveCommOwnAnswerAPI(promptId, text) {
 export async function deleteCommOwnAnswerAPI(promptId) {
     await api.delete(`/prep/comm/answers/${encodeURIComponent(promptId)}`);
 }
+
+export async function getInternsAPI() {
+    const response = await api.get("/prep/interns");
+    return response.data.data;
+}
+
+export async function saveInternAPI(targetId, fields) {
+    const response = await api.put(`/prep/interns/${encodeURIComponent(targetId)}`, fields);
+    return response.data.data;
+}
+
+export async function addCustomInternAPI(fields) {
+    const response = await api.post("/prep/interns", fields);
+    return response.data.data;
+}
+
+export async function removeInternAPI(targetId) {
+    await api.delete(`/prep/interns/${encodeURIComponent(targetId)}`);
+}
