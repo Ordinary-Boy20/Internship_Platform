@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { askDoubtAPI, tickLessonAPI } from "../services/tracks.api";
 import { getErrorMessage } from "../../services/api";
 
@@ -128,6 +128,19 @@ const Lessons = ({ track, module, lessons, items, done, doubtHelper, index, setI
                         </details>
                     </>
                 )}
+
+                {lesson.moreExamples?.map((ex) => (
+                    <Fragment key={ex.title}>
+                        <h3>{ex.title}</h3>
+                        <pre className="track-solution"><code>{ex.code}</code></pre>
+                        <p className="label">Prints (work it out before you look)</p>
+                        <details>
+                            <summary>Show the output</summary>
+                            <pre className="track-solution"><code>{ex.output}</code></pre>
+                            {ex.note && <p>{ex.note}</p>}
+                        </details>
+                    </Fragment>
+                ))}
 
                 {lesson.tasks && (
                     <>
