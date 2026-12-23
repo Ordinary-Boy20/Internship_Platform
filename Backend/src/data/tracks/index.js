@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const { TRACKS } = require("./catalog");
 const { parseItems, parseLessons } = require("../../utils/itemFormat");
+const { withLectures } = require("./lectures");
 
 const CONTENT = path.join(__dirname, "content");
 
@@ -15,12 +16,14 @@ const ITEMS = TRACKS.flatMap((track) => track.groups.flatMap((g) => g.modules).f
 
 // Lessons exist section by section: lessons/<track>-<module>.js, or .txt in the plain-text format
 const textLessons = new Map();
-const lessonsFor = (track, module) => {
+const baseLessons = (track, module) => {
     const file = path.join(__dirname, "lessons", `${track}-${module}`);
     if (fs.existsSync(`${file}.js`)) return require(`${file}.js`);
     if (!textLessons.has(file)) textLessons.set(file, fs.existsSync(`${file}.txt`) ? parseLessons(fs.readFileSync(`${file}.txt`, "utf8")) : []);
     return textLessons.get(file);
 };
+
+const lessonsFor = (track, module) => withLectures(track, module, baseLessons(track, module));
 
 // A mentor roadmap is optional per track: roadmaps/<track>.js
 const roadmapFor = (track) => {

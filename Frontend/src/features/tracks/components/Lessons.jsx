@@ -53,6 +53,33 @@ const Doubts = ({ track, module, lesson, helper }) => {
     );
 };
 
+// Lectures worth everyone's time start open; the others stay folded so a lesson does not become a wall of video
+const Lecture = ({ lecture: l }) => (
+    <details className="track-lecture" open={l.core}>
+        <summary>{l.core ? "Watch this" : "If you have time"}: L{l.number}. {l.title} ({l.minutes} min)</summary>
+        <figure>
+            <iframe
+                src={`https://www.youtube-nocookie.com/embed/${l.id}`}
+                title={l.title}
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allow="encrypted-media; picture-in-picture; fullscreen"
+                allowFullScreen
+            />
+            <figcaption>
+                IIT Madras BS in Electronic Systems · English ·{" "}
+                <a href={`https://www.youtube.com/watch?v=${l.id}`} target="_blank" rel="noreferrer">Open on YouTube</a>
+            </figcaption>
+        </figure>
+        {l.note && <p><b>Your board is different.</b> {l.note}</p>}
+        <p><b>Then answer aloud:</b> {l.question}</p>
+        <details>
+            <summary>Check your answer</summary>
+            <p>{l.answer}</p>
+        </details>
+    </details>
+);
+
 const Lessons = ({ track, module, lessons, items, done, doubtHelper, index, setIndex, onPractise, onDone }) => {
     const [error, setError] = useState("");
     const lesson = lessons[index];
@@ -109,6 +136,13 @@ const Lessons = ({ track, module, lessons, items, done, doubtHelper, index, setI
                         </figcaption>
                     </figure>
                 ))}
+
+                {lesson.lectures && (
+                    <>
+                        <h3>IIT Madras lectures</h3>
+                        {lesson.lectures.map((l) => <Lecture key={l.id} lecture={l} />)}
+                    </>
+                )}
 
                 <h3>Key points</h3>
                 <dl>
