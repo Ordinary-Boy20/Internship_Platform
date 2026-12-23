@@ -231,3 +231,76 @@ Which job is done by the linker?
 @Q Build and linker
 What happens between reset and the first line of main?
 = The processor loads the stack pointer and reset handler from the vector table. Startup code copies .data from flash to RAM, zeroes .bss, often sets up the clock, then calls main.
+
+@Q Integer overflow
+What does this print?
+```
+int main(void) {
+    uint8_t n = 0;
+    n--;
+    printf("%d", n);
+}
+```
++ 255
+- -1
+- 0
+- 256
+= Unsigned arithmetic wraps: one below 0 is the largest 8-bit value.
+
+@Q Integer overflow
+What does this print?
+```
+int main(void) {
+    uint16_t s = 70;
+    uint16_t ms = s * 1000;
+    printf("%d", ms);
+}
+```
++ 4464
+- 70000
+- 65535
+- 0
+= 70000 does not fit in 16 bits: 70000 - 65536 = 4464.
+
+@Q Integer overflow
+What does this print?
+```
+int main(void) {
+    uint32_t start = 4294967290u, now = 4u;
+    printf("%u", (unsigned)(now - start));
+}
+```
++ 10
+- 4294967286
+- -4294967286
+- 0
+= The counter wrapped from 4294967295 to 0. Unsigned subtraction still gives the 10 ticks that passed.
+
+@Q Signed and unsigned
+What does this print?
+```
+int main(void) {
+    uint16_t raw = 0xFFFF;
+    int16_t v = (int16_t)raw;
+    printf("%d", v);
+}
+```
++ -1
+- 65535
+- -65535
+- 32767
+= All ones is -1 in two's complement. The conversion is implementation-defined; GCC and Arm compilers keep the same bits.
+
+@Q Integer promotion
+What does this print?
+```
+int main(void) {
+    uint8_t a = 200, b = 100;
+    printf("%d", a + b);
+}
+```
++ 300
+- 44
+- 255
+- -56
+= Both are promoted to int before the addition, so nothing wraps until the result is stored in 8 bits.

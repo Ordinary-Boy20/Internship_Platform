@@ -43,6 +43,7 @@ for (const track of TRACKS) {
             if (!l.topics.length) bad(`${where}/${l.id}`, "no topics");
             if (l.points.length < 2) bad(`${where}/${l.id}`, "fewer than two key points");
             if (!l.example || !l.example.code) bad(`${where}/${l.id}`, "no worked example");
+            if ((l.moreExamples || []).some((e) => !e.title || !e.code || !e.output)) bad(`${where}/${l.id}`, "an extra example lacks a title, code or output");
             for (const v of l.videos) {
                 if (!/^[\w-]{11}$/.test(v.id)) bad(`${where}/${l.id}`, `video id "${v.id}" is not 11 characters`);
                 if (!v.title || !v.channel) bad(`${where}/${l.id}`, `video ${v.id} lacks a title or channel`);
