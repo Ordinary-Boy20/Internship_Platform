@@ -2,7 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { analyse, cleanEye, eyeAdvice } = require("./commMetrics");
 const { buildSummary } = require("./commSummary");
-const { PROMPTS, KINDS, promptFor, findPrompt } = require("../config/commPrompts");
+const { PROMPTS, KINDS, ORDER, promptFor, findPrompt } = require("../config/commPrompts");
 
 const GOOD_STAR = "Last year, during our final-year project, two teammates disagreed about the sensor to use. "
     + "My task was to help us decide before the review. I asked both of them to test their sensor on the same circuit. "
@@ -65,10 +65,10 @@ test("every score stays between 0 and 100, even for odd input", () => {
     }
 });
 
-test("there are twenty prompts of each of the six kinds, with unique ids and unique text", () => {
-    assert.equal(PROMPTS.length, 120);
-    assert.equal(new Set(PROMPTS.map((p) => p.id)).size, 120);
-    assert.equal(new Set(PROMPTS.map((p) => p.text.toLowerCase())).size, 120);
+test("there are twenty prompts of each kind, with unique ids and unique text", () => {
+    assert.equal(PROMPTS.length, 180);
+    assert.equal(new Set(PROMPTS.map((p) => p.id)).size, 180);
+    assert.equal(new Set(PROMPTS.map((p) => p.text.toLowerCase())).size, 180);
     for (const kind of Object.keys(KINDS)) assert.equal(PROMPTS.filter((p) => p.kind === kind).length, 20);
     assert.ok(PROMPTS.every((p) => p.text.length > 20));
 });
@@ -80,16 +80,21 @@ test("the first ten prompts of each kind keep their original ids, so saved answe
     assert.equal(findPrompt("concept-20").kind, "concept");
 });
 
-test("every prompt is reached within 120 days and none repeats inside that time", () => {
+test("only simple questions are asked, and none repeats for eighty days", () => {
+    assert.deepEqual(ORDER, ["intro", "about", "daily", "hr"]);
     const seen = new Set();
-    for (let i = 0; i < 120; i++) seen.add(promptFor(new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10)).id);
-    assert.equal(seen.size, 120);
+    for (let i = 0; i < 80; i++) {
+        const p = promptFor(new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10));
+        assert.ok(ORDER.includes(p.kind));
+        seen.add(p.id);
+    }
+    assert.equal(seen.size, 80);
 });
 
 test("the daily prompt is stable for a day, rotates kinds, and changes with skip", () => {
     assert.equal(promptFor("2026-12-22").id, promptFor("2026-12-22").id);
-    const kinds = new Set(Array.from({ length: 6 }, (_, i) => promptFor(`2026-12-${10 + i}`).kind));
-    assert.equal(kinds.size, 6);
+    const kinds = new Set(Array.from({ length: 4 }, (_, i) => promptFor(`2026-12-${10 + i}`).kind));
+    assert.equal(kinds.size, 4);
     assert.notEqual(promptFor("2026-12-22", 1).id, promptFor("2026-12-22", 0).id);
     assert.equal(findPrompt(promptFor("2026-12-22").id).kind, promptFor("2026-12-22").kind);
     assert.equal(promptFor("2026-12-22").minWords, KINDS[promptFor("2026-12-22").kind].minWords);

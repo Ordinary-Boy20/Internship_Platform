@@ -6,7 +6,17 @@ const FILLERS = ["um", "umm", "uh", "uhh", "erm", "you know", "i mean", "kind of
 const WEAK = ["very", "really", "good", "nice", "thing", "things", "stuff", "lot", "lots", "bad", "big", "great"];
 
 // Words or phrases that show a part of an answer is present. Each group is one part; an answer scores for the parts it has.
+// Simple personal questions all want the same four parts, whatever the topic
+const SIMPLE = [
+    ["a direct answer about yourself", [" i ", " i'm ", " my ", " me "]],
+    ["a reason", ["because", "since", "so that", "that is why", "that's why", "helps me", "help me", "the reason"]],
+    ["a small example or detail", ["for example", "for instance", "such as", "last ", "once", "every ", "when i", "yesterday", "usually"]],
+    ["a closing line", [" so ", "overall", " now ", "i hope", "i want", "i feel", "in short", "i enjoyed", "thank you"]],
+];
 const STRUCTURE = {
+    about: SIMPLE,
+    daily: SIMPLE,
+    hr: SIMPLE,
     intro: [
         ["who you are", ["my name", "i am", "i'm", "myself"]],
         ["what you study or have done", ["studying", "student", "b.tech", "btech", "engineering", "final year", "pursuing", "completed", "nit"]],
