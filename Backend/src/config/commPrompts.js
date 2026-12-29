@@ -1,7 +1,12 @@
-// Daily communication prompts for EE students. Six kinds rotate day by day; each has twenty prompts.
+// Daily communication prompts. They practise speaking, not the subject, so the four kinds that rotate are simple questions
+// anyone can answer about themselves. The older kinds (project, concept, behavioural, opinion, call) are no longer asked,
+// but stay here so answers already saved for them still open. Each kind has twenty prompts.
 // `minWords` is the shortest answer that can be scored fairly.
 const KINDS = {
     intro: { label: "Introduce yourself", minWords: 40, tip: "Aim for about 60 to 90 words: who you are, what you study, one strength, one goal." },
+    about: { label: "About you", minWords: 30, tip: "Answer in the first sentence, give a reason, add one small example from your life, then finish with a closing line." },
+    daily: { label: "Everyday talk", minWords: 30, tip: "Speak as you would to a friend. Say what, when and why, and add one small detail." },
+    hr: { label: "Simple HR question", minWords: 30, tip: "Answer directly, say why, and give one short example. Keep it honest and easy." },
     project: { label: "Explain a project", minWords: 50, tip: "Say the problem, what you personally did, the tools you used and one result." },
     concept: { label: "Explain a concept simply", minWords: 50, tip: "Pretend the listener is a first-year student. Define it, give an example, say why it matters." },
     behavioural: { label: "Behavioural question", minWords: 60, tip: "Use Situation, Task, Action, Result. Spend most words on what you did." },
@@ -144,9 +149,73 @@ const LIST = [
     P("call", "You call your manager to report a safety issue you noticed on site."),
     P("call", "You call a classmate to organise a group meeting for tomorrow."),
     P("call", "You call a recruiter to ask for feedback after a rejection."),
+    // about you
+    P("about", "What are your hobbies, and how did you start them?"),
+    P("about", "Tell me about your family, as much as you are happy to share."),
+    P("about", "Tell me about your home town and what you like about it."),
+    P("about", "How would your friends describe you in three words?"),
+    P("about", "What is your favourite food, and who makes it best?"),
+    P("about", "Tell me about a film, book or series that you enjoyed."),
+    P("about", "Who is a person you admire, and why?"),
+    P("about", "What makes you happy on an ordinary day?"),
+    P("about", "What is one good habit you have, and one you want to change?"),
+    P("about", "Tell me about your school days."),
+    P("about", "Do you prefer spending time alone or with people? Why?"),
+    P("about", "What languages do you speak, and when do you use each one?"),
+    P("about", "What are you good at outside your studies?"),
+    P("about", "What did you want to become when you were a child?"),
+    P("about", "What kind of music do you like, and when do you listen to it?"),
+    P("about", "Tell me about your best friend."),
+    P("about", "Do you play or follow any sport? Tell me about it."),
+    P("about", "What is something new you would like to learn, and why?"),
+    P("about", "What is one thing people usually do not know about you?"),
+    P("about", "What are you grateful for in your life right now?"),
+    // everyday talk
+    P("daily", "Describe your normal day from morning to night."),
+    P("daily", "What did you do last weekend?"),
+    P("daily", "Tell me about your favourite festival and how you celebrate it."),
+    P("daily", "Describe a trip you enjoyed."),
+    P("daily", "Describe your room or hostel to someone who has never seen it."),
+    P("daily", "What do you usually do when you have a free day?"),
+    P("daily", "How do you travel to college or go home, and what is the journey like?"),
+    P("daily", "Describe the weather today and what kind of weather you like."),
+    P("daily", "Tell me about a meal you can cook, step by step."),
+    P("daily", "Give a visitor directions from your college gate to a place nearby."),
+    P("daily", "You meet a new classmate. Start a friendly conversation."),
+    P("daily", "What do you use your phone for the most? Is it a good thing?"),
+    P("daily", "Tell me about something funny that happened to you."),
+    P("daily", "What did you do yesterday evening?"),
+    P("daily", "What are your plans for the next holiday?"),
+    P("daily", "How do you relax when you feel tired or stressed?"),
+    P("daily", "Describe a place you visit often and why you like it."),
+    P("daily", "Tell me about the last thing you bought and why you chose it."),
+    P("daily", "Tell me about the food in your hostel, college or home."),
+    P("daily", "Describe a photo on your phone that you like."),
+    // simple HR questions
+    P("hr", "What are your strengths?"),
+    P("hr", "What is one weakness you are working on?"),
+    P("hr", "Where do you see yourself in five years?"),
+    P("hr", "Why should we choose you?"),
+    P("hr", "What motivates you to work hard?"),
+    P("hr", "Do you prefer working alone or in a team?"),
+    P("hr", "How do you handle stress before an exam or an interview?"),
+    P("hr", "What does success mean to you?"),
+    P("hr", "What are you most proud of?"),
+    P("hr", "Are you willing to move to another city for work?"),
+    P("hr", "What do you know about yourself now that you did not know in school?"),
+    P("hr", "How do you manage your time?"),
+    P("hr", "Tell me about your education in simple words."),
+    P("hr", "What do you like and dislike about college life?"),
+    P("hr", "How do you react when someone criticises you?"),
+    P("hr", "What are your short-term and long-term goals?"),
+    P("hr", "Do you have any questions for me? Ask the interviewer two polite questions."),
+    P("hr", "What do you do when you do not know the answer to a question?"),
+    P("hr", "Describe your ideal workplace."),
+    P("hr", "End an interview politely: thank the interviewer and say why you enjoyed talking to them."),
 ];
 
-const ORDER = ["intro", "project", "concept", "behavioural", "opinion", "call"];
+// The kinds asked, one a day in turn
+const ORDER = ["intro", "about", "daily", "hr"];
 // Ids count within each kind in list order, so the first ten of a kind keep intro-1 to intro-10 and new ones continue from 11
 const seen = {};
 const PROMPTS = LIST.map((p) => { seen[p.kind] = (seen[p.kind] || 0) + 1; return { id: `${p.kind}-${seen[p.kind]}`, ...p }; });
@@ -156,12 +225,12 @@ const dayNumber = (day) => Math.floor(Date.UTC(+day.slice(0, 4), +day.slice(5, 7
 // Prompt for a day (YYYY-MM-DD). `skip` moves to the next prompt of the day when the student wants another.
 function promptFor(day, skip = 0) {
     const n = dayNumber(day) + Math.max(0, Math.floor(skip) || 0);
-    const kind = ORDER[((n % 6) + 6) % 6];
+    const kind = ORDER[((n % ORDER.length) + ORDER.length) % ORDER.length];
     const ofKind = PROMPTS.filter((p) => p.kind === kind);
-    const prompt = ofKind[Math.floor(n / 6) % ofKind.length];
+    const prompt = ofKind[Math.floor(n / ORDER.length) % ofKind.length];
     return { ...prompt, label: KINDS[kind].label, hint: KINDS[kind].tip, minWords: KINDS[kind].minWords };
 }
 
 const findPrompt = (id) => PROMPTS.find((p) => p.id === id) || null;
 
-module.exports = { KINDS, PROMPTS, promptFor, findPrompt, dayNumber };
+module.exports = { KINDS, ORDER, PROMPTS, promptFor, findPrompt, dayNumber };
