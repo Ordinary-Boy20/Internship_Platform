@@ -4,7 +4,12 @@ import { getCommTodayAPI, getCommSummaryAPI, saveCommEntryAPI, deleteCommEntryAP
 import { getErrorMessage } from "../../services/api";
 import { localDate } from "../localDate";
 import { useEyeCamera } from "../useEyeCamera";
+import { useAuth } from "../../auth/hooks/useAuth";
+import { addVideo, freeSpace, listVideos, storeError } from "../videoStore";
+import { videoProblem } from "../videoRules";
+import { fixLength } from "../fixLength";
 import AnswerHelp from "../AnswerHelp";
+import MyVideos from "../MyVideos";
 import "../plan.scss";
 
 const SKILLS = [
@@ -31,15 +36,6 @@ const AUDIO_TYPES = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio
 const VIDEO_TYPES = ["video/webm;codecs=vp8,opus", "video/webm", "video/mp4"];
 const pickMime = (video) => (typeof MediaRecorder === "undefined" ? "" : (video ? VIDEO_TYPES : AUDIO_TYPES).find((t) => MediaRecorder.isTypeSupported(t)) || "");
 
-// Chrome's recordings have no length in their header, so the seek bar is dead until the browser is made to find the end
-const fixLength = (e) => {
-    const a = e.currentTarget;
-    if (a.duration !== Infinity && !Number.isNaN(a.duration)) return;
-    const back = () => { a.removeEventListener("timeupdate", back); a.currentTime = 0; };
-    a.addEventListener("timeupdate", back);
-    a.currentTime = 1e7;
-};
-
 const Replay = ({ url, video }) => (
     <div className="cm-replay">
         {video
@@ -50,15 +46,40 @@ const Replay = ({ url, video }) => (
                 ? "Watch once with the sound on, then once with the sound off. Notice: where your eyes drop or wander, any \"um\" or \"uh\" the browser did not write down, places you rushed, your posture, and where you lost your point."
                 : "Listen once with your eyes closed. The text cannot show everything, so notice: any \"um\" or \"uh\" the browser did not write down, places you rushed, a flat or quiet voice, and where you lost your point."}
         </p>
-        <p className="pl-hint">This recording stays in your browser. It is not uploaded or saved, and it is gone when you leave this page or record again.</p>
+        <p className="pl-hint">This recording stays in your browser. It is not uploaded, and it is gone when you leave this page or record again{video ? ", unless you save it to My videos after your feedback" : ""}.</p>
     </div>
 );
+
+// Keeps the recorded answer in the browser's own storage, with its score, so it can be compared later
+const SaveVideo = ({ url, entry, userId, onSaved }) => {
+    const [state, setState] = useState("idle"); // idle, saving, saved
+    const [error, setError] = useState("");
+    const save = async () => {
+        setState("saving"); setError("");
+        try {
+            const blob = await (await fetch(url)).blob();
+            const problem = videoProblem(blob, await freeSpace());
+            if (problem) { setError(problem); setState("idle"); return; }
+            await addVideo(userId, blob, { day: entry.day, title: entry.prompt, score: entry.scores.overall, eye: entry.eye?.percent ?? null });
+            setState("saved");
+            onSaved();
+        } catch (e) { setError(storeError(e)); setState("idle"); }
+    };
+    return (
+        <div className="cm-camera">
+            {state === "saved"
+                ? <p className="pl-hint cm-ok" role="status">Saved to My videos below, only in this browser.</p>
+                : <button type="button" className="pl-secondary" onClick={save} disabled={state === "saving"}>{state === "saving" ? "Saving..." : "Save this video"}</button>}
+            {error && <p className="alert alert-error" role="alert">{error}</p>}
+        </div>
+    );
+};
 
 const Bar = ({ value }) => (
     <span className="cm-bar" aria-hidden="true"><span className={`cm-bar__fill cm-${band(value)}`} style={{ width: `${value ?? 0}%` }} /></span>
 );
 
-const Feedback = ({ result, replayUrl, replayVideo }) => {
+const Feedback = ({ result, replayUrl, replayVideo, userId, onVideoSaved }) => {
     const { entry, parts } = result;
     const spoken = entry.mode === "spoken";
     const m = entry.metrics;
@@ -83,6 +104,7 @@ const Feedback = ({ result, replayUrl, replayVideo }) => {
                 </div>
             )}
             {spoken && replayUrl && <Replay url={replayUrl} video={replayVideo} />}
+            {spoken && replayUrl && replayVideo && userId && <SaveVideo key={replayUrl} url={replayUrl} entry={entry} userId={userId} onSaved={onVideoSaved} />}
             <ul className="cm-parts">
                 {parts.map((p) => <li key={p.label} className={p.has ? "cm-yes" : "cm-no"}>{p.has ? "Has" : "Missing"}: {p.label}</li>)}
             </ul>
@@ -295,7 +317,11 @@ const Speaker = ({ minWords, disabled, onScore, onError, cam, onPhase }) => {
 };
 
 const Communication = () => {
+    const { user } = useAuth();
+    const userId = user?._id;
     const [day] = useState(() => localDate());
+    const [videos, setVideos] = useState([]);
+    const [videoError, setVideoError] = useState("");
     const [today, setToday] = useState(null);
     const [summary, setSummary] = useState(null);
     const [skip, setSkip] = useState(0);
@@ -321,6 +347,11 @@ const Communication = () => {
     const loadSummary = useCallback(() => getCommSummaryAPI(day).then(setSummary).catch((e) => setError(getErrorMessage(e, "Could not load your tracker"))), [day]);
     const loadToday = useCallback((n) => getCommTodayAPI(day, n).then(setToday).catch((e) => setError(getErrorMessage(e, "Could not load today's prompt"))), [day]);
 
+    const loadVideos = useCallback(() => (userId
+        ? listVideos(userId).then((v) => { setVideos(v); setVideoError(""); }).catch((e) => setVideoError(storeError(e)))
+        : Promise.resolve()), [userId]);
+
+    useEffect(() => { loadVideos(); }, [loadVideos]);
     useEffect(() => { loadToday(0); loadSummary(); }, [loadToday, loadSummary]);
     useEffect(() => { if (!speechApi()) setTyped(true); }, []);
 
@@ -372,7 +403,7 @@ const Communication = () => {
                 </section>
             )}
 
-            {result && <Feedback result={result} replayUrl={replay} replayVideo={replayVideo} />}
+            {result && <Feedback result={result} replayUrl={replay} replayVideo={replayVideo} userId={userId} onVideoSaved={loadVideos} />}
 
             {p && (
                 <section className="pl-card" aria-label="Today's question">
@@ -392,7 +423,7 @@ const Communication = () => {
                             {cam.status === "ready" && <button type="button" className="cm-link" onClick={cam.turnOff} disabled={recording}>Turn the camera off</button>}
                             {cam.note && <p className="alert alert-error" role="alert">{cam.note}</p>}
                             {cam.status !== "off" && <video ref={cam.videoRef} className="cm-preview" muted playsInline aria-label="Your camera preview" />}
-                            {cam.status === "ready" && <p className="pl-hint">Put the camera at eye level with light on your face. When you press Start speaking, you will look at the camera lens for a moment so it learns your position. Then speak to the lens as if it were the interviewer's eyes. Your video stays on this device: it is not uploaded and not saved.</p>}
+                            {cam.status === "ready" && <p className="pl-hint">Put the camera at eye level with light on your face. When you press Start speaking, you will look at the camera lens for a moment so it learns your position. Then speak to the lens as if it were the interviewer's eyes. Your video stays on this device: it is never uploaded, and it is kept only if you press "Save this video".</p>}
                         </div>
                     )}
                     {!full && !typed && <Speaker key={round} minWords={p.minWords} disabled={busy} onScore={save} onError={setError} cam={cam} onPhase={onPhase} />}
@@ -416,6 +447,8 @@ const Communication = () => {
                     {!typed && <p className="pl-hint">Privacy: our server never gets your voice, only the text. But the browser's own speech service listens to you to make that text; in Chrome that service is run by Google, and the audio goes to it over the internet.</p>}
                 </section>
             )}
+
+            {userId && <MyVideos userId={userId} videos={videos} loadError={videoError} onChange={loadVideos} />}
 
             {summary && (
                 <>

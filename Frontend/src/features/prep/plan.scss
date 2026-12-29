@@ -142,3 +142,10 @@
 .in-link { background: none; border: 0; font: inherit; text-align: left; cursor: pointer; }
 .in-late { color: #b42318; font-size: 0.8rem; }
 .in-track select, .in-track input, .in-track textarea, .in-group .pl-form select, .in-group .pl-form input { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; }
+
+// Saved practice videos
+.cm-start { justify-self: start; }
+.cm-video { display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; .cm-video__title { font-weight: 600; overflow-wrap: anywhere; } .cm-video__buttons { display: flex; gap: 14px; margin-left: auto; } + .cm-replay__video { margin-top: 10px; } }
+.cm-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.cm-compare__side { display: grid; gap: 6px; align-content: start; min-width: 0; select { width: 100%; } }
+@media (max-width: 640px) { .cm-compare { grid-template-columns: 1fr; } .cm-video .cm-video__buttons { margin-left: 0; } }
